@@ -340,11 +340,21 @@ def _secret_key() -> str:
 app.secret_key = _secret_key()
 
 
-def _establish_login(user_id: int, *, remember: bool = True) -> None:
+def _establish_login(
+    user_id: int,
+    *,
+    remember: bool = True,
+    username: str = "",
+    display_name: str = "",
+) -> None:
     """Sign the browser in. Remember=True keeps the cookie for PERMANENT_SESSION_LIFETIME."""
     session.clear()
     session["user_id"] = int(user_id)
     session.permanent = bool(remember)
+    if username:
+        session["username"] = str(username)
+    if display_name:
+        session["display_name"] = str(display_name)
     # HMAC tied to user_id — stable even when proxies drop later session writes.
     tok = _csrf_hmac(int(user_id))
     session["_csrf"] = tok
@@ -2001,6 +2011,88 @@ def load_user(conn, user_id):
     return conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
 
 
+def _restore_user_row(conn, uid: int):
+    """Re-create a users row from the session cookie if SQLite was wiped (ephemeral host)."""
+    user = load_user(conn, uid)
+    if user:
+        return user
+    raw_name = (session.get("username") or "").strip()
+    if not USERNAME_RE.match(raw_name):
+        raw_name = f"player_{int(uid)}"
+    display = (session.get("display_name") or raw_name).strip() or raw_name
+    placeholder = generate_password_hash(secrets.token_urlsafe(24))
+    created = datetime.utcnow().isoformat()
+    try:
+        conn.execute(
+            """
+            INSERT INTO users (id, username, password_hash, created_at, display_name)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (int(uid), raw_name, placeholder, created, display),
+        )
+        conn.commit()
+    except sqlite3.OperationalError:
+        try:
+            conn.execute(
+                "INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)",
+                (int(uid), raw_name, placeholder, created),
+            )
+            conn.commit()
+        except sqlite3.Error:
+            return load_user(conn, uid)
+    except sqlite3.IntegrityError:
+        existing = load_user(conn, uid)
+        if existing:
+            return existing
+        by_name = conn.execute(
+            "SELECT * FROM users WHERE lower(username) = lower(?)",
+            (raw_name,),
+        ).fetchone()
+        if by_name:
+            session["user_id"] = by_name["id"]
+            return by_name
+        return None
+    return load_user(conn, uid)
+
+
+def _attach_session_user():
+    """Keep g.user from the signed-in cookie on every page, including public Home."""
+    uid = session.get("user_id")
+    g.user = None
+    g.table = None
+    g.table_id = None
+    g.is_table_owner = False
+    g.is_host_user = False
+    if not uid:
+        return None
+    conn = db()
+    try:
+        user = _restore_user_row(conn, int(uid))
+        if not user:
+            return None
+        g.user = user
+        try:
+            session["username"] = user["username"]
+            if "display_name" in user.keys():
+                session["display_name"] = user["display_name"] or user["username"]
+        except Exception:
+            pass
+        tid = session.get("table_id")
+        if tid and not is_member(conn, tid, user["id"]):
+            session.pop("table_id", None)
+            tid = None
+        g.table_id = tid
+        if tid:
+            g.table = conn.execute("SELECT * FROM play_tables WHERE id = ?", (tid,)).fetchone()
+            g.is_table_owner = is_table_host(conn, tid, user["id"])
+        g.is_host_user = is_host_user(conn, user["id"])
+        return user
+    except Exception:
+        return None
+    finally:
+        conn.close()
+
+
 def is_loopback_request() -> bool:
     """True only for the machine running the app (no proxy headers)."""
     if request.headers.get("X-Forwarded-For") or request.headers.get("X-Real-IP"):
@@ -2324,36 +2416,16 @@ def require_account():
     ) or (endpoint == "static" and str((request.view_args or {}).get("filename") or "").replace("\\", "/").lstrip("/").lower().startswith("uploads")):
         abort(403)
 
-    if endpoint in OPEN_ENDPOINTS or endpoint == "static":
-        return None
-    if path.startswith("/static/"):
+    if endpoint == "static" or path.startswith("/static/"):
         return None
 
-    uid = session.get("user_id")
-    if not uid:
+    user = _attach_session_user()
+    if endpoint in OPEN_ENDPOINTS:
+        return None
+    if not user:
         if endpoint in ("login", "register"):
             return None
         return redirect(url_for("login", next=request.path))
-    conn = db()
-    user = load_user(conn, uid)
-    if not user:
-        conn.close()
-        session.clear()
-        return redirect(url_for("login"))
-    g.user = user
-    tid = session.get("table_id")
-    if tid and not is_member(conn, tid, uid):
-        session.pop("table_id", None)
-        tid = None
-    g.table_id = tid
-    if tid:
-        g.table = conn.execute("SELECT * FROM play_tables WHERE id = ?", (tid,)).fetchone()
-        g.is_table_owner = is_table_host(conn, tid, uid)
-    else:
-        g.table = None
-        g.is_table_owner = False
-    g.is_host_user = is_host_user(conn, uid)
-    conn.close()
     return None
 
 
@@ -7722,7 +7794,12 @@ def register():
                     )
                     conn.commit()
                 conn.close()
-                _establish_login(user["id"], remember=True)
+                _establish_login(
+                    user["id"],
+                    remember=True,
+                    username=user["username"],
+                    display_name=(user["display_name"] if "display_name" in user.keys() else "") or "",
+                )
                 if join_table:
                     session["table_id"] = join_table["id"]
                     flash(f"Account created and joined {join_table['name']}.")
@@ -7782,7 +7859,12 @@ def login():
             # Stay signed in when the checkbox is checked (cookie lasts ~180 days).
             # Unchecked → browser-session cookie only (clears when the browser closes).
             remember = request.form.get("remember") == "1"
-            _establish_login(user["id"], remember=remember)
+            _establish_login(
+                user["id"],
+                remember=remember,
+                username=user["username"],
+                display_name=(user["display_name"] if "display_name" in user.keys() else "") or "",
+            )
             return redirect(nxt)
     return render_template(
         "login.html",
@@ -7830,7 +7912,12 @@ def login_reset():
             )
             conn.commit()
             conn.close()
-            _establish_login(user["id"], remember=True)
+            _establish_login(
+                user["id"],
+                remember=True,
+                username=user["username"],
+                display_name=(user["display_name"] if "display_name" in user.keys() else "") or "",
+            )
             flash("Password updated. You are signed in.")
             return redirect(nxt)
     signed_in = None
