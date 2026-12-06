@@ -239,8 +239,13 @@ DB_PATH = DATA_DIR / "table_ledger.db"
 UPLOAD_DIR = Path(os.environ.get("TABLE_LEDGER_UPLOADS") or (DATA_DIR / "uploads"))
 ALLOWED_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
 PORTRAIT_EXT = {".png", ".jpg", ".jpeg"}
+_storage_ready = False
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=str(ROOT / "templates"),
+    static_folder=str(ROOT / "static"),
+)
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024 * 1024
 # Stay signed in across browser restarts (sliding refresh on each visit).
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=180)
@@ -298,8 +303,8 @@ def _csrf_hmac(user_id: int) -> str:
 def _secret_key() -> str:
     """Stable signing key so login cookies survive restarts and Fly deploys.
 
-    Prefer SECRET_KEY env (fly secrets). Otherwise persist under the data volume
-    (/data on Fly), not the ephemeral image filesystem at /app/data.
+    Prefer SECRET_KEY env. Never require a disk write: serverless hosts are
+    read-only except /tmp, and Grok Build opens / before any secret is set.
     """
     env = (os.environ.get("SECRET_KEY") or "").strip()
     if env:
@@ -307,33 +312,28 @@ def _secret_key() -> str:
     candidates = [
         DATA_DIR / "secret_key.txt",
         ROOT / "data" / "secret_key.txt",
+        Path("/tmp/blade_alien_secret_key.txt"),
     ]
     for path in candidates:
         try:
             if path.is_file():
                 key = path.read_text(encoding="utf-8").strip()
                 if key:
-                    # Mirror onto the durable volume when we only found the image copy.
-                    durable = DATA_DIR / "secret_key.txt"
-                    if path != durable:
-                        try:
-                            durable.parent.mkdir(parents=True, exist_ok=True)
-                            if not durable.is_file():
-                                durable.write_text(key, encoding="utf-8")
-                        except OSError:
-                            pass
                     return key
         except OSError:
             continue
     key = secrets.token_hex(32)
-    durable = DATA_DIR / "secret_key.txt"
-    try:
-        durable.parent.mkdir(parents=True, exist_ok=True)
-        durable.write_text(key, encoding="utf-8")
-    except OSError:
-        fallback = ROOT / "data" / "secret_key.txt"
-        fallback.parent.mkdir(parents=True, exist_ok=True)
-        fallback.write_text(key, encoding="utf-8")
+    for path in (
+        Path("/tmp/blade_alien_secret_key.txt"),
+        DATA_DIR / "secret_key.txt",
+        ROOT / "data" / "secret_key.txt",
+    ):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(key, encoding="utf-8")
+            break
+        except OSError:
+            continue
     return key
 
 
@@ -497,6 +497,7 @@ def _validate_csrf() -> bool:
 
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_]{3,24}$")
 OPEN_ENDPOINTS = {
+    "home",
     "login",
     "login_reset",
     "register",
@@ -505,6 +506,24 @@ OPEN_ENDPOINTS = {
     "resolve_background",
     "health",
 }
+LIGHT_ENDPOINTS = frozenset(OPEN_ENDPOINTS | {"static"})
+
+
+def _skip_heavy_catalogs() -> bool:
+    """Home / login must render without loading every Stories catalog."""
+    try:
+        return (request.endpoint or "") in LIGHT_ENDPOINTS
+    except Exception:
+        return True
+
+
+def _safe_ctx(factory, fallback):
+    if _skip_heavy_catalogs():
+        return fallback
+    try:
+        return factory()
+    except Exception:
+        return fallback
 CSRF_EXEMPT_ENDPOINTS = {
     "static",
     "health",
@@ -587,44 +606,70 @@ def inject_games():
 @app.context_processor
 def inject_societies_catalog():
     """Shared Society / Group options for every Story Generator template."""
-    return {"societies_catalog": societies_public_catalog()}
+    return _safe_ctx(
+        lambda: {"societies_catalog": societies_public_catalog()},
+        {"societies_catalog": {}},
+    )
 
 
 @app.context_processor
 def inject_romance_catalog():
     """Shared Romance (Ch. 23) options for every Story Generator template."""
-    return {"romance_catalog": romance_public_catalog()}
+    return _safe_ctx(
+        lambda: {"romance_catalog": romance_public_catalog()},
+        {"romance_catalog": {}},
+    )
 
 
 @app.context_processor
 def inject_story_npc_catalog():
     """Per-game player class / archetype lists for Stories NPC dropdowns."""
-    from generators import famous_pos_npcs, shared_npcs
+    def _load():
+        from generators import famous_pos_npcs, shared_npcs
 
-    return {
-        "story_npc_catalog": story_npc_public_catalog(),
-        "shared_npcs_options": shared_npcs.catalog_options(),
-        "real_life_npcs_lists": shared_npcs.public_lists(),
-        "famous_pos_npcs_lists": famous_pos_npcs.public_lists(),
-    }
+        return {
+            "story_npc_catalog": story_npc_public_catalog(),
+            "shared_npcs_options": shared_npcs.catalog_options(),
+            "real_life_npcs_lists": shared_npcs.public_lists(),
+            "famous_pos_npcs_lists": famous_pos_npcs.public_lists(),
+        }
+
+    return _safe_ctx(
+        _load,
+        {
+            "story_npc_catalog": {},
+            "shared_npcs_options": [],
+            "real_life_npcs_lists": {},
+            "famous_pos_npcs_lists": {},
+        },
+    )
 
 
 @app.context_processor
 def inject_world_countries():
     """Shared Country of Origin / Mother & Father Ancestry lists for character generators."""
-    return {"world_countries_lists": world_countries_public_lists()}
+    return _safe_ctx(
+        lambda: {"world_countries_lists": world_countries_public_lists()},
+        {"world_countries_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_mental_conditions():
     """Shared Mental Condition catalog for CoC / Delta Green / Miami 86."""
-    return {"mental_conditions_lists": mental_conditions_public_lists()}
+    return _safe_ctx(
+        lambda: {"mental_conditions_lists": mental_conditions_public_lists()},
+        {"mental_conditions_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_background_tables():
     """Shared Character Creation background tables (Heinrich CoC Guide PDFs)."""
-    return {"background_tables_lists": background_tables_public_lists()}
+    return _safe_ctx(
+        lambda: {"background_tables_lists": background_tables_public_lists()},
+        {"background_tables_lists": {}},
+    )
 
 
 def origin_ancestry_kwargs():
@@ -654,89 +699,118 @@ def stamp_background_creation(built):
 @app.context_processor
 def inject_mork_borg_la_beasts():
     """Latin American Beasts catalog for Mörk Borg Story Generators."""
-    return {"mork_borg_la_beasts_lists": mork_borg_la_beasts.public_lists()}
+    return _safe_ctx(
+        lambda: {"mork_borg_la_beasts_lists": mork_borg_la_beasts.public_lists()},
+        {"mork_borg_la_beasts_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_mork_borg_la_beings():
     """Latin American Interdimensional Beings catalog for Mörk Borg Story Generators."""
-    return {"mork_borg_la_beings_lists": mork_borg_la_beings.public_lists()}
-
-
+    return _safe_ctx(
+        lambda: {"mork_borg_la_beings_lists": mork_borg_la_beings.public_lists()},
+        {"mork_borg_la_beings_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_kult_la_threats():
     """Latin American Threats catalog for Kult: Divinity Lost Story Generator."""
-    return {"kult_la_threats_lists": kult_la_threats.public_lists()}
-
-
-
-
-
-
+    return _safe_ctx(
+        lambda: {"kult_la_threats_lists": kult_la_threats.public_lists()},
+        {"kult_la_threats_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_miami86_travel():
     """Over State Lines + Over Seas catalogs for Miami 86 Stories."""
-    return {"miami86_travel_lists": miami86_travel_lists()}
-
-
+    return _safe_ctx(
+        lambda: {"miami86_travel_lists": miami86_travel_lists()},
+        {"miami86_travel_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_walking_dead_la_horrors():
     """Latin Horrors (Origins roster — La Llorona, Sombrerón, …) for Walking Dead Stories."""
-    return {"walking_dead_la_horrors_lists": walking_dead_la_horrors.public_lists()}
+    return _safe_ctx(
+        lambda: {"walking_dead_la_horrors_lists": walking_dead_la_horrors.public_lists()},
+        {"walking_dead_la_horrors_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_dragonbane_la_threats():
     """Latin American Folklore Creatures (Origins roster) for Dragonbane Stories."""
-    return {"dragonbane_la_threats_lists": dragonbane_la_threats.public_lists()}
+    return _safe_ctx(
+        lambda: {"dragonbane_la_threats_lists": dragonbane_la_threats.public_lists()},
+        {"dragonbane_la_threats_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_la_folklore_creatures():
     """Shared Latin American Folklore Creatures & Beasts for every Story Generator."""
-    return {"la_folklore_creatures_lists": la_folklore_creatures.public_lists()}
+    return _safe_ctx(
+        lambda: {"la_folklore_creatures_lists": la_folklore_creatures.public_lists()},
+        {"la_folklore_creatures_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_delta_green_beasts():
     """Latin American Beasts catalog for Delta Green Story Generator."""
-    return {"delta_green_beasts_lists": delta_green_beasts.public_lists()}
+    return _safe_ctx(
+        lambda: {"delta_green_beasts_lists": delta_green_beasts.public_lists()},
+        {"delta_green_beasts_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_delta_green_entities():
     """Latin American Entities catalog for Delta Green Story Generator."""
-    return {"delta_green_entities_lists": delta_green_entities.public_lists()}
+    return _safe_ctx(
+        lambda: {"delta_green_entities_lists": delta_green_entities.public_lists()},
+        {"delta_green_entities_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_delta_green_latin_supernatural():
     """Latin Supernatural catalog for Delta Green Story Generator."""
-    return {"delta_green_latin_supernatural_lists": delta_green_latin_supernatural.public_lists()}
+    return _safe_ctx(
+        lambda: {"delta_green_latin_supernatural_lists": delta_green_latin_supernatural.public_lists()},
+        {"delta_green_latin_supernatural_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_mythos_catalog():
     """Shared Mythos / cult / deity / beast / folklore / Yith catalogs for CoC & DG Stories."""
-    return {"mythos_catalog_lists": mythos_catalog.public_lists()}
+    return _safe_ctx(
+        lambda: {"mythos_catalog_lists": mythos_catalog.public_lists()},
+        {"mythos_catalog_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_twilight_sword_beasts():
     """Latin American Beasts catalog for Twilight Sword Story Generator."""
-    return {"twilight_sword_beasts_lists": twilight_sword_beasts.public_lists()}
+    return _safe_ctx(
+        lambda: {"twilight_sword_beasts_lists": twilight_sword_beasts.public_lists()},
+        {"twilight_sword_beasts_lists": {}},
+    )
 
 
 @app.context_processor
 def inject_twilight_sword_entities():
     """Latin American Entities catalog for Twilight Sword Story Generator."""
-    return {"twilight_sword_entities_lists": twilight_sword_entities.public_lists()}
+    return _safe_ctx(
+        lambda: {"twilight_sword_entities_lists": twilight_sword_entities.public_lists()},
+        {"twilight_sword_entities_lists": {}},
+    )
 
 
 
@@ -1006,8 +1080,51 @@ def finalize_story(
                 pass
 
 
+def _dir_is_writable(path: Path) -> bool:
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        probe = path / ".write_probe"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def _ensure_runtime_storage() -> None:
+    """Pick a writable data dir and open the SQLite schema. Not called at import."""
+    global DATA_DIR, DB_PATH, UPLOAD_DIR, _storage_ready
+    if _storage_ready:
+        return
+    preferred_data = Path(os.environ.get("TABLE_LEDGER_DATA") or (ROOT / "data"))
+    preferred_uploads = Path(os.environ.get("TABLE_LEDGER_UPLOADS") or (preferred_data / "uploads"))
+    data = preferred_data if _dir_is_writable(preferred_data) else Path("/tmp/blade-alien-data")
+    try:
+        data.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        data = Path("/tmp/blade-alien-data")
+        try:
+            data.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
+    uploads = preferred_uploads if _dir_is_writable(preferred_uploads) else (data / "uploads")
+    try:
+        uploads.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    DATA_DIR = data
+    DB_PATH = data / "table_ledger.db"
+    UPLOAD_DIR = uploads
+    _storage_ready = True
+    try:
+        boot_db()
+    except Exception as err:
+        print("boot_db skipped:", err, flush=True)
+
+
 def db():
-    conn = sqlite3.connect(DB_PATH)
+    _ensure_runtime_storage()
+    conn = sqlite3.connect(str(DB_PATH))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
@@ -1046,9 +1163,12 @@ def _migrate_legacy_static_uploads(upload_dir: Path, legacy_dir: Path) -> None:
 
 
 def init_db():
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
     _migrate_legacy_static_uploads(UPLOAD_DIR, ROOT / "static" / "uploads")
     conn = db()
     conn.executescript(
@@ -2323,16 +2443,27 @@ def serve_user_file(filename):
 
 @app.context_processor
 def inject_account():
-    user = getattr(g, "user", None)
-    return {
-        "current_user": user,
-        "current_table": getattr(g, "table", None),
-        "current_user_id": user["id"] if user else None,
-        "is_table_owner": getattr(g, "is_table_owner", False),
-        "is_host_user": getattr(g, "is_host_user", False),
-        "same_game": same_game,
-        "current_table_game": current_table_game(),
-    }
+    try:
+        user = getattr(g, "user", None)
+        return {
+            "current_user": user,
+            "current_table": getattr(g, "table", None),
+            "current_user_id": user["id"] if user else None,
+            "is_table_owner": getattr(g, "is_table_owner", False),
+            "is_host_user": getattr(g, "is_host_user", False),
+            "same_game": same_game,
+            "current_table_game": current_table_game(),
+        }
+    except Exception:
+        return {
+            "current_user": None,
+            "current_table": None,
+            "current_user_id": None,
+            "is_table_owner": False,
+            "is_host_user": False,
+            "same_game": same_game,
+            "current_table_game": None,
+        }
 
 
 class R:
@@ -2732,9 +2863,23 @@ def health():
     return "ok", 200
 
 
+_HOME_FALLBACK = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Blade Alien</title>
+<style>body{font-family:sans-serif;background:#121212;color:#e0e0e0;margin:40px auto;max-width:640px}
+a{color:#4da6ff}</style></head><body>
+<h1>Blade Alien</h1>
+<p>Choose Alien or Blade Runner. Sign in to generate characters, stories, and tarot GM influence.</p>
+<p><a href="/login">Sign in</a> · <a href="/register">Create account</a> · <a href="/tutorial">Tutorial</a></p>
+</body></html>"""
+
+
 @app.route("/")
 def home():
-    return render_template("home.html")
+    try:
+        return render_template("home.html")
+    except Exception as err:
+        print("home template failed:", err, flush=True)
+        return _HOME_FALLBACK, 200, {"Content-Type": "text/html; charset=utf-8"}
 
 
 @app.route("/tutorial")
@@ -8072,9 +8217,12 @@ def table_last_recap(table_id):
 
 def ensure_core_tables():
     """Minimum schema so a blank Fly volume can boot even if init_db fails mid-migration."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    conn = sqlite3.connect(str(DB_PATH))
     conn.executescript(
         """
         CREATE TABLE IF NOT EXISTS characters (
@@ -8122,12 +8270,10 @@ def boot_db():
         print("init_db failed, core tables already in place:", err, flush=True)
 
 
-boot_db()
-
-
 def run_server():
     """Serve on 0.0.0.0. Prefer gunicorn; Werkzeug's dev server resets keep-alive
     sockets, which the Cursor preview reports as ERR_EMPTY_RESPONSE."""
+    _ensure_runtime_storage()
     port = int(os.environ.get("PORT", "43147"))
     bind = f"[::]:{port}"
     try:
