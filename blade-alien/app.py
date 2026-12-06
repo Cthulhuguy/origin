@@ -25,6 +25,8 @@ from flask import (
     session,
     url_for,
 )
+from jinja2 import BaseLoader, ChoiceLoader, FileSystemLoader, TemplateNotFound
+from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
@@ -246,6 +248,61 @@ app = Flask(
     template_folder=str(ROOT / "templates"),
     static_folder=str(ROOT / "static"),
 )
+
+
+class _BundledTemplateLoader(BaseLoader):
+    """Jinja loader that reads templates baked into generators.bundled_templates.
+
+    Grok Build runs the function without guaranteeing templates/ on disk.
+    """
+
+    def get_source(self, environment, template):
+        try:
+            from generators.bundled_templates import TEMPLATES
+        except Exception as err:
+            raise TemplateNotFound(template) from err
+        src = TEMPLATES.get(template)
+        if src is None:
+            raise TemplateNotFound(template)
+        return src, template, lambda: True
+
+
+_disk_templates = ROOT / "templates"
+if _disk_templates.is_dir():
+    app.jinja_loader = ChoiceLoader(
+        [FileSystemLoader(str(_disk_templates)), _BundledTemplateLoader()]
+    )
+else:
+    app.jinja_loader = _BundledTemplateLoader()
+
+_host_static_ready = False
+
+
+def _ensure_host_static() -> None:
+    """Unpack bundled CSS/JS/fonts to /tmp when static/ is not on the host disk."""
+    global _host_static_ready
+    if _host_static_ready:
+        return
+    disk = ROOT / "static" / "css" / "fonts.css"
+    if disk.is_file():
+        _host_static_ready = True
+        return
+    dest = Path("/tmp/blade-alien-static")
+    try:
+        from generators.bundled_static import STATIC
+
+        dest.mkdir(parents=True, exist_ok=True)
+        for rel, data in STATIC.items():
+            path = dest / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.is_file():
+                path.write_bytes(data)
+        app.static_folder = str(dest)
+    except Exception as err:
+        print("static extract failed:", err, flush=True)
+    _host_static_ready = True
+
+
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024 * 1024
 # Stay signed in across browser restarts (sliding refresh on each visit).
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=180)
@@ -2065,7 +2122,11 @@ def _attach_session_user():
     g.is_host_user = False
     if not uid:
         return None
-    conn = db()
+    try:
+        conn = db()
+    except Exception as err:
+        print("attach db:", err, flush=True)
+        return None
     try:
         user = _restore_user_row(conn, int(uid))
         if not user:
@@ -2087,10 +2148,14 @@ def _attach_session_user():
             g.is_table_owner = is_table_host(conn, tid, user["id"])
         g.is_host_user = is_host_user(conn, user["id"])
         return user
-    except Exception:
+    except Exception as err:
+        print("attach user:", err, flush=True)
         return None
     finally:
-        conn.close()
+        try:
+            conn.close()
+        except Exception:
+            pass
 
 
 def is_loopback_request() -> bool:
@@ -2364,6 +2429,10 @@ def login_required(view):
 def require_account():
     endpoint = request.endpoint or ""
     path = request.path or ""
+    try:
+        _ensure_host_static()
+    except Exception:
+        pass
 
     # CSRF on every mutating request (signed-in and anonymous). Tokens come from
     # the hidden field, X-CSRF-Token header (base.html injects both), or a
@@ -2952,6 +3021,27 @@ def home():
     except Exception as err:
         print("home template failed:", err, flush=True)
         return _HOME_FALLBACK, 200, {"Content-Type": "text/html; charset=utf-8"}
+
+
+@app.errorhandler(Exception)
+def _unhandled_error(err):
+    if isinstance(err, HTTPException):
+        return err
+    import traceback
+
+    traceback.print_exc()
+    if (request.path or "/") in ("/", ""):
+        return _HOME_FALLBACK, 200, {"Content-Type": "text/html; charset=utf-8"}
+    return (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Blade Alien</title></head>"
+        "<body style='font-family:sans-serif;background:#121212;color:#eee;padding:40px'>"
+        "<h1>Blade Alien</h1><p>That page hit an error. Try Home or sign in again.</p>"
+        "<p><a href='/' style='color:#4da6ff'>Home</a> · "
+        "<a href='/login' style='color:#4da6ff'>Sign in</a></p>"
+        "</body></html>",
+        500,
+        {"Content-Type": "text/html; charset=utf-8"},
+    )
 
 
 @app.route("/tutorial")
