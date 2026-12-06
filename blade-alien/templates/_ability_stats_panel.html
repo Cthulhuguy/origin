@@ -1,0 +1,71 @@
+{# Shared Abilities / Stats panel: shows what to roll, class mods, Auto Generate.
+   Usage: {% from "_ability_stats_panel.html" import ability_stats_panel with context %}
+          {{ ability_stats_panel('mork_borg') }}
+#}
+{% macro ability_stats_panel(panel_key) -%}
+{%- set panel = (chargen_ability_panels or {}).get(panel_key) -%}
+{%- if panel and panel.get('abilities') -%}
+{%- set accent = panel.accent or '#888' -%}
+{%- set fg = panel.fg or '#ccc' -%}
+{%- set bg = panel.bg or 'rgba(0,0,0,0.35)' -%}
+{%- set edge = panel.border or accent -%}
+{%- set prefix = panel.field_prefix or 'ability_' -%}
+{%- set uid = 'abil-' ~ panel.key -%}
+<fieldset id="{{ uid }}" class="chargen-ability-panel" data-panel-key="{{ panel.key }}"
+    style="margin: 14px 0; border: 1px solid {{ edge }}; background: {{ bg }}; padding: 12px 14px; border-radius: 4px; max-width: 920px; color: {{ fg }};">
+    <legend style="color: {{ accent }}; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 8px; font-weight: bold; font-size: 13px;">
+        {{ panel.title or 'Abilities / Stats' }} — what to roll
+    </legend>
+    {% if panel.map_legend %}
+    <p style="margin: 0 0 10px; font-size: 12px; line-height: 1.45; opacity: 0.95;">{{ panel.map_legend }}</p>
+    {% endif %}
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;">
+        <button type="button" class="chargen-abil-auto" data-panel="{{ panel.key }}"
+            style="background: {{ accent }}; color: #000; font-weight: bold; border: none; padding: 8px 14px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.4px;">
+            🎲 {{ panel.auto_label or 'Auto generate' }}
+        </button>
+        <button type="button" class="chargen-abil-clear" data-panel="{{ panel.key }}"
+            style="background: transparent; color: {{ accent }}; border: 1px solid {{ edge }}; padding: 8px 14px; cursor: pointer;">
+            Clear
+        </button>
+        <span class="chargen-abil-status" data-panel="{{ panel.key }}" style="font-size: 12px; color: {{ accent }};"></span>
+    </div>
+    <div id="{{ uid }}-class-notes" class="chargen-abil-class-notes" data-panel="{{ panel.key }}"
+        style="display:none; margin: 0 0 10px; padding: 8px 10px; border: 1px dashed {{ edge }}; font-size: 12px; line-height: 1.45;"></div>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+                <tr style="text-align: left; border-bottom: 1px solid {{ edge }};">
+                    <th style="padding: 6px 4px; color: {{ accent }};">Ability</th>
+                    <th style="padding: 6px 4px; color: {{ accent }};">Roll</th>
+                    <th style="padding: 6px 4px; color: {{ accent }};">Class / Archetype mod</th>
+                    <th style="padding: 6px 4px; color: {{ accent }};">Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for a in panel.abilities %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                    <td style="padding: 8px 4px; font-weight: bold;">{{ a.label or a.id }}</td>
+                    <td style="padding: 8px 4px;" class="chargen-abil-base" data-panel="{{ panel.key }}" data-abil="{{ a.id }}">{{ a.base }}</td>
+                    <td style="padding: 8px 4px;" class="chargen-abil-mod" data-panel="{{ panel.key }}" data-abil="{{ a.id }}">—</td>
+                    <td style="padding: 8px 4px;">
+                        <input type="number" name="{{ prefix }}{{ a.id }}" id="{{ uid }}-{{ a.id }}"
+                            class="chargen-abil-input" data-panel="{{ panel.key }}" data-abil="{{ a.id }}"
+                            placeholder="—"
+                            style="width: 72px; background: #111; color: {{ fg }}; border: 1px solid {{ edge }}; padding: 4px 6px;">
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p style="margin: 8px 0 0; font-size: 11px; opacity: 0.75;">
+        Leave scores blank for Generate to roll by the rules. Auto Generate fills scores from the rules
+        (including the selected class/archetype mods). Cleared scores stay Random.
+        Every class always lists its ability/stat modifiers and the specific extras it comes with —
+        new games should register the same package via the ability-panel catalog.
+    </p>
+</fieldset>
+<script type="application/json" id="{{ uid }}-data">{{ panel | tojson }}</script>
+{%- endif -%}
+{%- endmacro %}

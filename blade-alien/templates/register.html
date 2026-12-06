@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block bg_page %}Home{% endblock %}
+{% block content %}
+<div style="max-width: 420px; margin: 40px auto; background: rgba(18,18,18,0.92); border: 1px solid #00f3ff; padding: 24px; border-radius: 8px;">
+    <h2>Create account</h2>
+    <p style="color: #aaa;">Pick a username people will recognize. This account keeps your characters and stories. This is not email login.</p>
+    {% if needs_invite %}
+    <p style="color: #c9a86a; font-size: 13px;">An existing host must share a Table invite code before more accounts can register on this server.</p>
+    {% endif %}
+    {% if error %}<p style="color: #ff8a8a;">{{ error }}</p>{% endif %}
+    <form method="POST">
+{% include "_csrf_field.html" %}
+        <label>Username (3–24 letters, numbers, _)<br>
+            <input name="username" autocomplete="username" required style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+        </label>
+        <label>Your name (what the host sees at the table)<br>
+            <input name="display_name" autocomplete="name" placeholder="First name" style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+        </label>
+        {% if needs_invite %}
+        <label>Table invite code (from the host)<br>
+            <input name="invite_code" autocomplete="off" required style="width: 100%; margin: 6px 0 12px; padding: 8px; text-transform: uppercase;">
+        </label>
+        {% else %}
+        <label>Table invite code (optional for the first account)<br>
+            <input name="invite_code" autocomplete="off" style="width: 100%; margin: 6px 0 12px; padding: 8px; text-transform: uppercase;">
+        </label>
+        {% endif %}
+        <label>Password (8+ characters)<br>
+            <input name="password" type="password" autocomplete="new-password" required style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+        </label>
+        <label>Confirm password<br>
+            <input name="confirm" type="password" autocomplete="new-password" required style="width: 100%; margin: 6px 0 16px; padding: 8px;">
+        </label>
+        <button type="submit" style="padding: 8px 16px; font-weight: bold;">Create account</button>
+    </form>
+    <p style="margin-top: 16px;"><a href="{{ url_for('login') }}">Already have an account? Sign in</a>
+        · <a href="{{ url_for('tutorial') }}">Tutorial</a></p>
+</div>
+{% endblock %}
