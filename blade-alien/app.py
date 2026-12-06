@@ -90,6 +90,7 @@ from generators import mork_borg_la_beings
 from generators import kult_la_threats
 from generators import kult_story
 from generators import kult_tarot
+from generators import cursor_identity
 from generators.kult_story import generate_kult_story
 from generators.miami86_story import TABLES as MIAMI86_STORY_TABLES
 from generators.miami86_story import generate as generate_miami86_story
@@ -325,6 +326,8 @@ def _want_secure_cookies() -> bool:
         "RENDER_EXTERNAL_URL",
         "RAILWAY_PUBLIC_DOMAIN",
         "CURSOR_APPS_DOMAIN",
+        "CURSOR_APP_ID",
+        "VERCEL",
     ):
         if (os.environ.get(key) or "").strip():
             return True
@@ -379,6 +382,11 @@ def _secret_key() -> str:
                     return key
         except OSError:
             continue
+    app_id = (os.environ.get("CURSOR_APP_ID") or "").strip()
+    if app_id:
+        # Same key on every instance so session cookies survive cold starts
+        # even when SECRET_KEY is not in the environment.
+        return hmac.new(b"blade-alien-session-v1", app_id.encode("utf-8"), hashlib.sha256).hexdigest()
     key = secrets.token_hex(32)
     for path in (
         Path("/tmp/blade_alien_secret_key.txt"),
@@ -1408,6 +1416,7 @@ def init_db():
     try:
         for table, col, spec in (
             ("users", "display_name", "display_name TEXT DEFAULT ''"),
+            ("users", "cursor_sub", "cursor_sub TEXT"),
             ("play_members", "real_name", "real_name TEXT DEFAULT ''"),
             ("play_tables", "archived", "archived INTEGER NOT NULL DEFAULT 0"),
             ("play_tables", "archived_at", "archived_at TEXT"),
@@ -1416,6 +1425,13 @@ def init_db():
             cols = {row[1] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
             if col not in cols:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {spec}")
+        try:
+            conn.execute(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_cursor_sub "
+                "ON users(cursor_sub) WHERE cursor_sub IS NOT NULL AND cursor_sub != ''"
+            )
+        except sqlite3.OperationalError:
+            pass
         backfill_table_games(conn)
     except sqlite3.OperationalError as err:
         print("init_db skip table columns:", err, flush=True)
@@ -1530,7 +1546,16 @@ def init_db():
 
 
 def current_user_id():
-    return session.get("user_id")
+    uid = session.get("user_id")
+    if uid:
+        return uid
+    user = getattr(g, "user", None)
+    if user is not None:
+        try:
+            return user["id"]
+        except Exception:
+            return None
+    return None
 
 
 def current_table_id():
@@ -2112,15 +2137,139 @@ def _restore_user_row(conn, uid: int):
     return load_user(conn, uid)
 
 
+def _username_from_identity(ident: dict) -> str:
+    email = str(ident.get("email") or "")
+    local = email.split("@")[0] if email else ""
+    name = str(ident.get("name") or "")
+    for raw in (local, name):
+        slug = re.sub(r"[^A-Za-z0-9_]", "_", raw)[:24]
+        slug = re.sub(r"_+", "_", slug).strip("_")
+        if USERNAME_RE.match(slug):
+            return slug
+    digest = hashlib.sha256(str(ident.get("sub") or "").encode("utf-8")).hexdigest()[:8]
+    return f"player_{digest}"
+
+
+def _stamp_session_from_user(user, *, remember: bool = True) -> None:
+    """Keep this request signed in without wiping an existing CSRF / table cookie."""
+    uid = int(user["id"])
+    session["user_id"] = uid
+    session.permanent = bool(remember)
+    try:
+        session["username"] = user["username"]
+        if "display_name" in user.keys():
+            session["display_name"] = user["display_name"] or user["username"]
+        elif user["username"]:
+            session["display_name"] = user["username"]
+    except Exception:
+        pass
+    if not (session.get("_csrf") or "").strip():
+        tok = _csrf_hmac(uid)
+        session["_csrf"] = tok
+        g._csrf_token = tok
+
+
+def _bind_cursor_sub(conn, user, sub: str):
+    if not user or not sub:
+        return user
+    try:
+        keys = user.keys()
+    except Exception:
+        keys = ()
+    if "cursor_sub" in keys and (user["cursor_sub"] or "") == sub:
+        return user
+    try:
+        conn.execute("UPDATE users SET cursor_sub = ? WHERE id = ?", (sub, user["id"]))
+        conn.commit()
+    except sqlite3.Error:
+        return user
+    return load_user(conn, user["id"]) or user
+
+
+def _lookup_cursor_sub(conn, sub: str):
+    sub = (sub or "").strip()
+    if not sub:
+        return None
+    try:
+        return conn.execute(
+            "SELECT * FROM users WHERE cursor_sub = ? AND cursor_sub != ''",
+            (sub,),
+        ).fetchone()
+    except sqlite3.OperationalError:
+        return None
+
+
+def _user_from_cursor_identity(conn, ident: dict):
+    sub = str(ident.get("sub") or "").strip()
+    if not sub:
+        return None
+    row = _lookup_cursor_sub(conn, sub)
+    if row:
+        return row
+    username = _username_from_identity(ident)
+    display = (str(ident.get("name") or "").strip() or username)[:80]
+    base = username
+    n = 0
+    while conn.execute(
+        "SELECT 1 FROM users WHERE lower(username) = lower(?)",
+        (username,),
+    ).fetchone():
+        n += 1
+        suffix = str(n)
+        username = (base[: max(3, 24 - len(suffix))] + suffix)[:24]
+        if n > 50:
+            username = f"player_{hashlib.sha256(sub.encode()).hexdigest()[:8]}"
+            break
+    placeholder = generate_password_hash(secrets.token_urlsafe(32))
+    created = datetime.utcnow().isoformat()
+    try:
+        conn.execute(
+            """
+            INSERT INTO users (username, password_hash, created_at, display_name, cursor_sub)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (username, placeholder, created, display, sub),
+        )
+        conn.commit()
+    except sqlite3.OperationalError:
+        try:
+            conn.execute(
+                "INSERT INTO users (username, password_hash, created_at) VALUES (?, ?, ?)",
+                (username, placeholder, created),
+            )
+            conn.commit()
+            row = conn.execute(
+                "SELECT * FROM users WHERE lower(username) = lower(?)",
+                (username,),
+            ).fetchone()
+            return _bind_cursor_sub(conn, row, sub)
+        except sqlite3.Error:
+            return None
+    except sqlite3.IntegrityError:
+        existing = conn.execute(
+            "SELECT * FROM users WHERE cursor_sub = ?",
+            (sub,),
+        ).fetchone()
+        if existing:
+            return existing
+        return None
+    return conn.execute("SELECT * FROM users WHERE cursor_sub = ?", (sub,)).fetchone()
+
+
 def _attach_session_user():
-    """Keep g.user from the signed-in cookie on every page, including public Home."""
+    """Keep g.user from Cursor identity or the Flask cookie, including public Home."""
     uid = session.get("user_id")
     g.user = None
     g.table = None
     g.table_id = None
     g.is_table_owner = False
     g.is_host_user = False
-    if not uid:
+    ident = None
+    try:
+        ident = cursor_identity.read_identity(request.headers)
+    except Exception:
+        ident = None
+    if not uid and not ident:
         return None
     try:
         conn = db()
@@ -2128,16 +2277,36 @@ def _attach_session_user():
         print("attach db:", err, flush=True)
         return None
     try:
-        user = _restore_user_row(conn, int(uid))
+        user = None
+        if ident:
+            try:
+                user = _lookup_cursor_sub(conn, ident.get("sub") or "")
+            except Exception as err:
+                print("attach identity lookup:", err, flush=True)
+                user = None
+            if not user and uid:
+                cookie_user = _restore_user_row(conn, int(uid))
+                if cookie_user:
+                    existing_sub = ""
+                    try:
+                        if "cursor_sub" in cookie_user.keys():
+                            existing_sub = (cookie_user["cursor_sub"] or "").strip()
+                    except Exception:
+                        existing_sub = ""
+                    if not existing_sub or existing_sub == ident.get("sub"):
+                        user = _bind_cursor_sub(conn, cookie_user, ident.get("sub") or "")
+            if not user:
+                try:
+                    user = _user_from_cursor_identity(conn, ident)
+                except Exception as err:
+                    print("attach identity:", err, flush=True)
+                    user = None
+        if not user and uid:
+            user = _restore_user_row(conn, int(uid))
         if not user:
             return None
         g.user = user
-        try:
-            session["username"] = user["username"]
-            if "display_name" in user.keys():
-                session["display_name"] = user["display_name"] or user["username"]
-        except Exception:
-            pass
+        _stamp_session_from_user(user, remember=True)
         tid = session.get("table_id")
         if tid and not is_member(conn, tid, user["id"]):
             session.pop("table_id", None)
@@ -2434,6 +2603,23 @@ def require_account():
     except Exception:
         pass
 
+    # User uploads live outside static/ and are only served via /user-files/ with
+    # membership/ownership checks. Block any normalized /static/uploads path too.
+    norm_segments = [seg.lower() for seg in path.replace("\\", "/").split("/") if seg and seg != "."]
+    if (
+        len(norm_segments) >= 2
+        and norm_segments[0] == "static"
+        and norm_segments[1] == "uploads"
+    ) or (endpoint == "static" and str((request.view_args or {}).get("filename") or "").replace("\\", "/").lstrip("/").lower().startswith("uploads")):
+        abort(403)
+
+    if endpoint == "static" or path.startswith("/static/"):
+        return None
+
+    # Attach before CSRF so a Cursor-identity viewer has user_id + token
+    # on the same request (hosted SQLite is empty on cold start).
+    user = _attach_session_user()
+
     # CSRF on every mutating request (signed-in and anonymous). Tokens come from
     # the hidden field, X-CSRF-Token header (base.html injects both), or a
     # matching csrf cookie with a same-site Origin/Referer.
@@ -2443,9 +2629,12 @@ def require_account():
             if uid_sess:
                 # Keep session/_csrf aligned with the HMAC so templates and meta
                 # tags emit a stable token the client can send back.
-                tok = _csrf_hmac(int(uid_sess))
-                session["_csrf"] = tok
-                g._csrf_token = tok
+                # Do not overwrite a still-valid anonymous token on this request;
+                # _validate_csrf accepts either HMAC or the session token.
+                if not (session.get("_csrf") or "").strip():
+                    tok = _csrf_hmac(int(uid_sess))
+                    session["_csrf"] = tok
+                    g._csrf_token = tok
             if not _validate_csrf():
                 wants_json = (
                     request.form.get("as_json") == "1"
@@ -2475,20 +2664,6 @@ def require_account():
                 fallback_url = url_for("login" if not uid_sess else "home")
                 return redirect(_safe_local_next(ref_path, fallback_url))
 
-    # User uploads live outside static/ and are only served via /user-files/ with
-    # membership/ownership checks. Block any normalized /static/uploads path too.
-    norm_segments = [seg.lower() for seg in path.replace("\\", "/").split("/") if seg and seg != "."]
-    if (
-        len(norm_segments) >= 2
-        and norm_segments[0] == "static"
-        and norm_segments[1] == "uploads"
-    ) or (endpoint == "static" and str((request.view_args or {}).get("filename") or "").replace("\\", "/").lstrip("/").lower().startswith("uploads")):
-        abort(403)
-
-    if endpoint == "static" or path.startswith("/static/"):
-        return None
-
-    user = _attach_session_user()
     if endpoint in OPEN_ENDPOINTS:
         return None
     if not user:
@@ -7874,7 +8049,7 @@ def register():
                 )
                 conn.commit()
                 user = conn.execute(
-                    "SELECT id FROM users WHERE lower(username) = lower(?)",
+                    "SELECT * FROM users WHERE lower(username) = lower(?)",
                     (username,),
                 ).fetchone()
                 if join_table and user:
@@ -7906,14 +8081,13 @@ def login():
         request.args.get("next") or request.form.get("next"),
         url_for("home"),
     )
-    signed_in = None
-    sid = session.get("user_id")
-    if sid:
-        conn = db()
-        signed_in = load_user(conn, sid)
-        conn.close()
-        if not signed_in:
-            session.clear()
+    signed_in = getattr(g, "user", None)
+    if not signed_in:
+        sid = session.get("user_id")
+        if sid:
+            conn = db()
+            signed_in = load_user(conn, sid)
+            conn.close()
     error = ""
     notice = ""
     if request.method == "POST":
