@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+{% block bg_page %}Stories{% endblock %}
+{% block content %}
+<style>
+    .tr-wrap { max-width: 1100px; margin: 20px auto; background: rgba(12,10,16,0.92); border: 1px solid #6b5a9a; padding: 22px 24px 36px; border-radius: 8px; color: #e4dcf0; }
+    .tr-wrap h1 { margin: 0 0 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .tr-lede { color: #b8acc8; line-height: 1.55; max-width: 820px; }
+    .tr-decks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 10px; }
+    @media (max-width: 720px) { .tr-decks { grid-template-columns: 1fr; } }
+    .tr-deck { cursor: pointer; border: 1px solid #564a78; background: #140f1c; border-radius: 8px; padding: 16px 14px; text-align: left; color: inherit; }
+    .tr-deck h2 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tr-deck p { margin: 0; color: #b8acc8; font-size: 13px; line-height: 1.45; }
+    .tr-deck.is-active { border-color: #c4a0ff; box-shadow: 0 0 0 2px #c4a0ff inset; }
+    .tr-deck[data-deck="golden_dawn"].is-active { border-color: #d4af37; box-shadow: 0 0 0 2px #d4af37 inset; }
+    .tr-deck[data-deck="thoth"].is-active { border-color: #c45c26; box-shadow: 0 0 0 2px #c45c26 inset; }
+    .tr-deck[data-deck="traditional"].is-active { border-color: #6aa8e8; box-shadow: 0 0 0 2px #6aa8e8 inset; }
+    .tr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+    .tr-tabs button { background: #1a0a1a; color: #e8c8e8; border: 1px solid #6b5a9a; padding: 8px 14px; cursor: pointer; border-radius: 4px; font-weight: 600; }
+    .tr-tabs button.is-active { background: #6b5a9a; color: #fff; }
+    .tr-panel { display: none; }
+    .tr-panel.is-active { display: block; }
+    .tr-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0; }
+    .tr-controls label { font-size: 13px; color: #c0a0c0; display: block; }
+    .tr-controls select, .tr-controls input, .tr-controls button, .tr-controls textarea {
+        background: #1a0a1a; color: #f0d8f0; border: 1px solid #6b5a9a; padding: 8px 12px; border-radius: 4px;
+    }
+    .tr-controls button { background: #6b5a9a; color: #fff; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tr-controls button.secondary { background: #1a0a1a; color: #e0b0e0; }
+    .tr-spread { display: grid; gap: 12px; margin: 18px 0; }
+    .tr-spread[data-count="1"] { grid-template-columns: minmax(180px, 280px); justify-content: center; }
+    .tr-spread[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+    .tr-spread[data-count="5"] { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; }
+    .tr-slot { background: #100610; border: 1px dashed #5a2040; border-radius: 8px; min-height: 140px; padding: 8px; text-align: center; }
+    .tr-spread[data-count="5"] .tr-slot[data-slot="top"] { grid-column: 2; grid-row: 1; }
+    .tr-spread[data-count="5"] .tr-slot[data-slot="left"] { grid-column: 1; grid-row: 2; }
+    .tr-spread[data-count="5"] .tr-slot[data-slot="center"] { grid-column: 2; grid-row: 2; border-style: solid; border-color: #a03080; }
+    .tr-spread[data-count="5"] .tr-slot[data-slot="right"] { grid-column: 3; grid-row: 2; }
+    .tr-spread[data-count="5"] .tr-slot[data-slot="bottom"] { grid-column: 2; grid-row: 3; }
+    .tr-slot .slot-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #c080c0; margin-bottom: 6px; }
+    .tr-slot .q { font-size: 12px; color: #a888a8; min-height: 2.4em; line-height: 1.3; }
+    .tr-slot .drawn-name { margin-top: 6px; font-size: 14px; font-weight: 700; color: #f0d0f0; }
+    .tr-slot .drawn-mean { font-size: 12px; color: #a890a8; margin-top: 4px; line-height: 1.35; }
+    .tr-slot.is-rev .drawn-name { transform: rotate(180deg); display: inline-block; }
+    .tr-log { background: #100610; border: 1px solid #3a1535; border-radius: 6px; padding: 12px 14px; margin-top: 14px; white-space: pre-wrap; font-size: 13px; line-height: 1.5; color: #d0b8d0; min-height: 80px; }
+    .tr-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .tr-card-box { background: #140814; border: 1px solid #3a1535; border-radius: 6px; padding: 12px 14px; }
+    .tr-card-box h4 { margin: 0 0 6px; color: #f0c0d0; }
+    .tr-card-box p { margin: 0; color: #b8a0a0; font-size: 0.92rem; line-height: 1.45; }
+    .tr-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .tr-filter input, .tr-filter select { background: #1a0a1a; color: #f0d8f0; border: 1px solid #5a2020; padding: 7px 10px; border-radius: 4px; }
+    .tr-filter input { min-width: 180px; flex: 1; }
+    .tr-deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .tr-thumb { background: #120612; border: 1px solid #3a1535; border-radius: 6px; padding: 8px; cursor: pointer; text-align: center; }
+    .tr-thumb .name { margin-top: 6px; font-size: 12px; font-weight: 700; color: #f0d0d0; }
+    .tr-thumb .meta { font-size: 10px; color: #987878; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tr-detail { display: none; margin-top: 18px; background: #140814; border: 1px solid #5a2020; border-radius: 8px; padding: 16px; }
+    .tr-detail.is-open { display: block; }
+    .tr-note { color: #987878; font-size: 12px; margin-top: 8px; }
+    .tr-status { font-size: 13px; color: #e080c0; font-weight: bold; }
+</style>
+
+<script type="application/json" id="tarot-data">{{ tarot | tojson }}</script>
+<div class="tr-wrap" id="tarot-root">
+    <h1>Tarot</h1>
+    <p class="tr-lede">{{ tarot.how_to_use.intro }}</p>
+    <p class="tr-note">Three decks. Same GM rules as Alien and Blade Runner: no puppeting, no unearned clues, players roll, one beat at a time. Saved readings attach on Stories as GM influence.</p>
+
+    <div class="tr-decks" role="list">
+        {% for d in tarot.decks %}
+        <button type="button" class="tr-deck{% if loop.first %} is-active{% endif %}" data-deck="{{ d.id }}">
+            <h2>{{ d.name }}</h2>
+            <p>{{ d.blurb }}</p>
+            <p class="tr-note">{{ d.size }} cards · {{ d.short }}</p>
+        </button>
+        {% endfor %}
+    </div>
+
+    <div class="tr-tabs" role="tablist">
+        <button type="button" class="is-active" data-tab="howto">How to use</button>
+        <button type="button" data-tab="reading">Draw &amp; GM influence</button>
+        <button type="button" data-tab="deck">Card deck</button>
+    </div>
+
+    <section class="tr-panel is-active" id="tr-panel-howto">
+        <h2>Ways to use the Tarot as a Gamemaster</h2>
+        <div class="tr-grid-2">
+            {% for way in tarot.how_to_use.ways %}
+            <div class="tr-card-box"><h4>{{ way.title }}</h4><p>{{ way.text }}</p></div>
+            {% endfor %}
+        </div>
+        <h2>Basic guidelines</h2>
+        <div class="tr-grid-2">
+            {% for g in tarot.how_to_use.guidelines %}
+            <div class="tr-card-box"><h4>{{ g.title }}</h4><p>{{ g.text }}</p></div>
+            {% endfor %}
+        </div>
+        <h2>During play</h2>
+        <ul style="color:#b8a0a0; line-height:1.55;">
+            {% for tip in tarot.how_to_use.during_play %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+        <h2>Spreads</h2>
+        <div class="tr-grid-2">
+            {% for t in tarot.templates %}
+            <div class="tr-card-box">
+                <h4>{{ t.name }}</h4>
+                <ol style="margin:0; padding-left:18px; color:#b8a0a0; font-size:0.92rem; line-height:1.45;">
+                    {% for q in t.cards %}<li>{{ q }}</li>{% endfor %}
+                </ol>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="tr-panel" id="tr-panel-reading">
+        <h2>Draw for the Active Game</h2>
+        <p class="tr-lede">Shuffle a question into the deck, pick a spread, draw. Name the reading to attach it on Stories as GM influence.</p>
+        <div class="tr-controls">
+            <div>
+                <label for="tr-spread">Spread</label>
+                <select id="tr-spread">
+                    {% for s in tarot.spreads %}
+                    <option value="{{ s.id }}"{% if s.id == 'five' %} selected{% endif %}>{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="flex:1; min-width:200px;">
+                <label for="tr-question">Question (optional)</label>
+                <input type="text" id="tr-question" placeholder="e.g. What is hunting the crew on LV-426?" style="width:100%;">
+            </div>
+            <button type="button" id="tr-draw">Shuffle &amp; draw</button>
+            <button type="button" class="secondary" id="tr-clear">Clear</button>
+        </div>
+        <div id="tr-spread-board" class="tr-spread" data-count="5"></div>
+
+        <div id="tr-name-box" style="display:none; margin:14px 0; padding:14px; border:1px solid #6b5a9a; background:#1a0818; border-radius:6px;">
+            <label for="tr-reading-name" style="display:block; font-size:13px; color:#f0c8c8; font-weight:600; margin-bottom:6px;">Name this reading</label>
+            <p class="tr-note" style="margin-top:0;">Once generated, give it a name. It appears in Stories for Alien and Blade Runner GM prompts.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <input type="text" id="tr-reading-name" maxlength="120" placeholder="e.g. Hadley's last night" style="flex:1; min-width:200px;">
+                <button type="button" id="tr-save">Save named reading</button>
+                <span id="tr-save-status" class="tr-status"></span>
+            </div>
+        </div>
+
+        <h3>Saved readings</h3>
+        <p class="tr-lede" style="font-size:13px;">Named draws you saved. Same list feeds Stories.</p>
+        <div id="tr-saved-list">
+            {% set groups = tarot_reading_groups if tarot_reading_groups is defined else [] %}
+            {% if groups %}
+            {% for g in groups %}
+            <div class="tr-saved-group" data-template="{{ g.id }}" style="margin-bottom:10px;{% if not g.readings %}display:none;{% endif %}">
+                <div style="font-size:12px; color:#e08080; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;">{{ g.name }}</div>
+                <ul style="margin:0; padding-left:18px; color:#d0b0b0; font-size:13px; line-height:1.5;">
+                    {% for r in g.readings %}
+                    <li data-reading-id="{{ r.id }}">
+                        <strong style="color:#f0d8d8;">{{ r.name }}</strong>
+                        {% if r.question %}<span style="color:#988;"> — {{ r.question }}</span>{% endif %}
+                        <button type="button" class="secondary tr-delete" data-id="{{ r.id }}" style="margin-left:8px; padding:2px 8px; font-size:11px;">Delete</button>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+            {% endif %}
+            <p id="tr-saved-empty" style="color:#888; font-size:13px;{% if tarot_saved_readings %}display:none;{% endif %}">No named readings yet — shuffle &amp; draw, then name one.</p>
+        </div>
+
+        <h3>Reading notes</h3>
+        <div class="tr-log" id="tr-log">Draw cards to begin. Interpret each card against its spread question, then weave them into one story.</div>
+
+        <div class="tr-controls">
+            <button type="button" id="tr-gm">Generate GM prompt</button>
+            <button type="button" class="secondary" id="tr-copy" style="display:none;">Copy GM prompt</button>
+            <span id="tr-gm-status" class="tr-status"></span>
+        </div>
+        <textarea id="tr-gm-out" rows="18" readonly style="display:none; width:100%; margin-top:10px; padding:14px; background:#0a050a; color:#e8d0e8; border:1px solid #6b5a9a; font-family:monospace; font-size:12px; line-height:1.5; white-space:pre-wrap;"></textarea>
+    </section>
+
+    <section class="tr-panel" id="tr-panel-deck">
+        <h2>Card deck &amp; meanings</h2>
+        <p class="tr-lede">Browse the active deck. Click a card for upright and reversed notes.</p>
+        <div class="tr-filter">
+            <input type="search" id="tr-search" placeholder="Search name or meaning…" aria-label="Search cards">
+            <select id="tr-arcana">
+                <option value="all">All arcana</option>
+                <option value="major">Major</option>
+                <option value="minor">Minor</option>
+            </select>
+        </div>
+        <div class="tr-deck-grid" id="tr-deck-grid"></div>
+        <div class="tr-detail" id="tr-detail"></div>
+    </section>
+</div>
+
+<script>
+(function () {
+    const DATA = JSON.parse(document.getElementById('tarot-data').textContent);
+    let deckId = (DATA.decks[0] && DATA.decks[0].id) || 'golden_dawn';
+    let lastDraw = null;
+
+    function csrf() {
+        const m = document.querySelector('meta[name="csrf-token"]');
+        if (m && m.content) return m.content;
+        const f = document.querySelector('input[name="_csrf"]');
+        return f ? f.value : '';
+    }
+    function headers() {
+        return { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf() };
+    }
+    function spreadMeta() {
+        const sid = document.getElementById('tr-spread').value;
+        return (DATA.spreads || []).find(function (s) { return s.id === sid; }) || DATA.spreads[2];
+    }
+    function cardsForDeck() {
+        return (DATA.cards_by_deck && DATA.cards_by_deck[deckId]) || [];
+    }
+    function setDeck(id) {
+        deckId = id;
+        document.querySelectorAll('.tr-deck').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-deck') === id);
+        });
+        renderBoard(null);
+        renderCatalog();
+        lastDraw = null;
+        document.getElementById('tr-name-box').style.display = 'none';
+        document.getElementById('tr-log').textContent = 'Draw cards to begin. Interpret each card against its spread question, then weave them into one story.';
+    }
+    function renderBoard(drawn) {
+        const spread = spreadMeta();
+        const board = document.getElementById('tr-spread-board');
+        board.setAttribute('data-count', String(spread.count));
+        board.innerHTML = '';
+        const bySlot = {};
+        (drawn && drawn.cards || []).forEach(function (c) { bySlot[c.slot] = c; });
+        spread.positions.forEach(function (pos) {
+            const card = bySlot[pos.id];
+            const slot = document.createElement('div');
+            slot.className = 'tr-slot' + (card && card.reversed ? ' is-rev' : '');
+            slot.setAttribute('data-slot', pos.id);
+            let face = '<div class="face"></div>';
+            if (card) {
+                face = '<div class="drawn-name">' + escapeHtml(card.name) + '</div>'
+                    + '<div class="drawn-mean">' + escapeHtml(card.orientation) + ' · ' + escapeHtml(card.summary || '') + '</div>';
+            }
+            slot.innerHTML = '<div class="slot-label">' + escapeHtml(pos.label) + '</div><div class="q">' + escapeHtml(pos.ask) + '</div>' + face;
+            board.appendChild(slot);
+        });
+    }
+    function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+    }
+    function renderCatalog() {
+        const q = (document.getElementById('tr-search').value || '').toLowerCase();
+        const arc = document.getElementById('tr-arcana').value;
+        const grid = document.getElementById('tr-deck-grid');
+        grid.innerHTML = '';
+        cardsForDeck().forEach(function (card) {
+            if (arc !== 'all' && card.arcana !== arc) return;
+            const blob = (card.name + ' ' + card.upright + ' ' + (card.suit || '')).toLowerCase();
+            if (q && blob.indexOf(q) === -1) return;
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'tr-thumb';
+            el.innerHTML = '<div class="meta">' + escapeHtml(card.arcana) + (card.suit ? ' · ' + escapeHtml(card.suit) : '') + '</div>'
+                + '<div class="name">' + escapeHtml(card.name) + '</div>';
+            el.addEventListener('click', function () { showDetail(card); });
+            grid.appendChild(el);
+        });
+    }
+    function showDetail(card) {
+        const box = document.getElementById('tr-detail');
+        box.className = 'tr-detail is-open';
+        box.innerHTML = '<div class="title" style="font-size:1.25rem; color:#f8d8d8; font-weight:700;">' + escapeHtml(card.name) + '</div>'
+            + '<div class="sub" style="color:#c08080; font-size:13px; margin-bottom:10px;">' + escapeHtml(card.correspondence || '') + '</div>'
+            + '<div class="tr-card-box" style="margin-bottom:8px;"><h4>Upright / well-dignified</h4><p>' + escapeHtml(card.upright) + '</p></div>'
+            + '<div class="tr-card-box"><h4>Reversed / ill-dignified</h4><p>' + escapeHtml(card.reversed) + '</p></div>';
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.querySelectorAll('.tr-deck').forEach(function (btn) {
+        btn.addEventListener('click', function () { setDeck(this.getAttribute('data-deck')); });
+    });
+    document.querySelectorAll('.tr-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.tr-tabs button').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            const tab = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tr-panel').forEach(function (p) { p.classList.remove('is-active'); });
+            document.getElementById('tr-panel-' + tab).classList.add('is-active');
+            if (tab === 'deck') renderCatalog();
+            if (tab === 'reading') renderBoard(lastDraw);
+        });
+    });
+    document.getElementById('tr-spread').addEventListener('change', function () { renderBoard(lastDraw); });
+    document.getElementById('tr-search').addEventListener('input', renderCatalog);
+    document.getElementById('tr-arcana').addEventListener('change', renderCatalog);
+    document.getElementById('tr-draw').addEventListener('click', async function () {
+        const res = await fetch('{{ url_for("tarot_draw") }}', {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({
+                deck_id: deckId,
+                spread_id: document.getElementById('tr-spread').value,
+                question: document.getElementById('tr-question').value
+            })
+        });
+        const body = await res.json();
+        if (!res.ok) {
+            document.getElementById('tr-log').textContent = body.error || 'Draw failed.';
+            return;
+        }
+        lastDraw = body;
+        renderBoard(body);
+        document.getElementById('tr-log').textContent = body.log_text || '';
+        document.getElementById('tr-name-box').style.display = 'block';
+        document.getElementById('tr-gm-out').style.display = 'none';
+        document.getElementById('tr-copy').style.display = 'none';
+    });
+    document.getElementById('tr-clear').addEventListener('click', function () {
+        lastDraw = null;
+        renderBoard(null);
+        document.getElementById('tr-name-box').style.display = 'none';
+        document.getElementById('tr-log').textContent = 'Draw cards to begin.';
+        document.getElementById('tr-gm-out').style.display = 'none';
+    });
+    document.getElementById('tr-save').addEventListener('click', async function () {
+        if (!lastDraw) return;
+        const name = document.getElementById('tr-reading-name').value.trim();
+        const res = await fetch('{{ url_for("save_tarot_reading") }}', {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({
+                name: name,
+                deck_id: lastDraw.deck_id,
+                spread_id: lastDraw.spread_id,
+                template_id: lastDraw.deck_id + ':' + lastDraw.spread_id,
+                question: lastDraw.question || '',
+                cards: lastDraw.cards,
+                log_text: lastDraw.log_text || ''
+            })
+        });
+        const body = await res.json();
+        document.getElementById('tr-save-status').textContent = body.error || (body.ok ? 'Saved.' : 'Could not save.');
+        if (body.ok) location.reload();
+    });
+    document.querySelectorAll('.tr-delete').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+            const id = this.getAttribute('data-id');
+            const res = await fetch('{{ url_for("delete_tarot_reading", reading_id=1) }}'.replace(/1$/, id), {
+                method: 'DELETE',
+                headers: headers()
+            });
+            const body = await res.json();
+            if (body.ok) location.reload();
+        });
+    });
+    document.getElementById('tr-gm').addEventListener('click', async function () {
+        if (!lastDraw) {
+            document.getElementById('tr-gm-status').textContent = 'Draw first.';
+            return;
+        }
+        const game = (localStorage.getItem('global_active_game') || 'Alien');
+        const res = await fetch('{{ url_for("tarot_prompt") }}', {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({
+                deck_id: lastDraw.deck_id,
+                deck_name: lastDraw.deck_name,
+                spread_id: lastDraw.spread_id,
+                spread_name: lastDraw.spread_name,
+                question: lastDraw.question || '',
+                cards: lastDraw.cards,
+                log_text: lastDraw.log_text || '',
+                name: document.getElementById('tr-reading-name').value.trim(),
+                game: game
+            })
+        });
+        const body = await res.json();
+        if (!res.ok) {
+            document.getElementById('tr-gm-status').textContent = body.error || 'Prompt failed.';
+            return;
+        }
+        const out = document.getElementById('tr-gm-out');
+        out.style.display = 'block';
+        out.value = body.text || body.gm_prompt || '';
+        document.getElementById('tr-copy').style.display = '';
+        document.getElementById('tr-gm-status').textContent = 'GM prompt ready for ' + game + '.';
+    });
+    document.getElementById('tr-copy').addEventListener('click', function () {
+        const out = document.getElementById('tr-gm-out');
+        out.select();
+        document.execCommand('copy');
+        document.getElementById('tr-gm-status').textContent = 'Copied.';
+    });
+    renderBoard(null);
+    renderCatalog();
+})();
+</script>
+{% endblock %}
