@@ -6,7 +6,8 @@ stay so the shared Flask app can boot; they return empty catalogs / no-ops.
 
 from __future__ import annotations
 
-from typing import Any
+import random
+from typing import Any, Callable, Optional
 
 CLASSES: dict[str, Any] = {}
 ARCHETYPES: dict[str, Any] = {}
@@ -94,7 +95,134 @@ class _Empty(dict):
 
 
 def public_lists(*args: Any, **kwargs: Any) -> dict[str, Any]:
-    return _Empty()
+    """Empty mythos bestiary, with the shared geography lists Kult stories use."""
+    from generators.colombian_cities import public_lists as colombian_lists
+    from generators.us_states import public_lists as state_lists
+    from generators.world_countries import public_lists as country_lists
+
+    data = _Empty()
+    data["countries"] = list(country_lists().get("countries") or [])
+    data["states"] = list(state_lists().get("states") or [])
+    data["colombian_cities"] = list(colombian_lists().get("colombian_cities") or [])
+    return data
+
+
+GEO_EXCLUDED_GAMES = frozenset(
+    {
+        "dragonbane",
+        "drakar och demoner",
+        "twilight sword",
+        "twilightsword",
+        "twilight_sword",
+        "blade runner",
+        "bladerunner",
+        "alien",
+    }
+)
+
+
+def game_allows_setting_geo(game: str | None) -> bool:
+    g = (game or "").strip().lower()
+    if not g:
+        return True
+    return not any(needle in g for needle in GEO_EXCLUDED_GAMES)
+
+
+def _geo_pick(raw: str | None, choices: list[str]) -> str:
+    val = (raw or "").strip()
+    if val in ("", "__NONE__", "None", "none"):
+        return ""
+    if val in ("__RANDOM__", "Random"):
+        return random.choice(choices) if choices else ""
+    if val in choices:
+        return val
+    return ""
+
+
+def format_geo_only_block(
+    *,
+    countries: list[str],
+    states: list[str],
+    colombian_cities_picked: list[str],
+) -> str:
+    lines = ["=== SETTING GEOGRAPHY (LOCKED) ==="]
+    if countries:
+        lines.append("Countries: " + "; ".join(countries))
+    if states:
+        lines.append("US states: " + "; ".join(states))
+    if colombian_cities_picked:
+        lines.append("Colombian cities: " + "; ".join(colombian_cities_picked))
+    lines.append("Keep these places. Do not move the scene to a different country or city.")
+    return "\n".join(lines)
+
+
+def apply_setting_geo_to_story(
+    built: dict[str, Any],
+    form_get: Callable[[str], Optional[str]] | None = None,
+    *,
+    game: str | None = None,
+) -> dict[str, Any]:
+    """Stamp Country / US State / Colombian City picks into a story briefing."""
+    if not isinstance(built, dict):
+        return built
+    game_name = game or built.get("game")
+    if not game_allows_setting_geo(str(game_name) if game_name else None):
+        return built
+    getter = form_get or (lambda _key: None)
+    lists = public_lists()
+    countries = [
+        name
+        for name in (
+            _geo_pick(getter(f"setting_country_{i}"), lists["countries"]) for i in (1, 2, 3)
+        )
+        if name
+    ]
+    states = [
+        name
+        for name in (
+            _geo_pick(getter(f"setting_state_{i}"), lists["states"]) for i in (1, 2, 3)
+        )
+        if name
+    ]
+    cities = [
+        name
+        for name in (
+            _geo_pick(getter(f"setting_colombian_city_{i}"), lists["colombian_cities"])
+            for i in (1, 2, 3)
+        )
+        if name
+    ]
+    if not (countries or states or cities):
+        return built
+    block = format_geo_only_block(
+        countries=countries,
+        states=states,
+        colombian_cities_picked=cities,
+    )
+    marker = "SETTING GEOGRAPHY (LOCKED)"
+    voice = "=== TABLE VOICE (EVERY GAME) ==="
+
+    def _with_block(val: str) -> str:
+        if marker in val:
+            return val
+        if voice in val:
+            return val.replace(voice, block.rstrip() + "\n\n" + voice, 1)
+        return val.rstrip() + "\n\n" + block
+
+    for key in ("text", "gm_prompt", "prompt"):
+        val = built.get(key)
+        if isinstance(val, str) and val.strip():
+            built[key] = _with_block(val)
+    if isinstance(built.get("gm_prompt"), str) and built["gm_prompt"].strip():
+        if not (isinstance(built.get("text"), str) and built["text"].strip()):
+            built["text"] = built["gm_prompt"]
+    elif isinstance(built.get("text"), str) and built["text"].strip():
+        if not (isinstance(built.get("gm_prompt"), str) and built["gm_prompt"].strip()):
+            built["gm_prompt"] = built["text"]
+    built["setting_countries"] = countries
+    built["setting_states"] = states
+    built["setting_colombian_cities"] = cities
+    return built
 
 
 def public_catalog(*args: Any, **kwargs: Any) -> dict[str, Any]:

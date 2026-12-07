@@ -1,0 +1,972 @@
+{
+  "The Academic": {
+    "occupations": [
+      "Professor",
+      "Student",
+      "Ph.D. candidate",
+      "Teacher",
+      "Public servant",
+      "Advisor",
+      "Politician",
+      "Author",
+      "Television show host",
+      "Aristocrat",
+      "Researcher",
+      "Psychologist",
+      "Archaeologist",
+      "Dilettante",
+      "Antiquarian"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Guardian",
+      "Occult Experience",
+      "Returned from the Other Side",
+      "Strange Disappearance"
+    ],
+    "disadvantages": [
+      "Nightmares",
+      "Obsession",
+      "Phobia",
+      "Repressed Memories",
+      "Rationalist",
+      "Stalker"
+    ],
+    "advantages": [
+      "Academic Network",
+      "Authority",
+      "Elite Education",
+      "Collector",
+      "Data Retrieval",
+      "Expert",
+      "Occult Studies",
+      "Elite Sport"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Agent": {
+    "occupations": [
+      "Open-source officer",
+      "Case officer",
+      "Counterterrorism analyst",
+      "Analytic methodologist",
+      "Special agent",
+      "Security professional",
+      "Operations officer",
+      "Collection management officer",
+      "Handler",
+      "Infiltrator",
+      "Spy",
+      "Sleeper agent"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Guardian",
+      "Occult Experience",
+      "Strange Disappearance",
+      "Victim of Medical Experiments"
+    ],
+    "disadvantages": [
+      "Lost Identity",
+      "Nightmares",
+      "Obsession",
+      "Rival",
+      "Stalker",
+      "Wanted"
+    ],
+    "advantages": [
+      "Moles",
+      "Burglar",
+      "Analyst",
+      "Explosives Expert",
+      "Tracer",
+      "Quick Thinker",
+      "Field Agent",
+      "Endure Trauma"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Artist": {
+    "occupations": [
+      "Author",
+      "Dancer",
+      "Actor",
+      "Painter",
+      "Videographer",
+      "Photographer",
+      "Designer",
+      "Model",
+      "Musician",
+      "Singer",
+      "Personal trainer",
+      "Cosmetologist",
+      "Television Host",
+      "Director",
+      "Reporter",
+      "Blogger"
+    ],
+    "dark_secrets": [
+      "Curse",
+      "Heir",
+      "Mental Illness",
+      "Pact with Dark Forces",
+      "Victim of Crime"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Depression",
+      "Drug Addict",
+      "Nightmares",
+      "Schizophrenia",
+      "Victim of Passion"
+    ],
+    "advantages": [
+      "Artistic Talent",
+      "Fascination",
+      "Notorious",
+      "Observant",
+      "Body Awareness",
+      "Enhanced Awareness",
+      "Forbidden Inspiration",
+      "Snake Charmer"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Avenger": {
+    "occupations": [
+      "Homemaker",
+      "Police Officer",
+      "Panhandler",
+      "Unemployed",
+      "Student",
+      "Criminal",
+      "Conspiracy theorist",
+      "Refugee",
+      "Prison escapee",
+      "Prize fighter",
+      "Widow(er)",
+      "Washed-up celebrity",
+      "Failed businessperson",
+      "Science experiment on the run"
+    ],
+    "dark_secrets": [
+      "Guardian",
+      "Returned from the Other Side",
+      "Strange Disappearance",
+      "Victim of Crime",
+      "Victim of Medical Experiments"
+    ],
+    "disadvantages": [
+      "Mental Compulsion",
+      "Nightmares",
+      "Schizophrenia",
+      "Stalker",
+      "Wanted"
+    ],
+    "advantages": [
+      "Animal Speaker",
+      "Instinct",
+      "Enhanced Awareness",
+      "Intimidating",
+      "Survival Instinct",
+      "Code of Honor",
+      "Eye for an Eye",
+      "Rage"
+    ],
+    "auto_disadvantage": "Oath of Revenge",
+    "sleeper": false
+  },
+  "The Broken": {
+    "occupations": [
+      "Homeless",
+      "Escaped mental patient",
+      "Street peddler",
+      "Street performer",
+      "Fence",
+      "Thief",
+      "Police",
+      "Drug dealer",
+      "Addict",
+      "Street artist",
+      "Freelance journalist",
+      "Tattoo artist",
+      "Abuse survivor",
+      "Normal person in the wrong place at the wrong time"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Mental Illness",
+      "Occult Experience",
+      "Returned from the Other Side",
+      "Victim of Medical Experiments"
+    ],
+    "disadvantages": [
+      "Drug Addict",
+      "Involuntary Medium",
+      "Mental Compulsion",
+      "Schizophrenia",
+      "Stalker"
+    ],
+    "advantages": [
+      "Street Contacts",
+      "Intuitive",
+      "Daredevil",
+      "Contagious Insanity",
+      "Enhanced Awareness",
+      "Magical Intuition",
+      "Sixth Sense",
+      "Wayfinder"
+    ],
+    "auto_disadvantage": "Broken",
+    "sleeper": false
+  },
+  "The Careerist": {
+    "occupations": [
+      "Lawyer",
+      "Businessman",
+      "Office worker",
+      "Director",
+      "CEO",
+      "Consultant",
+      "Bureaucrat",
+      "Politician",
+      "Jet setter",
+      "Yuppie",
+      "Salesman",
+      "Trainee",
+      "Aristocrat"
+    ],
+    "dark_secrets": [
+      "Curse",
+      "Guilty of Crime",
+      "Occult Experience",
+      "Pact with Dark Forces",
+      "Responsible for Medical Experiments"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Greedy",
+      "Haunted",
+      "Liar",
+      "Rationalist",
+      "Rival"
+    ],
+    "advantages": [
+      "Awe-Inspiring",
+      "Influential Friends",
+      "Network of Contacts",
+      "Notorious",
+      "Daredevil",
+      "Puppeteer",
+      "At any Cost",
+      "Opportunist"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Criminal": {
+    "occupations": [
+      "Thief",
+      "Robber",
+      "Dealer",
+      "Gang member",
+      "Homeless",
+      "Prize fighter",
+      "Corrupt cop",
+      "Enforcer",
+      "Club owner",
+      "Extortionist",
+      "Hitman",
+      "Face of the operation",
+      "Getaway driver",
+      "Con artist",
+      "Mobster",
+      "Muscle for hire"
+    ],
+    "dark_secrets": [
+      "Family Secret",
+      "Forbidden Knowledge",
+      "Guilty of Crime",
+      "Occult Experience",
+      "Victim of Crime"
+    ],
+    "disadvantages": [
+      "Bad Reputation",
+      "Drug Addict",
+      "Harassed",
+      "Nemesis",
+      "Sexual Neurosis",
+      "Wanted"
+    ],
+    "advantages": [
+      "Streetwise",
+      "Burglar",
+      "Escape Artist",
+      "Sixth Sense",
+      "Deadly Stare",
+      "Enforcer",
+      "Gang Leader",
+      "Streetfighter"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Cursed": {
+    "occupations": [
+      "Occultist",
+      "Cult escapee",
+      "Police officer",
+      "CEO",
+      "Detective",
+      "Military Officer",
+      "Gangster",
+      "Politician",
+      "Disability collector",
+      "Amateur magician",
+      "Celebrity",
+      "Jailbird",
+      "Businessman",
+      "Playboy",
+      "Refugee",
+      "Researcher",
+      "Internet celebrity"
+    ],
+    "dark_secrets": [
+      "Chosen One",
+      "Curse",
+      "Occult Experience",
+      "Pact with Dark Forces",
+      "Returned from the Other Side"
+    ],
+    "disadvantages": [
+      "Drug Addict",
+      "Greedy",
+      "Haunted",
+      "Nightmares",
+      "Stalker"
+    ],
+    "advantages": [
+      "Occult Studies",
+      "Bound",
+      "Magical Intuition",
+      "Death Drive",
+      "Ruthless",
+      "Desperate",
+      "Sealed Fate",
+      "To the Last Breath"
+    ],
+    "auto_disadvantage": "Condemned",
+    "sleeper": false
+  },
+  "The Deceiver": {
+    "occupations": [
+      "Model",
+      "Between jobs",
+      "Catfisher",
+      "Lover",
+      "Escort",
+      "Heir(ess)",
+      "Jetsetter",
+      "Party animal",
+      "Secretary",
+      "Party planner",
+      "Marriage swindler",
+      "Con artist",
+      "Gigolo",
+      "Scammer",
+      "Thief",
+      "Snitch",
+      "Pornstar"
+    ],
+    "dark_secrets": [
+      "Heir",
+      "Mental Illness",
+      "Occult Experience",
+      "Pact with Dark Forces",
+      "Victim of Crime"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Greedy",
+      "Liar",
+      "Nemesis",
+      "Sexual Neurosis",
+      "Wanted"
+    ],
+    "advantages": [
+      "Erotic",
+      "Impostor",
+      "Seducer",
+      "Backstab",
+      "Eye for Detail",
+      "Intuitive",
+      "Grudge",
+      "Manipulative"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Descendant": {
+    "occupations": [
+      "Antiquarian",
+      "Aristocrat",
+      "Author",
+      "Homeless",
+      "Tattoo artist",
+      "Occultist",
+      "Sect escapee",
+      "Preacher",
+      "Heir",
+      "Unemployed",
+      "Office worker",
+      "Craftsman",
+      "Forester"
+    ],
+    "dark_secrets": [
+      "Chosen One",
+      "Family Secret",
+      "Heir",
+      "Occult Experience",
+      "Pact with Dark Forces"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Haunted",
+      "Nightmares",
+      "Phobia",
+      "Repressed Memories",
+      "Stalker"
+    ],
+    "advantages": [
+      "Influential Friends",
+      "Intuitive",
+      "Occult Library",
+      "Artifact",
+      "Bound",
+      "Enhanced Awareness",
+      "Inner Power",
+      "Watchers"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Detective": {
+    "occupations": [
+      "Beat cop",
+      "Private eye",
+      "Lawyer",
+      "Investigator",
+      "Security guard",
+      "Investigative journalist",
+      "Intelligence officer",
+      "Detective",
+      "Medium",
+      "Hacker",
+      "Cryptologist",
+      "Conspiracy theorist"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Guilty of Crime",
+      "Occult Experience",
+      "Returned from the Other Side",
+      "Strange Disappearance"
+    ],
+    "disadvantages": [
+      "Drug Addict",
+      "Infirm",
+      "Nightmares",
+      "Repressed Memories",
+      "Stalker"
+    ],
+    "advantages": [
+      "Fast Talk",
+      "Interrogator",
+      "Instinct",
+      "Read a Crowd",
+      "Shadow",
+      "Crime Scene Investigator",
+      "Dreamer",
+      "Enhanced Awareness"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Doll": {
+    "occupations": [
+      "Child beauty contestant",
+      "Model",
+      "Stripper",
+      "Trophy wife",
+      "Gigolo",
+      "Actor",
+      "Escaped experiment",
+      "High school prom queen",
+      "Vlogger",
+      "Reality TV celebrity",
+      "Pornstar",
+      "Escort",
+      "Abuse survivor",
+      "Imprisoned innocent",
+      "Trafficking victim"
+    ],
+    "dark_secrets": [
+      "Chosen One",
+      "Guilty of Crime",
+      "Occult Experience",
+      "Victim of Crime",
+      "Victim of Medical Experiments"
+    ],
+    "disadvantages": [
+      "Harassed",
+      "Owned",
+      "Phobia",
+      "Sexual Neurosis",
+      "Stalker"
+    ],
+    "advantages": [
+      "Perpetual Victim",
+      "Backstab",
+      "Ice Cold",
+      "Sneak",
+      "Divine",
+      "Magnetic Attraction",
+      "Endure Trauma",
+      "Gritted Teeth"
+    ],
+    "auto_disadvantage": "Object of Desire",
+    "sleeper": false
+  },
+  "The Drifter": {
+    "occupations": [
+      "Homeless",
+      "Vagabond",
+      "Runaway",
+      "In witness protection",
+      "Draft dodger",
+      "Small-time crook",
+      "Backpacker",
+      "Refugee",
+      "Prison escapee",
+      "Traveling salesman",
+      "Courier",
+      "Day laborer",
+      "Outsider"
+    ],
+    "dark_secrets": [
+      "Curse",
+      "Family Secret",
+      "Mental Illness",
+      "Returned from the Other Side",
+      "Rootless"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Harassed",
+      "Haunted",
+      "Schizophrenia",
+      "Stalker",
+      "Wanted"
+    ],
+    "advantages": [
+      "Street Contacts",
+      "Driver",
+      "Improviser",
+      "Character Actor",
+      "Vigilant",
+      "Wanderer",
+      "Artifact",
+      "Enhanced Awareness"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Fixer": {
+    "occupations": [
+      "Mafia boss",
+      "Business person",
+      "Real estate agent",
+      "Dealer",
+      "Restaurateur",
+      "Club owner",
+      "Fence",
+      "Loan shark",
+      "Bookie",
+      "Advisor",
+      "Extortionist",
+      "Criminal",
+      "Consigliere"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Guilty of Crime",
+      "Heir",
+      "Pact with Dark Forces",
+      "Victim of Crime"
+    ],
+    "disadvantages": [
+      "Competitor",
+      "Cursed",
+      "Greedy",
+      "Jealousy",
+      "Liar",
+      "Stalker"
+    ],
+    "advantages": [
+      "Forked Tongue",
+      "Streetwise",
+      "Ace up the Sleeve",
+      "Backstab",
+      "Boss",
+      "Extortionist",
+      "Sixth Sense",
+      "Worldly"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Occultist": {
+    "occupations": [
+      "Antiquarian",
+      "Medium",
+      "Exorcist",
+      "Linguist",
+      "Unemployed",
+      "Theologian",
+      "Professor",
+      "Morgue employee",
+      "Teenager",
+      "Student",
+      "Bureaucrat",
+      "Disability collector",
+      "Librarian",
+      "Recent convert",
+      "Thelemic"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Guardian",
+      "Occult Experience",
+      "Pact with Dark Forces",
+      "Visitations"
+    ],
+    "disadvantages": [
+      "Guilt",
+      "Haunted",
+      "Involuntary Medium",
+      "Nightmares",
+      "Repressed Memories",
+      "Stalker"
+    ],
+    "advantages": [
+      "Crafty",
+      "Occult Library",
+      "Dabbler in the Occult",
+      "Dreamer",
+      "Enhanced Awareness",
+      "Exorcist",
+      "Magical Intuition",
+      "Thirst for Knowledge"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Prophet": {
+    "occupations": [
+      "Priest",
+      "Pastor",
+      "Imam",
+      "Rabbi",
+      "Sect leader",
+      "Sect member",
+      "Sect escapee",
+      "Prophet",
+      "Medium",
+      "Witch",
+      "Preacher",
+      "Healer",
+      "Missionary",
+      "Seer",
+      "Cultist",
+      "Idolater",
+      "Iconoclast",
+      "Elder",
+      "Oracle",
+      "Guru"
+    ],
+    "dark_secrets": [
+      "Chosen One",
+      "Forbidden Knowledge",
+      "Guardian",
+      "Occult Experience",
+      "Visitations"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Fanatic",
+      "Harassed",
+      "Involuntary Medium",
+      "Sexual Neurosis",
+      "Stalker"
+    ],
+    "advantages": [
+      "Charismatic Aura",
+      "Cult Leader",
+      "Enhanced Awareness",
+      "Exorcist",
+      "Lay on Hands",
+      "Voice of Insanity",
+      "Divine Champion",
+      "Good Samaritan"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Ronin": {
+    "occupations": [
+      "Contract killer",
+      "Hitman",
+      "Special agent",
+      "Special ops",
+      "Military experiment",
+      "Sniper",
+      "Spree killer"
+    ],
+    "dark_secrets": [
+      "Curse",
+      "Guardian",
+      "Occult Experience",
+      "Victim of Medical Experiments",
+      "Visitations"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Haunted",
+      "Marked",
+      "Nemesis",
+      "Nightmares",
+      "Wanted"
+    ],
+    "advantages": [
+      "Weapon Master",
+      "Chameleon",
+      "Exit Strategy",
+      "Manhunter",
+      "Sixth Sense",
+      "Lightning Fast",
+      "Sniper",
+      "Jaded"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Scientist": {
+    "occupations": [
+      "Doctor",
+      "Psychologist",
+      "Surgeon",
+      "Inventor",
+      "Engineer",
+      "Technician",
+      "Therapist",
+      "Physicist"
+    ],
+    "dark_secrets": [
+      "Forbidden Knowledge",
+      "Mental Illness",
+      "Responsible for Medical Experiments",
+      "Returned from the Other Side",
+      "Victim of Medical Experiments"
+    ],
+    "disadvantages": [
+      "Bad Reputation",
+      "Experiment Gone Wrong",
+      "Fanatic",
+      "Mental Compulsion",
+      "Repressed Memories",
+      "Wanted"
+    ],
+    "advantages": [
+      "Battlefield Medicine",
+      "Inventor",
+      "Scientist",
+      "Enhanced Awareness",
+      "Genius",
+      "Implanted Messages",
+      "Arcane Researcher",
+      "Workaholic"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Seeker": {
+    "occupations": [
+      "Student",
+      "Unemployed",
+      "Blogger",
+      "Hacker",
+      "Activist",
+      "Academic",
+      "Researcher",
+      "Parapsychologist",
+      "Author",
+      "Journalist",
+      "Thief",
+      "Medium",
+      "Conspiracy Theorist"
+    ],
+    "dark_secrets": [
+      "Family Secret",
+      "Forbidden Knowledge",
+      "Guardian",
+      "Occult Experience",
+      "Strange Disappearance"
+    ],
+    "disadvantages": [
+      "Cursed",
+      "Haunted",
+      "Nightmares",
+      "Repressed Memories",
+      "Stalker",
+      "Wanted"
+    ],
+    "advantages": [
+      "Parkour",
+      "Access the Dark Net",
+      "Keen-Eyed",
+      "Hacker",
+      "Prepared",
+      "Enhanced Awareness",
+      "Stubborn",
+      "Endure Trauma"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Veteran": {
+    "occupations": [
+      "Special agent",
+      "Military soldier",
+      "Street soldier",
+      "Mercenary",
+      "MMA fighter",
+      "Military officer",
+      "Security guard",
+      "Body guard",
+      "Hitman",
+      "War refugee",
+      "Military police",
+      "Retiree",
+      "Homeless vet"
+    ],
+    "dark_secrets": [
+      "Guilty of Crime",
+      "Returned from the Other Side",
+      "Victim of Crime",
+      "Victim of Medical Experiments",
+      "Visitations"
+    ],
+    "disadvantages": [
+      "Drug Addict",
+      "Haunted",
+      "Nightmares",
+      "Phobia",
+      "Repressed Memories",
+      "Stalker"
+    ],
+    "advantages": [
+      "Hunter",
+      "Instinct",
+      "Survivalist",
+      "Voice of Pain",
+      "Martial Arts Expert",
+      "Officer",
+      "Dead Shot",
+      "Hardened"
+    ],
+    "auto_disadvantage": null,
+    "sleeper": false
+  },
+  "The Sleeper": {
+    "occupations": [
+      "Nurse",
+      "Cashier",
+      "IT support",
+      "Barista",
+      "Office admin",
+      "Rideshare driver",
+      "Teacher",
+      "Retail clerk",
+      "Accountant",
+      "Student",
+      "Real-estate agent",
+      "Gym trainer",
+      "Call-center agent",
+      "Line cook",
+      "HR coordinator",
+      "Pharmacy tech"
+    ],
+    "dark_secrets": [
+      "Chosen One",
+      "Curse",
+      "Family Secret",
+      "Forbidden Knowledge",
+      "Guardian",
+      "Guilty of Crime",
+      "Heir",
+      "Mental Illness",
+      "Occult Experience",
+      "Pact with Dark Forces",
+      "Responsible for Medical Experiments",
+      "Returned from the Other Side",
+      "Rootless",
+      "Strange Disappearance",
+      "Victim of Crime",
+      "Victim of Medical Experiments",
+      "Visitations"
+    ],
+    "disadvantages": [
+      "Bad Reputation",
+      "Broken",
+      "Competitor",
+      "Condemned",
+      "Cursed",
+      "Depression",
+      "Drug Addict",
+      "Experiment Gone Wrong",
+      "Fanatic",
+      "Greedy",
+      "Guilt",
+      "Harassed",
+      "Haunted",
+      "Infirm",
+      "Involuntary Medium",
+      "Jealousy",
+      "Liar",
+      "Lost Identity",
+      "Marked",
+      "Mental Compulsion",
+      "Nemesis",
+      "Nightmares",
+      "Oath of Revenge",
+      "Object of Desire",
+      "Obsession",
+      "Owned",
+      "Phobia",
+      "Rationalist",
+      "Repressed Memories",
+      "Rival",
+      "Schizophrenia",
+      "Sexual Neurosis",
+      "Stalker",
+      "Victim of Passion",
+      "Wanted"
+    ],
+    "advantages": [],
+    "auto_disadvantage": null,
+    "sleeper": true
+  }
+}

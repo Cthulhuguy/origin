@@ -609,6 +609,7 @@ SAFE_URL_RE = re.compile(r"^https?://", re.I)
 LEDGER_GAMES = [
     "Alien",
     "Blade Runner",
+    "Kult: Divinity Lost",
 ]
 
 LEDGER_GAME_EXTRAS = []

@@ -10,6 +10,9 @@
 {% from "_la_folklore_creatures_field.html" import la_folklore_creatures_field with context %}
 {% from "_prompt_language_field.html" import prompt_language_field with context %}
 {% from "_tarot_reading_field.html" import tarot_reading_field with context %}
+{% from "_kult_story_catalog_fields.html" import kult_story_catalog_fields with context %}
+{% from "_kult_la_threats_field.html" import kult_la_threats_field with context %}
+{% from "_setting_geo_fields.html" import setting_geo_fields with context %}
 {% include "_active_game_bar.html" %}
 <div style="max-width: 900px; margin: 20px auto; background: rgba(18, 18, 18, 0.88); border: 1px solid #00f3ff; padding: 25px; border-radius: 8px;">
     <h2>Stories</h2>
@@ -21,12 +24,12 @@
         {% else %}
         Open a table when you want the group to see a story for tonight’s game.
         {% endif %}
-        Use <strong style="color: #fff;">Active Game</strong> above to show Alien or Blade Runner story tools.
+        Use <strong style="color: #fff;">Active Game</strong> above to show Alien, Blade Runner, or Kult: Divinity Lost story tools.
         <strong style="color: #fff;">Real Life NPCs</strong> and <strong style="color: #fff;">Famous POS NPCs</strong> are Stories options on each game’s form (not Character Creation).
     </p>
 
     <p id="stories-empty-generators" style="color: #888; font-style: italic; display: none;">
-        No story generator for this active game yet. Pick Alien or Blade Runner above.
+        No story generator for this active game yet. Pick Alien, Blade Runner, or Kult: Divinity Lost above.
     </p>
 
     
@@ -770,6 +773,226 @@
             </div>
         </form>
         <script type="application/json" id="alien-pregen-data">{{ al.get('pregens', []) | tojson }}</script>
+    </div>
+
+    <div class="game-generator" data-games="kult,divinity lost,kult: divinity lost" id="kult-story-box" style="display: none;">
+        <h3 style="color: #ff4d4d; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px;">Kult: Divinity Lost — Story Generator</h3>
+        <p style="color: #c9a0a0; max-width: 860px; font-size: 14px; line-height: 1.5; margin-bottom: 16px;">
+            Modern occult horror under the Illusion. Pick up to four <strong>made characters</strong> from the Characters roster as the main party,
+            optionally lock an <strong>official scenario</strong>, optionally lock a named <strong>Tarot</strong> reading
+            (saved on the Tarot tab — Golden Dawn, Thoth, or Traditional), set the city seam and hook, shadow an Influence,
+            then lock <strong>Archons</strong>, <strong>Death Angels</strong>, <strong>Creatures</strong>,
+            <strong>Kult Cults</strong>, and up to four <strong>Latin American Threats</strong>.
+            Selected or Random picks inject into the GM prompt. Society / Group and Romance stay shared across every Stories generator.
+        </p>
+        {% set kult = kult_story_lists if kult_story_lists is defined else {} %}
+        {% set kult_tarot_groups = kult_tarot_reading_groups if kult_tarot_reading_groups is defined else [] %}
+        <form method="POST" action="{{ url_for('generate_kult_story_prompt') }}" id="kult-story-form" style="background: #140a0a; border: 2px solid #721c24; padding: 20px; color: #eee;">
+{% include "_csrf_field.html" %}
+
+            <!-- SECTION 1: MADE CHARACTERS (×4) + OFFICIAL SCENARIO (+ scenario pregens) -->
+            <div style="background: #1c0c0c; border: 1px solid #5a1820; padding: 14px; margin-bottom: 16px;">
+                <h4 style="margin: 0 0 10px; color: #ff4d4d; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">1. Made Characters &amp; Official Scenario</h4>
+                <p style="margin: 0 0 10px; font-size: 11px; color: #c9a0a0; line-height: 1.45;">
+                    Lock an <strong>official scenario</strong> first when you want its published pregens — they appear in the four character slots below.
+                    Mix scenario pregens with made Characters, or leave seats empty (sheet at the table). Selected sheets stamp into the GM prompt.
+                    {% if not kult_table_characters %}
+                    No made Kult characters on this table yet — generate ones on Characters anytime; scenarios with pregens still work without them.
+                    {% endif %}
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px;">
+                    <label style="font-size: 13px;">Official Scenario<br>
+                        <select name="scenario_id" id="kult-scenario-id" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffb4b4; border: 1px solid #721c24; padding: 8px; font-weight: bold;">
+                            <option value="__NONE__" selected>— None —</option>
+                            <option value="__RANDOM__">🎲 Random (any of {{ kult.get('scenario_count', 16) }})</option>
+                            {% if kult.get('scenario_groups') %}
+                            {% for group in kult.get('scenario_groups', []) %}
+                            <optgroup label="{{ group.label }}">
+                            {% for sc in group.scenarios %}
+                            <option value="{{ sc.id }}">{{ sc.label or sc.title }}{% if sc.pregen_count %} · {{ sc.pregen_count }} pregen{{ 's' if sc.pregen_count != 1 else '' }}{% endif %}</option>
+                            {% endfor %}
+                            </optgroup>
+                            {% endfor %}
+                            {% else %}
+                            {% for sc in kult.get('scenarios', []) %}
+                            <option value="{{ sc.id }}">{{ sc.label or sc.title }}{% if sc.pregen_count %} · {{ sc.pregen_count }} pregens{% endif %}</option>
+                            {% endfor %}
+                            {% endif %}
+                        </select>
+                        <span style="display: block; font-size: 11px; color: #c9a0a0; margin-top: 4px;">
+                            {{ kult.get('scenario_count', 16) }} official Helmgast / Modiphius scenarios (10 full + 6 Quickplays).
+                            {{ kult.get('pregen_scenario_count', 11) }} ship named pregens — selecting one unlocks those characters in the slots below.
+                        </span>
+                    </label>
+                </div>
+                <div id="kult-scenario-synopsis" style="display: none; margin-top: 0; margin-bottom: 14px; padding: 10px 14px; background: rgba(0,0,0,0.5); border-left: 3px solid #ff4d4d; font-size: 13px; color: #ffd7d0; line-height: 1.5;"></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+                    {% for slot in range(1, 6) %}
+                    <label style="font-size: 13px;">Character {{ slot }}<br>
+                        <select name="character_id_{{ slot }}" id="kult-character-id-{{ slot }}" class="kult-character-slot"{% if slot == 1 %} data-legacy-id="kult-character-id"{% endif %} style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffb4b4; border: 1px solid #721c24; padding: 8px; font-weight: bold;">
+                            <option value="__NONE__">— None / sheet at the table —</option>
+                            {% if kult_table_characters %}
+                            <optgroup label="Saved Kult / Divinity Lost characters">
+                            {% for tc in kult_table_characters %}
+                            <option value="{{ tc.id }}">★ {{ tc.name }} ({{ tc.char_type or 'PC' }}{% if tc.career %} — {{ tc.career }}{% endif %})</option>
+                            {% endfor %}
+                            </optgroup>
+                            {% endif %}
+                        </select>
+                    </label>
+                    {% endfor %}
+                </div>
+                <p id="kult-pregen-hint" style="margin: 10px 0 0; font-size: 11px; color: #c9a0a0; line-height: 1.45;">
+                    Select a scenario with pregens to unlock official character options in these slots (Judgement Caldwells, Seven Sisters agents, La Cena Cruz family, …).
+                </p>
+            </div>
+
+            <!-- SECTION 1b: TAROT STORY GENERATOR (named readings under the 6 templates) -->
+            <div style="background: #1c0c0c; border: 1px solid #5a1820; padding: 14px; margin-bottom: 16px;">
+                <h4 style="margin: 0 0 10px; color: #ff4d4d; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Tarot Story Generator</h4>
+                <p style="margin: 0 0 10px; font-size: 11px; color: #c9a0a0; line-height: 1.45;">
+                    Optional — alongside Made Characters and Official Scenario. Pick a <strong>named reading</strong>
+                    you saved on the Tarot page. Readings use the Golden Dawn, Thoth, or Traditional deck.
+                    When selected, the reading stamps into the GM prompt.
+                    Create new ones on <a href="{{ url_for('tarot_page') }}" style="color:#ffb4b4;">Tarot</a>.
+                </p>
+                <label style="font-size: 13px; display:block; max-width: 520px;">Named reading (under Reading Templates)<br>
+                    <select name="tarot_reading_id" id="kult-tarot-reading-id" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffb4b4; border: 1px solid #721c24; padding: 8px; font-weight: bold;">
+                        <option value="__NONE__" selected>— None —</option>
+                        {% for g in kult_tarot_groups %}
+                        {% if g.readings %}
+                        <optgroup label="{{ g.name }}">
+                            {% for r in g.readings %}
+                            <option value="{{ r.id }}">★ {{ r.name }}{% if r.question %} — {{ r.question[:48] }}{% if r.question|length > 48 %}…{% endif %}{% endif %}</option>
+                            {% endfor %}
+                        </optgroup>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                    <span style="display: block; font-size: 11px; color: #c9a0a0; margin-top: 4px;">
+                        Named readings from the Tarot tab. Leave as None to skip Tarot fuel.
+                    </span>
+                </label>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px;">
+                <label>City / seam<br>
+                    <select name="city" id="kult-city" style="width: 100%; background: #0a0505; color: #eee; border: 1px solid #721c24; padding: 6px;">
+                        <option value="__RANDOM__">🎲 Random</option>
+                        <option value="__NONE__">— None —</option>
+                        {% for a in kult.get('cities', []) %}
+                        <option value="{{ a }}">{{ a }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Hook<br>
+                    <select name="hook" id="kult-hook" style="width: 100%; background: #0a0505; color: #eee; border: 1px solid #721c24; padding: 6px;">
+                        <option value="__RANDOM__">🎲 Random</option>
+                        <option value="__NONE__">— None —</option>
+                        {% for a in kult.get('hooks', []) %}
+                        <option value="{{ a }}">{{ a }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Table pressure<br>
+                    <select name="pressure" id="kult-pressure" style="width: 100%; background: #0a0505; color: #eee; border: 1px solid #721c24; padding: 6px;">
+                        <option value="__RANDOM__">🎲 Random</option>
+                        <option value="__NONE__">— None —</option>
+                        {% for a in kult.get('pressures', []) %}
+                        <option value="{{ a }}">{{ a }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Optional Influence shadow<br>
+                    <select name="influence" id="kult-influence" style="width: 100%; background: #0a0505; color: #eee; border: 1px solid #721c24; padding: 6px;">
+                        <option value="__NONE__" selected>— None —</option>
+                        <option value="__RANDOM__">🎲 Random</option>
+                        {% for a in kult.get('influences', []) %}
+                        <option value="{{ a }}">{{ a }}</option>
+                        {% endfor %}
+                    </select>
+                    <span style="display: block; font-size: 11px; color: #c9a0a0; margin-top: 4px;">Threats are not Disciples by default.</span>
+                </label>
+            </div>
+
+            {{ kult_story_catalog_fields('kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ff4d4d') }}
+
+            {{ kult_la_threats_field('kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ff4d4d') }}
+
+            {{ setting_geo_fields('kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ffb4b4') }}
+            {{ equipment_shop_field('kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ffb4b4') }}
+{{ societies_field('kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ffb4b4') }}
+            {{ romance_field('kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ffb4b4') }}
+            {{ npc_fields('kult', game='kult',  border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ffb4b4', saved_chars=kult_table_characters) }}
+            {{ rival_fields('kult', game='kult',  border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ffb4b4', saved_chars=kult_table_characters) }}
+
+            <div style="background: #1a0c0c; border: 1px solid #721c24; border-radius: 6px; padding: 14px; margin: 14px 0 12px;">
+                <h4 style="margin: 0 0 10px; color: #ff4d4d; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Inciting Hooks &amp; Scenarios</h4>
+                <label style="display:block; font-size:13px;">Inciting Hooks &amp; Scenarios<br>
+                    <select name="inciting_hook" id="kult-inciting-hook" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffd7d0; border: 1px solid #721c24; padding: 8px; border-radius: 4px; font-size: 12px;">
+                        <option value="__NONE__" selected>— None —</option>
+                        <option value="__RANDOM__">🎲 Random</option>
+                        {% for row in kult.get('inciting_hooks', []) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label style="display:block; margin-top:12px; font-size:13px;">Complications &amp; Twists<br>
+                    <select name="complication_twist" id="kult-complication-twist" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffb3b3; border: 1px solid #721c24; padding: 8px; border-radius: 4px; font-size: 12px;">
+                        <option value="__NONE__" selected>— None —</option>
+                        <option value="__RANDOM__">🎲 Random</option>
+                        {% for row in kult.get('complications_and_twists', []) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+
+            <div style="background: #1a0c0c; border: 1px solid #721c24; border-radius: 6px; padding: 14px; margin: 14px 0 12px;">
+                <h4 style="margin: 0 0 10px; color: #ff4d4d; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Scenarios (Colombia)</h4>
+                <label style="display:block; font-size:13px;">Scenarios (Colombia)<br>
+                    <select name="colombia_scenario" id="kult-colombia-scenario" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffd7d0; border: 1px solid #721c24; padding: 8px; border-radius: 4px; font-size: 12px;">
+                        <option value="__NONE__" selected>— None —</option>
+                        <option value="__RANDOM__">🎲 Random</option>
+                        {% for row in kult.get('colombia_scenarios', []) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label style="display:block; margin-top:12px; font-size:13px;">Scenarios 101–200 (Colombia)<br>
+                    <select name="colombia_scenario_101_200" id="kult-colombia-scenario-101-200" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffd7d0; border: 1px solid #721c24; padding: 8px; border-radius: 4px; font-size: 12px;">
+                        <option value="__NONE__" selected>— None —</option>
+                        <option value="__RANDOM__">🎲 Random</option>
+                        {% for row in kult.get('colombia_scenarios_101_200', []) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label style="display:block; margin-top:12px; font-size:13px;">Complications &amp; Twists (Colombia)<br>
+                    <select name="colombia_twist" id="kult-colombia-twist" style="width: 100%; margin-top: 5px; background: #0a0505; color: #ffb3b3; border: 1px solid #721c24; padding: 8px; border-radius: 4px; font-size: 12px;">
+                        <option value="__NONE__" selected>— None —</option>
+                        <option value="__RANDOM__">🎲 Random</option>
+                        {% for row in kult.get('colombia_twists', []) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+
+            <label style="display: block; margin: 14px 0 12px;">Notes for the GM (optional)<br>
+                <textarea name="custom_scenario" id="kult-custom-scenario" rows="3" placeholder="e.g. Open on a canal at 3 a.m. Do not name La Llorona until the third scene. The Relation is already wet." style="width: 100%; margin-top: 6px; padding: 10px; background: #0a0505; color: #eee; border: 1px solid #721c24;"></textarea>
+            </label>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <button type="button" id="kult-story-generate" style="background: #721c24; color: #fff; font-weight: bold; border: none; padding: 10px 22px; cursor: pointer; text-transform: uppercase;">Generate GM prompt</button>
+                <button type="submit" style="background: #140a0a; color: #ff4d4d; font-weight: bold; border: 1px solid #721c24; padding: 10px 22px; cursor: pointer; text-transform: uppercase;">Save story to ledger</button>
+                <button type="button" id="kult-copy-prompt-btn" style="background: #2a1010; color: #ffb4b4; border: 1px solid #721c24; padding: 10px 18px; cursor: pointer; display: none;">📋 Copy GM prompt</button>
+                <span id="kult-story-status" style="color: #ffb4b4; font-size: 13px; font-weight: bold;"></span>
+            </div>
+            <div id="kult-result-wrapper" style="display: none; margin-top: 20px;">
+                <h4 style="margin: 0 0 6px; color: #ff4d4d; font-size: 13px; text-transform: uppercase;">Generated Kult briefing &amp; complete GM prompt:</h4>
+                <textarea id="kult-story-result" rows="28" readonly style="width: 100%; padding: 14px; background: #0a0505; color: #ffd7d0; border: 1px solid #721c24; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap;"></textarea>
+            </div>
+        </form>
     </div>
 
     <hr style="border-color: #444; margin: 30px 0;">
