@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kult: Divinity Lost</title>
+    <script>
+        try {
+            localStorage.setItem('global_active_game', 'Kult: Divinity Lost');
+            document.cookie = 'tl_active_game=' + encodeURIComponent('Kult: Divinity Lost') + '; path=/; max-age=31536000; SameSite=Lax';
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+
+    <style>
+        body.kult-app .game-generator:not([data-games*="kult"]) { display: none !important; }
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background 0.4s ease;
+        }
+        nav {
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+        }
+        nav a {
+            color: #4da6ff;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .gm-prompt-box {
+            margin-top: 22px;
+            padding: 14px 16px;
+            border: 1px solid #3d5a80;
+            border-radius: 6px;
+            background: rgba(12, 22, 36, 0.92);
+        }
+        .gm-prompt-box h3 {
+            margin: 0 0 6px 0;
+            color: #7ec8ff;
+            font-size: 16px;
+        }
+        .gm-prompt-box p {
+            margin: 0 0 10px 0;
+            color: #aaa;
+            font-size: 13px;
+        }
+        .gm-prompt-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .gm-prompt-box .gm-prompt-build {
+            background: #1f6feb;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .gm-prompt-box .gm-prompt-copy {
+            background: #111;
+            color: #7ec8ff;
+            border: 1px solid #3d5a80;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .gm-prompt-status {
+            color: #9bd49b;
+            font-size: 13px;
+        }
+        .gm-prompt-out {
+            width: 100%;
+            display: none;
+            padding: 10px;
+            background: #0b0b0b;
+            color: #ddd;
+            border: 1px solid #444;
+            white-space: pre-wrap;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px;
+        }
+        input, select, textarea, button {
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        /* App-Wide Dynamic Game Fonts */
+        body.theme-alien, body.theme-alien input, body.theme-alien select, body.theme-alien textarea {
+            font-family: 'Share Tech Mono', monospace !important;
+            font-weight: bold !important;
+            letter-spacing: 1px;
+        }
+        body.theme-bladerunner, body.theme-bladerunner input, body.theme-bladerunner select, body.theme-bladerunner textarea {
+            font-family: 'Orbitron', sans-serif !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px;
+        }
+        /* Characters: Blade Runner UI only for Blade Runner / All — never on Mörk Borg etc.
+           Also bury legacy promo nodes (#br-chargen-hint, #page-active-game-br-actions) from older builds. */
+        #br-chargen,
+        #br-chargen-hint,
+        #page-active-game-br-actions { display: none !important; }
+        body.theme-bladerunner #br-chargen,
+        body[data-active-game="all"] #br-chargen { display: block !important; }
+        body.theme-bladerunner #br-chargen-hint,
+        body[data-active-game="all"] #br-chargen-hint,
+        body.theme-bladerunner #page-active-game-br-actions,
+        body[data-active-game="all"] #page-active-game-br-actions { display: none !important; }
+
+        body.theme-cyborg, body.theme-cyborg input, body.theme-cyborg select, body.theme-cyborg textarea {
+            font-family: 'Orbitron', sans-serif !important;
+            font-weight: 700 !important;
+        }
+        body.theme-corpborg, body.theme-corpborg input, body.theme-corpborg select, body.theme-corpborg textarea {
+            font-family: 'Special Elite', 'Courier New', monospace !important;
+            font-weight: bold !important;
+        }
+        body.theme-morkborg, body.theme-morkborg input, body.theme-morkborg select, body.theme-morkborg textarea,
+        body.theme-morkdod, body.theme-morkdod input, body.theme-morkdod select, body.theme-morkdod textarea,
+        body.theme-voidbirth, body.theme-voidbirth input, body.theme-voidbirth select, body.theme-voidbirth textarea,
+        body.theme-ronin, body.theme-ronin input, body.theme-ronin select, body.theme-ronin textarea,
+        body.theme-cthulhu, body.theme-cthulhu input, body.theme-cthulhu select, body.theme-cthulhu textarea {
+            font-family: 'IM Fell DW Pica', serif !important;
+            font-weight: bold !important;
+            font-size: 1.1em;
+        }
+        body.theme-cthulhudreamt, body.theme-cthulhudreamt input, body.theme-cthulhudreamt select, body.theme-cthulhudreamt textarea {
+            font-family: 'Special Elite', 'Courier New', monospace !important;
+            font-weight: bold !important;
+            letter-spacing: 0.4px;
+        }
+        body.theme-dragonbane, body.theme-dragonbane input, body.theme-dragonbane select, body.theme-dragonbane textarea,
+        body.theme-pirateborg, body.theme-pirateborg input, body.theme-pirateborg select, body.theme-pirateborg textarea {
+            font-family: 'Pirata One', cursive !important;
+            font-weight: bold !important;
+            font-size: 1.2em;
+            letter-spacing: 0.5px;
+        }
+        body.theme-livingdead, body.theme-livingdead input, body.theme-livingdead select, body.theme-livingdead textarea,
+        body.theme-walkingdead, body.theme-walkingdead input, body.theme-walkingdead select, body.theme-walkingdead textarea,
+        body.theme-psychokilla, body.theme-psychokilla input, body.theme-psychokilla select, body.theme-psychokilla textarea {
+            font-family: 'Special Elite', cursive !important;
+            font-weight: bold !important;
+        }
+        body.theme-marvel, body.theme-marvel input, body.theme-marvel select, body.theme-marvel textarea {
+            font-family: 'Comic Neue', cursive !important;
+            font-weight: 700 !important;
+            font-size: 1.1em;
+        }
+
+        /* Dark Mode & Custom Font Overrides for Rich Text Editor */
+        .ck.ck-editor__main .ck-content {
+            background-color: #222 !important;
+            color: #fff !important;
+            border-color: #444 !important;
+            min-height: 150px;
+        }
+        .ck.ck-toolbar {
+            background-color: #1a1a1a !important;
+            border-color: #444 !important;
+        }
+        .ck.ck-button {
+            color: #ccc !important;
+        }
+        .ck.ck-button:hover {
+            background-color: #333 !important;
+        }
+
+        /* Apply active game theme fonts into the rich text editor */
+        body.theme-alien .ck-content { font-family: 'Share Tech Mono', monospace !important; font-weight: bold !important; }
+        body.theme-bladerunner .ck-content { font-family: 'Orbitron', sans-serif !important; font-weight: 700 !important; }
+        body.theme-cyborg .ck-content { font-family: 'Orbitron', sans-serif !important; font-weight: 700 !important; }
+        body.theme-morkborg .ck-content, body.theme-morkdod .ck-content, body.theme-voidbirth .ck-content, body.theme-ronin .ck-content, body.theme-cthulhu .ck-content { font-family: 'IM Fell DW Pica', serif !important; font-weight: bold !important; font-size: 1.15em; }
+        body.theme-cthulhudreamt .ck-content { font-family: 'Special Elite', 'Courier New', monospace !important; font-weight: bold !important; }
+        body.theme-dragonbane .ck-content, body.theme-pirateborg .ck-content { font-family: 'Pirata One', cursive !important; font-weight: bold !important; font-size: 1.25em; }
+        body.theme-livingdead .ck-content, body.theme-walkingdead .ck-content, body.theme-psychokilla .ck-content { font-family: 'Special Elite', cursive !important; font-weight: bold !important; }
+        body.theme-marvel .ck-content { font-family: 'Comic Neue', cursive !important; font-weight: 700 !important; }
+        
+
+        /* Image Lightbox Modal Styles with Notes */
+        #img-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.92);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #modal-img {
+            max-width: 85%;
+            max-height: 75vh;
+            border-radius: 6px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.2);
+            object-fit: contain;
+        }
+        #modal-caption {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+            max-width: 800px;
+            background: rgba(30, 30, 30, 0.85);
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid #555;
+            cursor: default;
+        }
+        .tl-expand-wrap {
+            width: 100%;
+        }
+        .tl-expand-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 4px;
+        }
+        .tl-expand-btn {
+            background: #333;
+            color: #4da6ff;
+            border: 1px solid #555;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        #tl-expand-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            background: rgba(8, 8, 8, 0.96);
+            padding: 16px;
+            box-sizing: border-box;
+            flex-direction: column;
+        }
+        #tl-expand-overlay.is-open {
+            display: flex;
+        }
+        #tl-expand-overlay header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        #tl-expand-overlay h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #fff;
+        }
+        #tl-expand-overlay textarea {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            font-size: 16px;
+            line-height: 1.5;
+            padding: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 6px;
+            resize: none;
+            box-sizing: border-box;
+        }
+        #tl-expand-overlay .tl-expand-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        #tl-expand-overlay .tl-expand-actions button {
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        #tl-expand-save {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+        }
+        #tl-expand-close {
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 4px;
+        }
+        #tl-expand-status {
+            color: #9bd49b;
+            font-size: 13px;
+            min-height: 1.2em;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/backgrounds.css') }}?v=bg-shared-pack-1">
+    <script src="{{ url_for('static', filename='js/backgrounds.js') }}?v=bg-shared-pack-1"></script>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+    (function () {
+        function csrfValue() {
+            const token = document.querySelector('meta[name="csrf-token"]');
+            const fromMeta = token ? (token.getAttribute('content') || '') : '';
+            if (fromMeta) return fromMeta;
+            try {
+                const parts = document.cookie.split(';');
+                for (let i = 0; i < parts.length; i++) {
+                    const p = parts[i].trim();
+                    if (p.indexOf('csrf_token=') === 0) {
+                        return decodeURIComponent(p.slice('csrf_token='.length));
+                    }
+                }
+            } catch (e) {}
+            return '';
+        }
+        function inject(form) {
+            if (!form || !form.tagName || form.tagName !== 'FORM') return;
+            const method = (form.getAttribute('method') || form.method || 'get').toLowerCase();
+            if (method !== 'post') return;
+            const value = csrfValue();
+            if (!value) return;
+            let input = form.querySelector('input[name="_csrf"]');
+            if (input) {
+                if (!input.value) input.value = value;
+                return;
+            }
+            input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = '_csrf';
+            input.value = value;
+            form.appendChild(input);
+        }
+        function injectAll() {
+            document.querySelectorAll('form').forEach(inject);
+        }
+        // Head runs before body forms exist — re-scan when DOM is ready, on load,
+        // and on every submit (Characters page is huge; MutationObserver alone can miss).
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', injectAll);
+        } else {
+            injectAll();
+        }
+        window.addEventListener('load', injectAll);
+        document.addEventListener('submit', function (ev) {
+            inject(ev.target);
+        }, true);
+        document.addEventListener('click', function (ev) {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('button[type="submit"], input[type="submit"]') : null;
+            if (!btn || !btn.form) return;
+            inject(btn.form);
+        }, true);
+        // HTMLFormElement.submit() does not fire the submit event — generators that
+        // auto-roll via form.submit() would skip CSRF inject. Patch it.
+        try {
+            const nativeSubmit = HTMLFormElement.prototype.submit;
+            HTMLFormElement.prototype.submit = function () {
+                inject(this);
+                return nativeSubmit.apply(this, arguments);
+            };
+        } catch (e) {}
+        const obs = new MutationObserver(function (mutations) {
+            mutations.forEach(function (m) {
+                m.addedNodes.forEach(function (node) {
+                    if (node && node.tagName === 'FORM') inject(node);
+                    if (node && node.querySelectorAll) node.querySelectorAll('form').forEach(inject);
+                });
+            });
+        });
+        if (document.documentElement) {
+            obs.observe(document.documentElement, { childList: true, subtree: true });
+        }
+        const origFetch = window.fetch;
+        if (origFetch) {
+            window.fetch = function (input, init) {
+                init = init || {};
+                const value = csrfValue();
+                const headers = new Headers(init.headers || {});
+                if (value && !headers.has('X-CSRF-Token')) headers.set('X-CSRF-Token', value);
+                init.headers = headers;
+        if (
+            value
+            && init.body instanceof URLSearchParams
+            && !init.body.has('_csrf')
+        ) {
+            init.body.append('_csrf', value);
+        }
+        if (value && init.body instanceof FormData && !init.body.has('_csrf')) {
+            init.body.append('_csrf', value);
+        }
+                return origFetch.call(this, input, init);
+            };
+        }
+    })();
+    </script>
+</head>
+<body class="kult-app">
+    <div id="dynamic-bg" data-page="{% block bg_page %}Home{% endblock %}"></div>
+    <nav>
+        <div>
+            <a href="{{ url_for('home') }}" style="color: #ff8a80; margin-right: 18px; letter-spacing: 0.04em;">Kult: Divinity Lost</a>
+            {% if current_user %}
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('characters') }}">Characters</a>
+            <a href="{{ url_for('stories') }}">Stories</a>
+            <a href="{{ url_for('tarot_page') }}" id="nav-tarot-link">Tarot</a>
+            <a href="{{ url_for('mothership_companion_page') }}" id="nav-mothership-link" style="display: none;">Mothership</a>
+            <a href="{{ url_for('sessions') }}">Sessions</a>
+            <a href="{{ url_for('media') }}">Media Locker</a>
+            <a href="{{ url_for('tables') }}">Table</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">Sign in</a>
+            <a href="{{ url_for('register') }}">Create account</a>
+            {% endif %}
+            <a href="{{ url_for('tutorial') }}">Tutorial</a>
+        </div>
+        <div style="font-size: 14px; color: #aaa;">
+            {% if current_table %}
+            Table: <span style="color: #9bd49b; font-weight: bold;">{{ current_table['name'] }}</span>
+            {% if current_table['game'] %}
+            · {{ current_table['game'] }}
+            {% endif %}
+            ·
+            {% elif current_user %}
+            Library
+            ·
+            {% endif %}
+            Active Game: <span id="nav-active-game-label" style="color: #4da6ff; font-weight: bold;">All</span>
+            {% if current_user %}
+            · {{ current_user['username'] }}
+            · <a href="{{ url_for('logout') }}" style="margin-right: 0;">Sign out</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div style="max-width: 900px; margin: 12px auto 0; padding: 10px 14px; background: #1a2a1a; border: 1px solid #4a7c59; color: #c8f0c8; border-radius: 6px;">
+            {% for m in messages %}<p style="margin: 0 0 4px;">{{ m }}</p>{% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <div id="tl-expand-overlay" role="dialog" aria-modal="true" aria-labelledby="tl-expand-title">
+        <header>
+            <h2 id="tl-expand-title">Edit text</h2>
+            <div class="tl-expand-actions" style="margin-top: 0;">
+                <span id="tl-expand-status"></span>
+                <button type="button" id="tl-expand-save">Save</button>
+                <button type="button" id="tl-expand-close">Close</button>
+            </div>
+        </header>
+        <textarea id="tl-expand-editor"></textarea>
+    </div>
+
+    <!-- Global Image Modal Lightbox Container with Caption/Note Display -->
+    <div id="img-modal" onclick="this.style.display='none'">
+        <img id="modal-img" src="">
+        <div id="modal-caption" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <script>
+        // Global Theme Applicator based on Active Game
+        function applyGlobalGameTheme(gameName) {
+            document.body.className = ''; // Reset classes
+            const tarotLink = document.getElementById('nav-tarot-link');
+            const mothershipLink = document.getElementById('nav-mothership-link');
+            const label = (!gameName || gameName === 'All') ? 'all' : String(gameName).trim();
+            document.body.setAttribute('data-active-game', label.toLowerCase() === 'all' ? 'all' : label);
+
+            if (!gameName || gameName === 'All') {
+                if (tarotLink) tarotLink.style.display = '';
+                if (mothershipLink) mothershipLink.style.display = 'none';
+                return;
+            }
+
+            const cleanName = gameName.trim().toLowerCase();
+            let themeClass = '';
+
+            if (cleanName.includes('alien')) themeClass = 'theme-alien';
+            else if (cleanName.includes('blade runner')) themeClass = 'theme-bladerunner';
+            else if (cleanName.includes('corp-borg') || cleanName.includes('corp borg') || cleanName.includes('corpborg')) themeClass = 'theme-corpborg';
+            else if (cleanName.includes('cy_borg') || cleanName.includes('cyborg') || cleanName.includes('cy-borg')) themeClass = 'theme-cyborg';
+            else if (cleanName.includes('mörk borg') || cleanName.includes('mork borg')) themeClass = 'theme-morkborg';
+            else if (cleanName.includes('mörk död') || cleanName.includes('mork dod')) themeClass = 'theme-morkdod';
+            else if (cleanName.includes('voidbirth')) themeClass = 'theme-voidbirth';
+            else if (cleanName.includes('ronin')) themeClass = 'theme-ronin';
+            else if (cleanName.includes('dragonbane')) themeClass = 'theme-dragonbane';
+            else if (cleanName.includes('kult') || cleanName.includes('divinity lost')) themeClass = 'theme-kult';
+            else if (cleanName.includes('dreamt') || cleanName.includes('dreampt')) themeClass = 'theme-cthulhudreamt';
+            else if (cleanName.includes('call of cthulhu') || (cleanName.includes('cthulhu') && !cleanName.includes('dream'))) themeClass = 'theme-cthulhu';
+            else if (cleanName.includes('walking dead')) themeClass = 'theme-walkingdead';
+            else if (cleanName.includes('living dead')) themeClass = 'theme-livingdead';
+            else if (cleanName.includes('pirate borg')) themeClass = 'theme-pirateborg';
+            else if (cleanName.includes('psycho')) themeClass = 'theme-psychokilla';
+            else if (cleanName.includes('marvel')) themeClass = 'theme-marvel';
+            else if (cleanName.includes('gotham')) themeClass = 'theme-gotham';
+
+            if (themeClass) {
+                document.body.classList.add(themeClass);
+            }
+
+            if (tarotLink) {
+                tarotLink.style.display = '';
+            }
+            if (mothershipLink) {
+                mothershipLink.style.display = cleanName.includes('mothership') ? '' : 'none';
+            }
+
+            // Trigger custom background handler if present on page
+            if (typeof updateHomeBackground === 'function') {
+                updateHomeBackground(cleanName);
+            }
+        }
+
+        (function setupTextExpand() {
+            const overlay = document.getElementById('tl-expand-overlay');
+            const editor = document.getElementById('tl-expand-editor');
+            const titleEl = document.getElementById('tl-expand-title');
+            const statusEl = document.getElementById('tl-expand-status');
+            const saveBtn = document.getElementById('tl-expand-save');
+            const closeBtn = document.getElementById('tl-expand-close');
+            if (!overlay || !editor) return;
+            let current = null;
+
+            function boxTitle(ta) {
+                const fieldset = ta.closest('fieldset');
+                const legend = fieldset && fieldset.querySelector('legend');
+                if (legend && legend.textContent.trim()) return legend.textContent.trim();
+                const labelled = ta.closest('label');
+                if (labelled) {
+                    const copy = labelled.childNodes[0] && labelled.childNodes[0].textContent;
+                    if (copy && copy.trim()) return copy.trim();
+                }
+                const prev = ta.parentElement && ta.parentElement.querySelector('label, strong, h4');
+                if (prev && prev.textContent.trim()) return prev.textContent.trim().replace(/:$/, '');
+                if (ta.getAttribute('placeholder')) return ta.getAttribute('placeholder').split('\n')[0];
+                return ta.getAttribute('name') || 'Text';
+            }
+
+            function writeBack() {
+                if (!current) return;
+                current.value = editor.value;
+                current.dispatchEvent(new Event('input', { bubbles: true }));
+                current.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            function canPersist(form) {
+                if (!form) return false;
+                const method = (form.getAttribute('method') || 'get').toLowerCase();
+                if (method !== 'post') return false;
+                const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+                const label = ((btn && (btn.value || btn.textContent)) || '').toLowerCase();
+                if (/log session|generate|add campaign|add module|add character|create |upload picture/.test(label)) {
+                    return false;
+                }
+                return true;
+            }
+
+            function closeOverlay(persist) {
+                if (persist) writeBack();
+                overlay.classList.remove('is-open');
+                current = null;
+                if (statusEl) statusEl.textContent = '';
+            }
+
+            function openOverlay(ta) {
+                current = ta;
+                editor.value = ta.value || '';
+                titleEl.textContent = boxTitle(ta);
+                if (statusEl) statusEl.textContent = '';
+                overlay.classList.add('is-open');
+                setTimeout(function () { editor.focus(); }, 0);
+            }
+
+            saveBtn.addEventListener('click', function () {
+                writeBack();
+                const form = current && current.closest('form');
+                if (canPersist(form)) {
+                    if (statusEl) statusEl.textContent = 'Saving…';
+                    overlay.classList.remove('is-open');
+                    const keep = current;
+                    current = null;
+                    if (typeof form.requestSubmit === 'function') form.requestSubmit();
+                    else form.submit();
+                    return;
+                }
+                if (statusEl) statusEl.textContent = 'Updated in this form. Use the page Save when you are ready.';
+            });
+            closeBtn.addEventListener('click', function () { closeOverlay(true); });
+            overlay.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeOverlay(true);
+                }
+            });
+
+            function enhance(root) {
+                (root.querySelectorAll ? root.querySelectorAll('#expand-notes-btn, #expand-recap-btn, #expand-growth-btn') : []).forEach(function (b) {
+                    b.style.display = 'none';
+                });
+                (root.querySelectorAll ? root.querySelectorAll('textarea') : []).forEach(function (ta) {
+                    if (ta.id === 'tl-expand-editor') return;
+                    if (ta.dataset.tlExpand === '1') return;
+                    if (ta.closest && ta.closest('#tl-expand-overlay')) return;
+                    ta.dataset.tlExpand = '1';
+                    const wrap = document.createElement('div');
+                    wrap.className = 'tl-expand-wrap';
+                    ta.parentNode.insertBefore(wrap, ta);
+                    const bar = document.createElement('div');
+                    bar.className = 'tl-expand-bar';
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'tl-expand-btn';
+                    btn.textContent = '🔍 Expand';
+                    btn.addEventListener('click', function () { openOverlay(ta); });
+                    bar.appendChild(btn);
+                    wrap.appendChild(bar);
+                    wrap.appendChild(ta);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                enhance(document);
+                const obs = new MutationObserver(function (mutations) {
+                    mutations.forEach(function (m) {
+                        m.addedNodes.forEach(function (node) {
+                            if (node.nodeType !== 1) return;
+                            if (node.matches && node.matches('textarea')) enhance(node.parentElement || document);
+                            else enhance(node);
+                        });
+                    });
+                });
+                obs.observe(document.body, { childList: true, subtree: true });
+            });
+        })();
+
+        
+        window.TTRPGEN_GAME_ALIASES = {{ game_name_aliases | default({}) | tojson }};
+        window.TTRPGEN_WEIRDHOPE_ECO = {{ weirdhope_eco_game | default("Island of WeirdHope / Eco-Mofos") | tojson }};
+        window.canonicalizeActiveGame = function (name) {
+            if (!name || name === 'All') return name || 'All';
+            const raw = String(name).trim();
+            const low = raw.toLowerCase();
+            const aliases = window.TTRPGEN_GAME_ALIASES || {};
+            if (aliases[low]) return aliases[low];
+            if (low.includes('weirdhope') || low.includes('weird hope') || low.includes('eco-mofos') || low.includes('eco mofos')) {
+                return window.TTRPGEN_WEIRDHOPE_ECO || 'Island of WeirdHope / Eco-Mofos';
+            }
+            return raw;
+        };
+        window.gamesMatch = function (a, b) {
+            const ca = window.canonicalizeActiveGame(a);
+            const cb = window.canonicalizeActiveGame(b);
+            if (ca && cb && ca === cb) return true;
+            // Fold accents so "Mörk Borg" matches "Mork Borg" (ö → o).
+            const fold = function (s) {
+                try {
+                    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                } catch (e) {
+                    return String(s || '');
+                }
+            };
+            const ka = fold(a).toLowerCase().replace(/[^a-z0-9]+/g, '');
+            const kb = fold(b).toLowerCase().replace(/[^a-z0-9]+/g, '');
+            return !!(ka && kb && (ka === kb || ka.indexOf(kb) !== -1 || kb.indexOf(ka) !== -1));
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            let savedGame = window.canonicalizeActiveGame(localStorage.getItem('global_active_game') || 'All');
+            if (savedGame !== (localStorage.getItem('global_active_game') || 'All')) {
+                localStorage.setItem('global_active_game', savedGame);
+            }
+            const navLabel = document.getElementById('nav-active-game-label');
+            if (navLabel) navLabel.textContent = (!savedGame || savedGame === 'All') ? '—' : savedGame;
+            applyGlobalGameTheme(savedGame);
+
+            // Enable Click-to-Expand Lightbox on all images with accompanying notes
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                if (img.closest('.session-image-card') || img.classList.contains('no-global-zoom')) return;
+                if (!img.closest('nav') && img.src) {
+                    img.style.cursor = 'zoom-in';
+                    img.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const modal = document.getElementById('img-modal');
+                        const modalImg = document.getElementById('modal-img');
+                        const modalCaption = document.getElementById('modal-caption');
+                        
+                        modalImg.src = this.src;
+
+                        let noteText = "";
+                        const container = this.closest('div') || this.parentElement;
+                        if (container) {
+                            const inputField = container.querySelector('input[type="text"]');
+                            if (inputField && inputField.value) {
+                                noteText = inputField.value;
+                            } else {
+                                const captionEl = container.querySelector('p, span, div');
+                                if (captionEl && captionEl !== modalCaption) {
+                                    noteText = captionEl.textContent;
+                                }
+                            }
+                        }
+
+                        if (noteText.trim()) {
+                            modalCaption.textContent = noteText;
+                            modalCaption.style.display = 'block';
+                        } else {
+                            modalCaption.textContent = '';
+                            modalCaption.style.display = 'none';
+                        }
+
+                        modal.style.display = 'flex';
+                    });
+                }
+            });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/app_language.js') }}?v=prompt-lang-en-1"></script>
+    <script src="{{ url_for('static', filename='js/gm_prompt.js') }}?v=story-sel-lock-1"></script>
+    <script src="{{ url_for('static', filename='js/resolve_random.js') }}?v=story-sel-lock-1"></script>
+    <script src="{{ url_for('static', filename='js/slot_section_controls.js') }}"></script>
+    {% if societies_catalog is defined %}
+    <script type="application/json" id="societies-catalog-data">{{ societies_catalog | tojson }}</script>
+    <script src="{{ url_for('static', filename='js/societies.js') }}"></script>
+    {% endif %}
+    {# Tour modal only on Home — never on Characters/Stories where it ate Generate clicks. #}
+    {% if request.endpoint == 'home' %}
+    <div id="tour-offer" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 4000; align-items: center; justify-content: center; padding: 16px;">
+        <div style="max-width: 440px; width: 100%; background: #161616; border: 1px solid #00f3ff; border-radius: 8px; padding: 22px;">
+            <h2 style="margin: 0 0 10px;">New here?</h2>
+            <p style="color: #ccc; line-height: 1.5;">A short tour of Kult: Divinity Lost: Characters, Stories, Sessions, Table, and the host-only Admin library. Tutorial and Table stay in the top bar. You can leave at any time.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+                <a href="{{ url_for('tutorial') }}" id="tour-offer-continue" style="background: #1f6feb; color: #fff; padding: 10px 16px; font-weight: bold; text-decoration: none; border-radius: 4px;">Continue</a>
+                <button type="button" id="tour-offer-exit" style="padding: 10px 16px; font-weight: bold; cursor: pointer;">Exit</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        const KEY = "table_ledger_tutorial_done";
+        const box = document.getElementById("tour-offer");
+        if (!box) return;
+        try {
+            if (localStorage.getItem(KEY)) return;
+        } catch (e) {}
+        box.style.display = "flex";
+        function dismissTourOffer() {
+            try { localStorage.setItem(KEY, "1"); } catch (e) {}
+            box.style.display = "none";
+        }
+        const exit = document.getElementById("tour-offer-exit");
+        if (exit) {
+            exit.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                dismissTourOffer();
+            });
+        }
+        const cont = document.getElementById("tour-offer-continue");
+        if (cont) {
+            cont.addEventListener("click", function () {
+                try { localStorage.setItem(KEY, "1"); } catch (e) {}
+            });
+        }
+        box.addEventListener("click", function (ev) {
+            if (ev.target === box) dismissTourOffer();
+        });
+        document.addEventListener("keydown", function (ev) {
+            if (ev.key === "Escape" && box.style.display === "flex") dismissTourOffer();
+        });
+    })();
+    </script>
+    {% endif %}
+</body>
+</html>

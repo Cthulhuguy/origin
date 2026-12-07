@@ -1,0 +1,104 @@
+{# Archons / Death Angels / Creatures / Kult Cults for Kult Stories.
+   Import with context:
+   {% from "_kult_story_catalog_fields.html" import kult_story_catalog_fields with context %}
+   {{ kult_story_catalog_fields('kult') }}
+#}
+{% macro _none_random() -%}
+<option value="__NONE__" selected>— None —</option>
+<option value="__RANDOM__">🎲 Random</option>
+{%- endmacro %}
+
+{% macro kult_story_catalog_fields(uid='kult', border='#721c24', text='#c9a0a0', bg='#0a0505', fg='#ff4d4d') -%}
+{% set kult = kult_story_lists if kult_story_lists is defined else {} %}
+<style>
+    #{{ uid }}-story-form optgroup { font-weight: bold; font-style: normal; color: {{ fg }}; }
+</style>
+
+<fieldset data-slot-section style="border: 1px solid {{ border }}; margin: 16px 0 0; padding: 12px;">
+    <legend style="color: {{ fg }}; text-transform: uppercase; letter-spacing: 1px; padding: 0 8px;">Archons</legend>
+    <p style="margin: 0 0 10px; font-size: 12px; color: {{ text }}; font-family: sans-serif;">
+        Two slots. Each: <strong>None</strong>, <strong>Random</strong>, or a Principle of the Demiurge.
+        Selected names are locked into the GM prompt.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; color: #eee;">
+        {% for a_idx in [1, 2] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">Archons<br>
+            <select name="archon_{{ a_idx }}" id="{{ uid }}-archon-{{ a_idx }}"
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 6px;">
+                {{ _none_random() }}
+                {% for opt in kult.get('archon_options', []) %}
+                <option value="{{ opt.id }}">{{ opt.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<fieldset data-slot-section style="border: 1px solid {{ border }}; margin: 16px 0 0; padding: 12px;">
+    <legend style="color: {{ fg }}; text-transform: uppercase; letter-spacing: 1px; padding: 0 8px;">Death Angels</legend>
+    <p style="margin: 0 0 10px; font-size: 12px; color: {{ text }}; font-family: sans-serif;">
+        Four slots. Each: <strong>None</strong>, <strong>Random</strong>, or a Principle of Inferno.
+        Selected names are locked into the GM prompt.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; color: #eee;">
+        {% for d_idx in [1, 2, 3, 4] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">Death Angels<br>
+            <select name="death_angel_{{ d_idx }}" id="{{ uid }}-death-angel-{{ d_idx }}"
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 6px;">
+                {{ _none_random() }}
+                {% for opt in kult.get('death_angel_options', []) %}
+                <option value="{{ opt.id }}">{{ opt.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<fieldset data-slot-section style="border: 1px solid {{ border }}; margin: 16px 0 0; padding: 12px;">
+    <legend style="color: {{ fg }}; text-transform: uppercase; letter-spacing: 1px; padding: 0 8px;">Creatures</legend>
+    <p style="margin: 0 0 10px; font-size: 12px; color: {{ text }}; font-family: sans-serif;">
+        Two slots. Categories ending in <strong>:</strong> are bold optgroup labels.
+        Each: <strong>None</strong>, <strong>Random</strong>, or a creature from the Kult bestiary.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; color: #eee;">
+        {% for c_idx in [1, 2] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">Creatures<br>
+            <select name="creature_{{ c_idx }}" id="{{ uid }}-creature-{{ c_idx }}"
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 6px;">
+                {{ _none_random() }}
+                {% for g in kult.get('creature_groups', []) %}
+                <optgroup label="{{ g.label }}">
+                    {% for th in g.get('items', []) %}
+                    <option value="{{ th.id }}">{{ th.label }}</option>
+                    {% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<fieldset data-slot-section style="border: 1px solid {{ border }}; margin: 16px 0 0; padding: 12px;">
+    <legend style="color: {{ fg }}; text-transform: uppercase; letter-spacing: 1px; padding: 0 8px;">Kult Cults</legend>
+    <p style="margin: 0 0 10px; font-size: 12px; color: {{ text }}; font-family: sans-serif;">
+        Two slots. Each: <strong>None</strong>, <strong>Random</strong>, or a named Kult cult.
+        Selected cults are locked into the GM prompt.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; color: #eee;">
+        {% for k_idx in [1, 2] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">Kult Cults<br>
+            <select name="kult_cult_{{ k_idx }}" id="{{ uid }}-kult-cult-{{ k_idx }}"
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 6px;">
+                {{ _none_random() }}
+                {% for opt in kult.get('kult_cult_options', []) %}
+                <option value="{{ opt.id }}">{{ opt.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</fieldset>
+{%- endmacro %}

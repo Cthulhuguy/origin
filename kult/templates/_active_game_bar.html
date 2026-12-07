@@ -1,0 +1,98 @@
+{# On-page Active Game control — Characters / Stories must not depend only on Home. #}
+<div id="active-game-bar" style="max-width: 720px; margin: 0 0 18px; padding: 14px 16px; background: rgba(16,20,28,0.92); border: 1px solid #4da6ff; border-radius: 6px;">
+    <label for="page-active-game" style="display:block; font-weight:bold; color:#7ab8ff; letter-spacing:0.4px; text-transform:uppercase; font-size:12px; margin-bottom:8px;">Active Game</label>
+    <p style="margin:0 0 10px; color:#9ab; font-size:13px; line-height:1.45;">
+        This ledger is Kult: Divinity Lost. Characters, stories, and sessions are for this game.
+    </p>
+    <select id="page-active-game" style="width:100%; max-width:420px; padding:10px; font-size:15px; background:#0d1218; color:#eee; border:1px solid #4da6ff;">
+        {% for g in ledger_games %}
+        <option value="{{ g }}">{{ g }}</option>
+        {% endfor %}
+    </select>
+</div>
+<script>
+(function () {
+    const sel = document.getElementById('page-active-game');
+    if (!sel) return;
+    function canon(name) {
+        return (window.canonicalizeActiveGame ? window.canonicalizeActiveGame(name) : name) || 'Kult: Divinity Lost';
+    }
+    function setActiveGameCookie(g) {
+        try {
+            const maxAge = 60 * 60 * 24 * 400;
+            document.cookie = 'tl_active_game=' + encodeURIComponent(g) + '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+        } catch (e) {}
+    }
+    function wantsBladeRunner(g) {
+        const low = String(g || '').toLowerCase();
+        return low.indexOf('blade') !== -1 && low.indexOf('runner') !== -1;
+    }
+    function applyGame(game, opts) {
+        const g = canon(game);
+        try { localStorage.setItem('global_active_game', g); } catch (e) {}
+        setActiveGameCookie(g);
+        // Blade Runner HTML is omitted server-side unless Active Game is BR/All.
+        // Reload once so Rebel/LAPD generators appear after switching to them.
+        if ((!opts || !opts.skipReload) && wantsBladeRunner(g) && !document.getElementById('br-chargen')) {
+            window.location.reload();
+            return;
+        }
+        const nav = document.getElementById('nav-active-game-label');
+        if (nav) nav.textContent = (!g || g === 'All') ? 'Kult: Divinity Lost' : g;
+        if (typeof window.showGeneratorsFor === 'function') {
+            window.showGeneratorsFor(g);
+        }
+        if (typeof applyGlobalGameTheme === 'function') {
+            applyGlobalGameTheme(g);
+        }
+        if (typeof applyPageBackground === 'function' && (!opts || opts.bg !== false)) {
+            applyPageBackground(String(g).trim().toLowerCase());
+        }
+        const home = document.getElementById('global-game-dropdown');
+        if (home) {
+            let match = null;
+            for (let i = 0; i < home.options.length; i++) {
+                const opt = home.options[i];
+                if (opt.value === g || (window.gamesMatch && window.gamesMatch(opt.value, g))) {
+                    match = opt.value;
+                    break;
+                }
+            }
+            if (match) home.value = match;
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        let urlGame = null;
+        try { urlGame = new URLSearchParams(window.location.search).get('game'); } catch (e) {}
+        let saved = canon(urlGame || localStorage.getItem('global_active_game') || 'Kult: Divinity Lost');
+        let picked = null;
+        for (let i = 0; i < sel.options.length; i++) {
+            const opt = sel.options[i];
+            if (opt.value === saved || (window.gamesMatch && window.gamesMatch(opt.value, saved))) {
+                picked = opt.value;
+                break;
+            }
+        }
+        if (picked) {
+            sel.value = picked;
+            saved = picked;
+        } else if (saved && saved !== 'All') {
+            const custom = document.createElement('option');
+            custom.value = saved;
+            custom.textContent = saved;
+            sel.appendChild(custom);
+            sel.value = saved;
+        }
+        applyGame(saved, { bg: false, skipReload: true });
+        // Cookie is set; if this Active Game needs Blade Runner HTML and the
+        // server omitted it (common on first visit), reload once to fetch it.
+        if (wantsBladeRunner(saved) && !document.getElementById('br-chargen')) {
+            window.location.reload();
+            return;
+        }
+        sel.addEventListener('change', function () {
+            applyGame(this.value);
+        });
+    });
+})();
+</script>

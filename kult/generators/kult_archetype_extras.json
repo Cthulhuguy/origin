@@ -1,0 +1,1275 @@
+{
+  "The Academic": {
+    "clothes": [
+      "tweed",
+      "carefree",
+      "ill-fitting",
+      "mottled",
+      "proper",
+      "suit",
+      "casual",
+      "nerdy",
+      "old-fashioned"
+    ],
+    "face": [
+      "childish",
+      "round",
+      "ravaged",
+      "tired",
+      "pale",
+      "square",
+      "disproportionate",
+      "narrow",
+      "beaky",
+      "ugly",
+      "handsome",
+      "aged",
+      "bearded"
+    ],
+    "eyes": [
+      "skeptical",
+      "arrogant",
+      "analytical",
+      "disinterested",
+      "curious",
+      "shy",
+      "intelligent",
+      "distracted",
+      "authoritarian",
+      "glasses-framed",
+      "tired"
+    ],
+    "body": [
+      "thin",
+      "chubby",
+      "tall",
+      "wispy",
+      "bent",
+      "weak",
+      "athletic",
+      "out of shape",
+      "slow",
+      "angular",
+      "rigid",
+      "impaired",
+      "large bellied",
+      "fat",
+      "short",
+      "compact",
+      "hairy"
+    ],
+    "relations": [
+      "One of the characters studied at the same campus as you, and you became good friends. Take +1 Relation with each other.",
+      "One of the characters is your relative.",
+      "One of the characters met you at a seminar.",
+      "You hired one of the characters as an assistant for a research project.",
+      "One of the characters is your lover. Take Relation +1 or +2 with them."
+    ],
+    "distractions": []
+  },
+  "The Agent": {
+    "clothes": [
+      "suit",
+      "everyday wear",
+      "military uniform",
+      "camo",
+      "trenchcoat",
+      "streetwear",
+      "practical"
+    ],
+    "face": [
+      "scarred",
+      "inconspicuous",
+      "innocent",
+      "grim",
+      "one-eyed",
+      "expressionless",
+      "tense",
+      "wrinkled",
+      "stern",
+      "smiling",
+      "chomping",
+      "squarejawed",
+      "handsome"
+    ],
+    "eyes": [
+      "penetrating",
+      "kind",
+      "hardened",
+      "avoidant",
+      "piercing",
+      "suspicious",
+      "curious",
+      "indifferent",
+      "intelligent",
+      "guilt-laden",
+      "empty"
+    ],
+    "body": [
+      "in shape",
+      "chubby",
+      "large",
+      "emaciated",
+      "flexible",
+      "hard",
+      "sinewy",
+      "average",
+      "right",
+      "short",
+      "quick",
+      "feline",
+      "curled",
+      "mutilated",
+      "scarred",
+      "trembling"
+    ],
+    "relations": [
+      "One of the characters has been your informant for several years. They take +1 Relation with you.",
+      "You possess compromising information about one of the characters’ past.",
+      "One of the characters is an old friend of yours. Take +1 Relation with each other.",
+      "One of the characters is your lover. They take +2 Relation with you. Choose what Relation you have with them.",
+      "One of the characters is your colleague. Take +1 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Artist": {
+    "clothes": [
+      "new Age",
+      "gothic",
+      "metal",
+      "peacockish",
+      "designer",
+      "bohemian",
+      "worn",
+      "normcore"
+    ],
+    "face": [
+      "haggard",
+      "cute",
+      "pretty",
+      "captivating",
+      "beautiful",
+      "ascetic",
+      "tired",
+      "expressive"
+    ],
+    "eyes": [
+      "easy",
+      "cheerful",
+      "crystal clear",
+      "magnetic",
+      "profound",
+      "burned out",
+      "hypnotizing",
+      "passionate"
+    ],
+    "body": [
+      "cute",
+      "agile",
+      "robust",
+      "emaciated",
+      "sexy",
+      "lanky",
+      "sensual",
+      "warped",
+      "graceful",
+      "voluptuous"
+    ],
+    "relations": [
+      "One of the characters is involved in your art. Take +1 Relation with them.",
+      "One of the characters is your lover. Take +1 Relation with them.",
+      "One of the characters hurt you.",
+      "One of the characters is infatuated with you. They take +2 Relation with you.",
+      "One of the characters commissioned a work of art from you. They take +1 Relation with you."
+    ],
+    "distractions": []
+  },
+  "The Avenger": {
+    "clothes": [
+      "leather",
+      "survival",
+      "filthy",
+      "mismatched",
+      "coat-covered",
+      "casual",
+      "worn"
+    ],
+    "face": [
+      "haggard",
+      "sharp",
+      "neotenic",
+      "scarred",
+      "bony",
+      "thin",
+      "mutilated",
+      "dour"
+    ],
+    "eyes": [
+      "ruthless",
+      "frosty",
+      "indifferent",
+      "desolate",
+      "sorrow-filled",
+      "tired",
+      "mad",
+      "dark"
+    ],
+    "body": [
+      "robust",
+      "deformed",
+      "plump",
+      "mutilated",
+      "slender",
+      "animalistic",
+      "bony",
+      "emaciated",
+      "willowy",
+      "massive",
+      "strong",
+      "youthful"
+    ],
+    "relations": [
+      "You have entrusted one of the characters with a secret, which could put you away in prison if revealed.",
+      "One of the characters tried to get you to forget your oath of revenge. Give them +1 Relation with you.",
+      "One of the characters tried to help you fulfill your oath of revenge. Take +1 Relation with them.",
+      "One of the characters has ties to the target of your revenge.",
+      "One of the characters is connected to your past life somehow."
+    ],
+    "distractions": []
+  },
+  "The Broken": {
+    "clothes": [
+      "hobo",
+      "streetwear",
+      "ripped suit",
+      "strange",
+      "ragged and worn",
+      "alternative",
+      "casual",
+      "kinky",
+      "formal",
+      "amulets and fetishes",
+      "dirty"
+    ],
+    "face": [
+      "haggard",
+      "tattooed",
+      "bony",
+      "wild beard and long hair",
+      "grimacing",
+      "cheerful",
+      "sorrowful",
+      "dirty",
+      "scarred",
+      "apprehensive"
+    ],
+    "eyes": [
+      "obscured",
+      "staring",
+      "desolate",
+      "deranged",
+      "frightened",
+      "anxious",
+      "furious",
+      "unfocused",
+      "fearless",
+      "darting",
+      "intense",
+      "carefree"
+    ],
+    "body": [
+      "jerky",
+      "crouching",
+      "feral",
+      "skinny",
+      "large",
+      "tattooed",
+      "scarred",
+      "hairy",
+      "misshapen",
+      "obese",
+      "tall and gangly",
+      "dirty",
+      "unsteady"
+    ],
+    "relations": [
+      "One of the characters is trying to get you back on your feet again. Take +1 Relation with each other.",
+      "One of the characters was with you when you were broken. Take +1 Relation with them.",
+      "One of the characters is your closest friend. Take +2 Relation with them.",
+      "One of the characters was the reason you were broken. Take +1 Relation with them.",
+      "You are angry with one of the characters. Take +1 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Careerist": {
+    "clothes": [
+      "cheap suit",
+      "tailored suit",
+      "chinos and shirt",
+      "latest fashion",
+      "casual",
+      "polo and khakis",
+      "expensive"
+    ],
+    "face": [
+      "pretty",
+      "sharp",
+      "round and sweaty",
+      "dominant",
+      "chiseled",
+      "ruthless",
+      "beautiful",
+      "boring",
+      "flat"
+    ],
+    "eyes": [
+      "attentive",
+      "penetrating",
+      "ruthless",
+      "weary",
+      "cunning",
+      "sharp",
+      "warm",
+      "authoritarian"
+    ],
+    "body": [
+      "slim",
+      "sexy",
+      "lanky",
+      "chubby",
+      "big",
+      "small",
+      "in shape",
+      "thin",
+      "voluptuous"
+    ],
+    "relations": [
+      "One of the characters assisted you with removing a company rival. Take +1 Relation with them.",
+      "One of the characters opposes your business ventures.",
+      "One of the characters knows your Dark Secret.",
+      "One of the characters also works for your boss.",
+      "You are in love with one of the characters. Take +2 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Criminal": {
+    "clothes": [
+      "streetwear",
+      "suit",
+      "biker",
+      "gangsta",
+      "casual",
+      "tracksuit",
+      "exclusively-cut",
+      "worn"
+    ],
+    "face": [
+      "hard",
+      "handsome",
+      "scarred",
+      "battered",
+      "dishonest",
+      "cruel"
+    ],
+    "eyes": [
+      "grim",
+      "calculating",
+      "ruthless",
+      "cold",
+      "mad",
+      "piggish",
+      "dark",
+      "suspicious"
+    ],
+    "body": [
+      "muscular",
+      "lanky",
+      "enormous",
+      "top-heavy",
+      "graceful",
+      "truncated",
+      "maimed",
+      "broken",
+      "plump",
+      "stocky",
+      "wiry"
+    ],
+    "relations": [
+      "One of the characters hid you from the police or others who were after you. Take +1 Relation with them.",
+      "One of the characters knows you’ve committed a terrible crime.",
+      "One of the characters is indebted to you.",
+      "One of the characters is connected to one of your rivals.",
+      "One of the characters knew you from before your criminal dealings. Take +1 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Cursed": {
+    "clothes": [
+      "brand name",
+      "unique",
+      "tailored suit",
+      "unconcerned",
+      "trenchcoat and suit",
+      "heavy metal",
+      "designer",
+      "tattered and stained",
+      "uniform",
+      "all black",
+      "foreign",
+      "business casual",
+      "blood-soaked"
+    ],
+    "face": [
+      "haggard",
+      "emaciated",
+      "sharp",
+      "model",
+      "tanned",
+      "smiling",
+      "scarred",
+      "branded",
+      "fleshy",
+      "pale",
+      "flushed",
+      "masculine",
+      "sorrowful",
+      "sickly"
+    ],
+    "eyes": [
+      "desperate",
+      "devious",
+      "hard",
+      "surrendered",
+      "fearless",
+      "burned",
+      "intimidated",
+      "beautiful",
+      "shades",
+      "dark",
+      "tired",
+      "stubborn",
+      "hopeful"
+    ],
+    "body": [
+      "sickly",
+      "well-trained",
+      "tanned",
+      "taut",
+      "shaky",
+      "trembling",
+      "weak",
+      "attractive",
+      "muscular",
+      "slender",
+      "corpulent",
+      "curvy",
+      "crippled",
+      "cowering",
+      "towering",
+      "straight-backed",
+      "dejected"
+    ],
+    "relations": [
+      "One of the characters knows the fate awaiting you. Take +1 Relation with them.",
+      "One of the characters inadvertently caused your fate to befall you. They take +1 Relation with you.",
+      "You utilized your prior success to help one of the other characters. They take +1 Relation with you.",
+      "One of the characters is assisting you in avoiding your fate. Take +2 Relation with each other.",
+      "One of the characters is standing in your way, preventing you from avoiding your fate. Determine how together."
+    ],
+    "distractions": []
+  },
+  "The Deceiver": {
+    "clothes": [
+      "tight-fitting",
+      "designer",
+      "sexy",
+      "revealing",
+      "bohemian",
+      "stylish",
+      "trendy",
+      "proper",
+      "peacockish",
+      "exclusively-cut",
+      "distressed",
+      "attention-grabbing"
+    ],
+    "face": [
+      "elfin",
+      "handsome",
+      "neotenic",
+      "youthful",
+      "chiseled",
+      "defined",
+      "soft",
+      "round",
+      "gorgeous",
+      "innocent",
+      "dignified",
+      "cheerful"
+    ],
+    "eyes": [
+      "mischievous",
+      "twinkling",
+      "intense",
+      "vulnerable",
+      "innocent",
+      "pretty",
+      "understanding",
+      "friendly",
+      "large",
+      "penetrating",
+      "warm"
+    ],
+    "body": [
+      "slim",
+      "sexy",
+      "masculine",
+      "curvy",
+      "towering",
+      "sensual",
+      "voluptuous",
+      "petite",
+      "toned",
+      "youthful",
+      "hearty",
+      "tall",
+      "short",
+      "thin",
+      "wiry"
+    ],
+    "relations": [
+      "One of the characters helped you kill one of your many enemies. Take +1 Relation with them.",
+      "One of the characters knows one of your victims.",
+      "One of the characters met you during a rare moment when you were your true self.",
+      "One of the characters is your current victim. They take +2 Relation with you.",
+      "One of the characters is attracted to you. They take +1 Relation with you."
+    ],
+    "distractions": []
+  },
+  "The Descendant": {
+    "clothes": [
+      "old fashioned clothes",
+      "casual",
+      "ragged and worn",
+      "tailored suit",
+      "layer upon layer",
+      "odd",
+      "black"
+    ],
+    "face": [
+      "childish",
+      "sharp",
+      "sorrowful",
+      "scarred",
+      "dishonest",
+      "sickly",
+      "pretty",
+      "pronounced",
+      "tense",
+      "round"
+    ],
+    "eyes": [
+      "tired",
+      "indifferent",
+      "anxious",
+      "intense",
+      "suspicious",
+      "fearless",
+      "innocent",
+      "restless",
+      "cunning",
+      "sad"
+    ],
+    "body": [
+      "weak",
+      "strong",
+      "bony",
+      "small",
+      "sickly",
+      "slender",
+      "athletic",
+      "big",
+      "spindly",
+      "hunched",
+      "stiff",
+      "lean body"
+    ],
+    "relations": [
+      "One of the characters grew up alongside you. Take +2 Relation to one another.",
+      "One of the characters has seen what is hunting you. Take +1 Relation to them.",
+      "You are secretly in love with one of the characters. Take +2 Relation to them.",
+      "One of the characters is your contact person.",
+      "One of the characters is intertwined with your dark secrets. Take +1 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Detective": {
+    "clothes": [
+      "suit",
+      "tweed",
+      "trendy",
+      "casual",
+      "severe",
+      "business",
+      "shabby"
+    ],
+    "face": [
+      "friendly",
+      "sharp",
+      "round",
+      "sweaty",
+      "innocent",
+      "determined",
+      "tired"
+    ],
+    "eyes": [
+      "empathic",
+      "indifferent",
+      "squinty",
+      "sharp",
+      "suspicious",
+      "warm",
+      "concerned"
+    ],
+    "body": [
+      "spindly",
+      "fat",
+      "wiry",
+      "stout",
+      "stocky",
+      "muscled"
+    ],
+    "relations": [
+      "One of the characters saved you from a dangerous situation. Take +1 Relation with them.",
+      "One of the characters tricked you into protecting someone you were investigating.",
+      "You helped one of the characters solve a mystery. They take +1 Relation with you.",
+      "One of the characters is your coworker. Take +1 Relation with them and they take +1 Relation with you.",
+      "One of the characters is your informant. Take +1 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Doll": {
+    "clothes": [
+      "revealing",
+      "frilly and fluffy",
+      "sexy",
+      "strange",
+      "trendy",
+      "impractical",
+      "spectacular",
+      "gothic",
+      "ornate",
+      "bohemian",
+      "bright",
+      "innocent",
+      "ripped",
+      "sharp clothing"
+    ],
+    "face": [
+      "pretty",
+      "smiling",
+      "sad",
+      "childish",
+      "black and blue",
+      "chiseled",
+      "reassuring",
+      "made-up",
+      "androgynous",
+      "happy"
+    ],
+    "eyes": [
+      "innocent",
+      "beautiful",
+      "spellbinding",
+      "multicolored",
+      "frightened",
+      "purple",
+      "pale",
+      "sapphire blue",
+      "emerald green",
+      "yellow-gold",
+      "hungry",
+      "dispassionate",
+      "large",
+      "veiled",
+      "devastated",
+      "flirtatious"
+    ],
+    "body": [
+      "frail",
+      "attractive",
+      "small",
+      "graceful",
+      "petite",
+      "curvaceous",
+      "athletic",
+      "dignified",
+      "lean and fit",
+      "slender",
+      "willowy",
+      "androgynous",
+      "tall"
+    ],
+    "relations": [
+      "One of the characters is in love with you. They take +2 Relation with you.",
+      "One of the characters has taken care of you. Take +1 Relation with each other.",
+      "You are secretly in love with one of the characters. Take +2 Relation with them.",
+      "One of the characters liberated you. Take +1 Relation with each other.",
+      "One of the characters is jealous of you."
+    ],
+    "distractions": []
+  },
+  "The Drifter": {
+    "clothes": [
+      "worn",
+      "odd",
+      "biker",
+      "ripped",
+      "practical",
+      "street",
+      "wilderness survival",
+      "layer upon layer",
+      "wrong season",
+      "cheap suit",
+      "hobo clothing"
+    ],
+    "face": [
+      "ravaged",
+      "innocent",
+      "weathered",
+      "pronounced",
+      "filthy",
+      "friendly",
+      "tough",
+      "tattooed",
+      "scarred",
+      "memorable"
+    ],
+    "eyes": [
+      "cloudy",
+      "tired",
+      "restless",
+      "blind",
+      "one-eyed",
+      "bloodshot",
+      "tense",
+      "suspicious",
+      "fearful",
+      "cheerful",
+      "sarcastic",
+      "intelligent"
+    ],
+    "body": [
+      "wiry",
+      "bony",
+      "hobbled",
+      "fast",
+      "dirty",
+      "scarred",
+      "big",
+      "small",
+      "slim",
+      "androgynous",
+      "tall",
+      "disproportionate",
+      "laid back",
+      "tense",
+      "malformed",
+      "twisted",
+      "tattooed",
+      "animalistic"
+    ],
+    "relations": [
+      "One of the characters lets you stay with them sometimes. Take +1 Relation with them.",
+      "One of the characters got you out of a bind. Take +1 Relation with them.",
+      "One of the characters is an old friend. Take +2 Relation with them.",
+      "One of the characters is someone you know in the underworld.",
+      "One of the characters gives you occasional jobs."
+    ],
+    "distractions": []
+  },
+  "The Fixer": {
+    "clothes": [
+      "suit",
+      "street",
+      "leather",
+      "casual",
+      "bizarre",
+      "luxury",
+      "sportswear clothing"
+    ],
+    "face": [
+      "pleasant",
+      "good-looking",
+      "attractive",
+      "bony",
+      "smashed",
+      "innocent",
+      "meaty",
+      "open"
+    ],
+    "eyes": [
+      "cheerful",
+      "calculating",
+      "cold",
+      "servile",
+      "cunning",
+      "tough",
+      "confused",
+      "evaluating"
+    ],
+    "body": [
+      "broad",
+      "athletic",
+      "skinny",
+      "sensual",
+      "skipped leg day",
+      "tall and wiry",
+      "stocky"
+    ],
+    "relations": [
+      "One of the characters endured a beating to get you out of a bind. Take +1 Relation with them.",
+      "One of the characters caused a problem for which they let you take the blame.",
+      "One of the characters is indebted to you.",
+      "One of the characters works for you.",
+      "One of the characters is a business contact."
+    ],
+    "distractions": []
+  },
+  "The Occultist": {
+    "clothes": [
+      "all black",
+      "suit and trenchcoat",
+      "hippie",
+      "occult symbolism",
+      "casual",
+      "spiritual",
+      "flashy",
+      "shimmery",
+      "tattered",
+      "new age",
+      "peculiar",
+      "discreet",
+      "spectacular"
+    ],
+    "face": [
+      "big bushy beard",
+      "long black hair and pale skin",
+      "bony",
+      "disfigured",
+      "worn",
+      "pretty",
+      "tense",
+      "pallid",
+      "indifferent",
+      "scornful",
+      "bored",
+      "wrinkled",
+      "aged"
+    ],
+    "eyes": [
+      "hollow",
+      "lucid",
+      "mad",
+      "piercing",
+      "arresting",
+      "interrogating",
+      "distant",
+      "tired",
+      "defeated",
+      "power-hungry",
+      "sad"
+    ],
+    "body": [
+      "emaciated",
+      "scarred",
+      "broken",
+      "towering",
+      "trembling",
+      "tattooed",
+      "burned",
+      "wispy",
+      "hunched",
+      "lanky",
+      "obese",
+      "stiff",
+      "inviting"
+    ],
+    "relations": [
+      "One of the characters participated in one of your rituals.",
+      "One of the characters is related to someone you lost. Take +1 Relation with them.",
+      "One of the characters is your friend. Take +1 Relation with them.",
+      "One of the characters assists you with acquiring books, information, and artifacts. Take +1 Relation with them.",
+      "One of the characters hates you for doing something to them, despite your love for them. Take +2 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Prophet": {
+    "clothes": [
+      "suit",
+      "clerical robes",
+      "orthodox",
+      "organic materials",
+      "bohemian",
+      "casual",
+      "coat and hat",
+      "street",
+      "strange",
+      "worn"
+    ],
+    "face": [
+      "handsome",
+      "smooth",
+      "attractive",
+      "childlike",
+      "dominant",
+      "narrow",
+      "aristocratic",
+      "open",
+      "ascetic"
+    ],
+    "eyes": [
+      "cheerful",
+      "deep",
+      "mad",
+      "wise",
+      "forgiving",
+      "mesmerizing",
+      "piercing",
+      "passionate"
+    ],
+    "body": [
+      "large",
+      "slender",
+      "thin",
+      "small",
+      "spindly",
+      "sickly",
+      "plump",
+      "firm",
+      "energetic",
+      "voluptuous"
+    ],
+    "relations": [
+      "One of the characters shares your faith.",
+      "One of the characters saved you. Take +1 Relation with them.",
+      "One of the characters denied your god.",
+      "You saved one of the other character’s immortal soul. They take +1 Relation with you.",
+      "One of the characters is your lover. Take +1 Relation with them."
+    ],
+    "distractions": []
+  },
+  "The Ronin": {
+    "clothes": [
+      "suit",
+      "discreet",
+      "black",
+      "worn",
+      "concealing",
+      "extravagant",
+      "fashionable",
+      "practical"
+    ],
+    "face": [
+      "emaciated",
+      "expressionless",
+      "mundane",
+      "friendly",
+      "scarred",
+      "tough",
+      "pretty",
+      "smooth"
+    ],
+    "eyes": [
+      "grim",
+      "appraising",
+      "cool",
+      "obscured",
+      "melancholy",
+      "merciless",
+      "challenging"
+    ],
+    "body": [
+      "graceful",
+      "athletic",
+      "small",
+      "scarred",
+      "strong",
+      "massive",
+      "wiry",
+      "emaciated",
+      "toned",
+      "battered"
+    ],
+    "relations": [
+      "One of the characters knows who you really are. Take +1 Relation with each other.",
+      "One of the characters knows you under one of your aliases.",
+      "One of the characters knows your deepest fear.",
+      "One of the characters owes their life to you. They take +1 Relation with you.",
+      "You harbor a secret passion for one of the character’s partner. Take +2 Relation with that partner."
+    ],
+    "distractions": []
+  },
+  "The Scientist": {
+    "clothes": [
+      "suit",
+      "worn and dirty",
+      "casual",
+      "practical",
+      "coat and hat",
+      "peculiar",
+      "lab coat",
+      "stained",
+      "neat",
+      "durable"
+    ],
+    "face": [
+      "worn",
+      "square",
+      "scarred",
+      "bony",
+      "round and sweaty",
+      "pronounced",
+      "exhausted",
+      "ravaged",
+      "serious"
+    ],
+    "eyes": [
+      "calculating",
+      "dead",
+      "squinting",
+      "burning",
+      "mad",
+      "confused",
+      "commanding"
+    ],
+    "body": [
+      "frail",
+      "angular",
+      "stocky",
+      "overweight",
+      "emaciated",
+      "skinny",
+      "slender",
+      "tall",
+      "hunched",
+      "strange"
+    ],
+    "relations": [
+      "One of the characters received help from you. They take +1 Relation with you.",
+      "One of the characters assisted you with an experiment, which went terribly wrong.",
+      "One of the characters knows details of your dreams.",
+      "One of the characters volunteered for one of your experiments. Take +1 Relation with them.",
+      "One of the characters is involved in your research."
+    ],
+    "distractions": []
+  },
+  "The Seeker": {
+    "clothes": [
+      "nerdy",
+      "second-hand",
+      "leather",
+      "alternative",
+      "casual",
+      "durable",
+      "smelly",
+      "comfortable",
+      "stained",
+      "ripped"
+    ],
+    "face": [
+      "wrinkled",
+      "lively",
+      "cute",
+      "neotenic",
+      "pale",
+      "grim",
+      "smashed",
+      "innocent"
+    ],
+    "eyes": [
+      "clear",
+      "hard",
+      "tired",
+      "bloodshot",
+      "doubtful",
+      "curious",
+      "avoidant",
+      "suspicious",
+      "evaluating"
+    ],
+    "body": [
+      "lanky",
+      "sinewy",
+      "robust",
+      "fragile",
+      "hefty",
+      "deformed",
+      "wispy",
+      "chubby",
+      "bent",
+      "short",
+      "youthful"
+    ],
+    "relations": [
+      "You entrusted one of the characters with a secret, which could put you away in prison.",
+      "One of the characters helped you with your investigations. Take +1 Relation with them.",
+      "You look up to one of the characters. Take +1 Relation with them.",
+      "One of the characters saved your life. Take +1 Relation with them.",
+      "You have discovered one of the characters in the act of something criminal, obscene, or extremely shameful.",
+      "You befriended one of the characters in the process of assisting them with some supernatural trouble. Give her +1 Relation with you."
+    ],
+    "distractions": []
+  },
+  "The Veteran": {
+    "clothes": [
+      "street",
+      "athletic wear",
+      "blood-stained",
+      "casual",
+      "camo",
+      "uniform",
+      "practical"
+    ],
+    "face": [
+      "hard",
+      "coarse",
+      "scarred",
+      "weathered",
+      "fragile",
+      "harsh",
+      "disfigured"
+    ],
+    "eyes": [
+      "hardened",
+      "dead",
+      "desolate",
+      "burning",
+      "sorrowful",
+      "angry",
+      "commanding"
+    ],
+    "body": [
+      "compact",
+      "hardy",
+      "scarred",
+      "huge",
+      "hefty",
+      "limber",
+      "tall",
+      "muscular",
+      "sinewy",
+      "strong",
+      "brutalized"
+    ],
+    "relations": [
+      "One of the characters assisted you when you were in need. Take +1 Relation with them.",
+      "One of the characters abandoned you when you needed them most.",
+      "One of the characters followed you into battle. Take +1 Relation with each other.",
+      "One of the characters listened to your war stories.",
+      "One of the characters has seen you lose control."
+    ],
+    "distractions": []
+  },
+  "The Sleeper": {
+    "clothes": [
+      "mainstream",
+      "hipster",
+      "proper",
+      "athletic wear",
+      "jeans",
+      "suit",
+      "trendy",
+      "bohemian",
+      "gangsta",
+      "anonymous",
+      "all black",
+      "nerdy",
+      "chic",
+      "handsome",
+      "provocative",
+      "flattering",
+      "normcore",
+      "alternative"
+    ],
+    "face": [
+      "cute",
+      "tired",
+      "forced smile",
+      "rosy",
+      "hard",
+      "doughy",
+      "swollen",
+      "emaciated",
+      "pale",
+      "non-expressive",
+      "pretty",
+      "masculine",
+      "soft",
+      "grim",
+      "long",
+      "round",
+      "square",
+      "bearded",
+      "tanned"
+    ],
+    "eyes": [
+      "avoidant",
+      "large",
+      "contemptuous",
+      "flirtatious",
+      "cheerful",
+      "innocent",
+      "intense",
+      "drowsy",
+      "dominant",
+      "demanding",
+      "dark",
+      "bright",
+      "confused",
+      "bored"
+    ],
+    "body": [
+      "thin",
+      "muscular",
+      "chubby",
+      "skinny",
+      "tall",
+      "short",
+      "big",
+      "heavy-set",
+      "lean",
+      "strong",
+      "hearty",
+      "bent over",
+      "straight-backed",
+      "bouncy",
+      "serene",
+      "expressive",
+      "frantic",
+      "jittery",
+      "gray"
+    ],
+    "relations": [
+      "One of the characters is an associate from work.",
+      "One of the characters is a lover or a friend. Take +1 Relation with each other.",
+      "One of the characters is connected to your Dark Secret.",
+      "You secretly follow the character on Instagram, their blog, or similar social media. Take +1 Relation with them.",
+      "One of the characters has something you’re jealous of."
+    ],
+    "distractions": [
+      "dating services",
+      "discussion forums",
+      "exercise and fitness",
+      "fashion",
+      "interior decorating",
+      "online games",
+      "pornography",
+      "reality television",
+      "shopping",
+      "social media / apps",
+      "TV series",
+      "distraction of your own design"
+    ]
+  }
+}

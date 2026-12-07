@@ -1,0 +1,32 @@
+{# Shared Society / Group dropdown + detail panel for every Story Generator.
+   Must import with context so societies_catalog from the context processor is visible:
+   Usage: {% from "_societies_field.html" import societies_field with context %}
+          {{ societies_field('va', border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5') }}
+   Optional game= is kept for data attributes / copy only — the catalog is shared.
+#}
+{% macro societies_field(uid, game='', border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5', label='Society / Group') -%}
+{% set cat = societies_catalog if societies_catalog is defined else {} %}
+{% if cat.get('groups') %}
+<div class="societies-field" data-societies-root{% if game %} data-society-game="{{ game }}"{% endif %} style="margin: 0 0 14px;">
+    <label style="display: block; color: inherit;">{{ label }}<br>
+        <select name="society" id="{{ uid }}-society" data-society-select
+            style="width: 100%; margin-top: 5px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+            <option value="__NONE__">— None / Any —</option>
+            <option value="__RANDOM__">🎲 Random</option>
+            {% for g in cat.get('groups', []) %}
+            <optgroup label="{{ g.label }}">
+                {% for s in g.societies %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </optgroup>
+            {% endfor %}
+        </select>
+        <span style="display: block; font-size: 11px; color: {{ text }}; margin-top: 4px; opacity: 0.9;">
+            Shared secret societies &amp; groups for every Story Generator — Golden Dawn, Templars, O.T.O., cartels, and more. Pick one for faction pressure, or leave None.
+        </span>
+    </label>
+    <div data-society-detail hidden
+        style="margin-top: 8px; padding: 10px 12px; background: {{ bg }}; border: 1px solid {{ border }}; color: {{ fg }}; font-size: 12px; line-height: 1.45; white-space: pre-wrap;"></div>
+</div>
+{% endif %}
+{%- endmacro %}

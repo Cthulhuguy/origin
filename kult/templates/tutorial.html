@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block bg_page %}Home{% endblock %}
+{% block content %}
+<style>
+    .tour {
+        max-width: 720px;
+        margin: 20px auto 40px;
+        background: rgba(18, 18, 18, 0.94);
+        border: 1px solid #00f3ff;
+        border-radius: 8px;
+        padding: 22px 24px 20px;
+    }
+    .tour h2 { margin: 0 0 6px; }
+    .tour .step-kicker {
+        color: #4da6ff;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+    }
+    .tour p { color: #ccc; line-height: 1.55; }
+    .tour p.lead { color: #e8e8e8; font-size: 1.05em; }
+    .tour ul { color: #ccc; line-height: 1.5; padding-left: 20px; }
+    .tour .tour-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+        align-items: center;
+    }
+    .tour button {
+        padding: 10px 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .tour .btn-continue { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+    .tour .btn-exit { background: #111; color: #aaa; }
+    .tour .dots { margin-left: auto; color: #666; font-size: 13px; }
+    .tour .step { display: none; }
+    .tour .step.is-on { display: block; }
+</style>
+<div class="tour" id="tour">
+    <div class="step is-on" data-step="0">
+        <p class="step-kicker">Tutorial</p>
+        <h2>What this ledger is</h2>
+        <p class="lead">This is the Kult: Divinity Lost notebook for your role-playing group. Your account holds every character and story you make. A table is only the night you sit down together.</p>
+        <p>You keep one account. Players keep theirs. Nobody needs a throwaway login. The host opens a table and gives out an invite code. Players join with their own accounts and bring the characters they already created. At that table you only see who is seated for this session.</p>
+        <p><strong>Tutorial</strong> and <strong>Table</strong> stay in the top bar for every user. Reopen this tour anytime. The Table tab is how you create, join, or switch a table — it does not disappear after the first night.</p>
+        <p>When a page can build a briefing for Gemini (the GM), you will see a button to copy that prompt. Paste it into Gemini. This app stays the ledger; Gemini runs the game if you want it to.</p>
+    </div>
+    <div class="step" data-step="1">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Home</h2>
+        <p class="lead">Start on <strong>Home</strong>. This app is Kult: Divinity Lost. Characters and Stories open from there.</p>
+        <p>Characters, Stories, Sessions, and Media Locker are for this game. Fonts and the background follow Kult.</p>
+        <p>The table in the top bar is who you are playing with tonight. It does not switch the app to another game.</p>
+    </div>
+    <div class="step" data-step="2">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Characters — people at the table</h2>
+        <p class="lead"><strong>Characters</strong> is your library: player characters (PCs) and supporting cast (NPCs) for the Active Game. They stay on your account even if the table closes.</p>
+        <p>Every player can add someone by hand or use that game’s generator. Generate fills the sheet from the books you loaded. You can still edit after. If you have joined a table for that game (invite code), a new character is seated there automatically and saved to the host’s <strong>Admin library</strong> so the host can see and edit it. <strong>Bring to table</strong> seats a character you already had. Remove puts them back in the library without deleting them. A character belongs to one game and can only sit at a table of that game.</p>
+        <p>Generate builds a Sleeper or an Aware archetype. You can still edit the sheet after.</p>
+        <p>Open a name to see the full sheet, notes, and portrait. At the bottom of a sheet you can copy a <strong>GM prompt</strong> — a briefing for Gemini with that character’s useful details, ready to paste.</p>
+    </div>
+    <div class="step" data-step="3">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Stories — hooks for tonight</h2>
+        <p class="lead"><strong>Stories</strong> is where you roll or write the mission, rumor, or briefing before play. Saved stories belong to your account.</p>
+        <p>Set Active Game first. Generators only show for that title. Generate a write-up, then copy the <strong>GM prompt</strong> into Gemini. Every prompt ends with the same table voice: narrate, treat the uploaded books as the source of truth, do not invent rules, explain why the character is there, what they see, and how they feel, ask what you want to do next, and explain the rules as you play.</p>
+        <p>Alien Stories include cinematic pregens (Hope's Last Day, Rapture Protocol) plus campaign catalogs. Blade Runner Stories cover LAPD case files and Replicant Rebellion operations.</p>
+        <p>If a table is open, a new story can be seated there; you can also bring an older story from your library.</p>
+    </div>
+    <div class="step" data-step="4">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Sessions — what actually happened</h2>
+        <p class="lead"><strong>Sessions</strong> shows tables for the Active Game: table name, invite code, the one game that table is playing, who is seated (real name + character), last recap, and pictures.</p>
+        <p>Switch Active Game on Home to see tables for the other title. Ending a run archives the table; logs stay. Everyone at the table can read what happened.</p>
+        <p><strong>Only the host (admin) can change session notes:</strong> write or update the recap, upload or remove pictures, log a new night, or delete a session log. Expand a picture to write a note on it and Save. <strong>Players choose their own character</strong> on the table with <strong>Seat my character</strong> (from their library for that game). The host can still pick a matching sheet (the player’s library, or one of the host’s) and <strong>Seat for this player</strong>. Players do not get Save, Log, or Delete on session notes.</p>
+    </div>
+    <div class="step" data-step="5">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Table — create, join, play</h2>
+        <p class="lead">The <strong>Table</strong> tab stays in the top bar for every signed-in user. You do not need a table to build characters or stories. Open one when people sit down to play.</p>
+        <p>The host creates a table, picks the game (one table, one game), and shares the invite code. Players keep their own accounts, paste the code, then create or generate a character of that game on Characters. New sheets are seated at the table and saved for the host. <strong>Play here</strong> opens that table. <strong>Back to my library</strong> leaves the table view without deleting anyone’s sheets.</p>
+        <p>Hosts <strong>End this run</strong> to archive. Session logs stay on Sessions. Player characters stay in the host’s Admin library.</p>
+    </div>
+    <div class="step" data-step="6">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Admin library — host only</h2>
+        <p class="lead">If you host tables, Characters also shows <strong>Admin library</strong>. Only you see it. Players cannot save to it, remove from it, or edit those host controls.</p>
+        <p>Every character created by another account appears here — even before that player joins a table. You can open and edit the sheet, <strong>Seat at table</strong> / <strong>Move to table</strong> onto any table you host, or <strong>Remove from table</strong>. On Sessions you can also seat a sheet onto a player who has joined with the invite code.</p>
+        <p>Players keep their own accounts. They paste your invite code on Table, then use <strong>Bring to table</strong> on Characters to add their sheets. <strong>Remove from Admin library</strong> hides a sheet from your list without deleting the player’s copy. Players still delete characters they own from <em>their</em> library.</p>
+    </div>
+    <div class="step" data-step="7">
+        <p class="step-kicker">Tutorial</p>
+        <h2>Media Locker, then you can start</h2>
+        <p class="lead"><strong>Media Locker</strong> is your account shelf of links for every game — how-to-play videos, extras, playlists. Open it anytime (no table required). Filter by Active Game; session photos live on Sessions, not here.</p>
+        <p>You can start on Characters and Stories with no table. When it is game night, the host uses <strong>Table</strong>, shares the invite, and writes the recap on <strong>Sessions</strong>. Closing a table does not delete libraries.</p>
+        <p><strong>Tutorial</strong> stays in the top bar — including before you sign in — so anyone can read this again. Exit whenever you already know the next step.</p>
+    </div>
+    <div class="tour-nav">
+        <button type="button" class="btn-exit" id="tour-exit">Exit</button>
+        <button type="button" id="tour-back" style="display: none;">Back</button>
+        <button type="button" class="btn-continue" id="tour-next">Continue</button>
+        <span class="dots" id="tour-dots"></span>
+    </div>
+</div>
+<script>
+(function () {
+    const KEY = "table_ledger_tutorial_done";
+    const steps = Array.prototype.slice.call(document.querySelectorAll("#tour .step"));
+    const nextBtn = document.getElementById("tour-next");
+    const backBtn = document.getElementById("tour-back");
+    const exitBtn = document.getElementById("tour-exit");
+    const dots = document.getElementById("tour-dots");
+    let i = 0;
+    function show() {
+        steps.forEach(function (el, n) { el.classList.toggle("is-on", n === i); });
+        backBtn.style.display = i === 0 ? "none" : "";
+        nextBtn.textContent = i === steps.length - 1 ? "Finish" : "Continue";
+        dots.textContent = (i + 1) + " / " + steps.length;
+        const kicker = steps[i] && steps[i].querySelector(".step-kicker");
+        if (kicker) kicker.textContent = "Tutorial · " + (i + 1) + " of " + steps.length;
+    }
+    function done() {
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        window.location.href = "{% if current_user %}{{ url_for('home') }}{% else %}{{ url_for('register') }}{% endif %}";
+    }
+    nextBtn.addEventListener("click", function () {
+        if (i >= steps.length - 1) done();
+        else { i += 1; show(); }
+    });
+    backBtn.addEventListener("click", function () {
+        if (i > 0) { i -= 1; show(); }
+    });
+    exitBtn.addEventListener("click", done);
+    show();
+})();
+</script>
+{% endblock %}

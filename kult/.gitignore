@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.db
+data/secret_key.txt
+data/uploads/
+static/uploads/
+.DS_Store
+.env*
+!.env.example

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block bg_page %}Home{% endblock %}
+{% block content %}
+<style>
+    .home-stage {
+        min-height: calc(100vh - 110px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 0;
+        box-sizing: border-box;
+    }
+    .home-stage #home-card {
+        margin: 0;
+        width: min(1080px, 100%);
+    }
+    .chooser-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin: 8px 0 22px;
+    }
+    @media (max-width: 720px) {
+        .chooser-grid { grid-template-columns: 1fr; }
+    }
+    .chooser-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        border-radius: 10px;
+        padding: 28px 22px;
+        min-height: 180px;
+        cursor: pointer;
+        border: 1px solid #444;
+        background: rgba(10, 10, 10, 0.55);
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chooser-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    }
+    .chooser-card h2 {
+        margin: 0 0 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .chooser-card p { color: #bbb; margin: 0; line-height: 1.45; }
+    .chooser-alien { border-color: #6aff6a; }
+    .chooser-alien h2 { color: #8dff8d; font-family: "Share Tech Mono", monospace; }
+    .chooser-br { border-color: #ffb347; }
+    .chooser-br h2 { color: #ffc56a; font-family: Orbitron, sans-serif; }
+    .chooser-kult { border-color: #ff4d4d; }
+    .chooser-kult h2 { color: #ff8a80; font-family: Georgia, "Times New Roman", serif; }
+    .chooser-card.is-active { box-shadow: 0 0 0 2px #4da6ff inset; }
+</style>
+<div class="home-stage">
+<div id="home-card" style="background: rgba(24, 24, 24, 0.90); border: 1px solid #444; padding: 30px; border-radius: 8px; text-align: center; backdrop-filter: blur(5px); transition: background 0.4s ease;">
+    <h1>Kult: Divinity Lost</h1>
+    <p style="color: #aaa; margin-bottom: 24px;">A ledger for <strong style="color:#fff;">Kult: Divinity Lost</strong>. Archetypes and Sleepers, attributes, advantages and disadvantages, dark secrets, relations, wounds, stability, gear, and stories. Characters stay on your account. A table is only the night you are playing.</p>
+
+    <div class="chooser-grid">
+        <a class="chooser-card chooser-kult" href="{{ url_for('characters') }}" data-game="Kult: Divinity Lost">
+            <h2>Characters</h2>
+            <p>Make a Sleeper or an Aware archetype. The sheet keeps attributes, wounds, stability, dark secrets, advantages, relations, and gear.</p>
+        </a>
+        <a class="chooser-card chooser-kult" href="{{ url_for('stories') }}" data-game="Kult: Divinity Lost">
+            <h2>Stories</h2>
+            <p>Build a GM prompt from made characters, an official scenario, the Illusion’s powers, and the city you are tearing open.</p>
+        </a>
+    </div>
+
+    <p id="selection-status" style="color: #4da6ff; font-weight: bold; margin-top: 15px;"></p>
+</div>
+</div>
+
+<script>
+    function updateHomeBackground(cleanName) {
+        document.body.style.setProperty('background-color', 'transparent', 'important');
+        document.body.style.setProperty('background-image', 'none', 'important');
+        document.documentElement.style.setProperty('background-color', 'transparent', 'important');
+        if (typeof applyPageBackground === 'function') {
+            applyPageBackground(cleanName);
+        }
+        const homeCard = document.getElementById('home-card');
+        if (homeCard) homeCard.style.background = "rgba(24, 24, 24, 0.90)";
+    }
+
+    function setActiveGameCookie(g) {
+        try {
+            const maxAge = 60 * 60 * 24 * 400;
+            document.cookie = 'tl_active_game=' + encodeURIComponent(g) + '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+        } catch (e) {}
+    }
+
+    function markChooser(game) {
+        document.querySelectorAll('.chooser-card').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-game') === game);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const dropdown = document.getElementById('global-game-dropdown');
+        const status = document.getElementById('selection-status');
+        const navLabel = document.getElementById('nav-active-game-label');
+        let savedGame = window.canonicalizeActiveGame(localStorage.getItem('global_active_game') || '');
+        if (!savedGame || savedGame === 'All') savedGame = 'Kult: Divinity Lost';
+        if (savedGame !== (localStorage.getItem('global_active_game') || '')) {
+            localStorage.setItem('global_active_game', savedGame);
+        }
+        if (dropdown) {
+            let canonical = null;
+            const savedLower = savedGame.trim().toLowerCase();
+            for (const opt of dropdown.options) {
+                if (opt.value.trim().toLowerCase() === savedLower) {
+                    canonical = opt.value;
+                    break;
+                }
+            }
+            if (!canonical && savedGame) {
+                for (const opt of dropdown.options) {
+                    if (opt.value && window.gamesMatch && window.gamesMatch(opt.value, savedGame)) {
+                        canonical = opt.value;
+                        break;
+                    }
+                }
+            }
+            dropdown.value = canonical || savedGame;
+            if (canonical && canonical !== savedGame) {
+                localStorage.setItem('global_active_game', canonical);
+                savedGame = canonical;
+            }
+        }
+
+        const activeForBg = (dropdown && dropdown.value) || savedGame;
+        markChooser(activeForBg);
+        setActiveGameCookie(activeForBg);
+        updateHomeBackground(activeForBg.trim().toLowerCase());
+
+        document.querySelectorAll('.chooser-card').forEach(function (el) {
+            el.addEventListener('click', function () {
+                const selectedGame = this.getAttribute('data-game');
+                localStorage.setItem('global_active_game', selectedGame);
+                setActiveGameCookie(selectedGame);
+                if (navLabel) navLabel.textContent = selectedGame;
+                if (typeof applyGlobalGameTheme === 'function') applyGlobalGameTheme(selectedGame);
+            });
+        });
+
+        if (dropdown) {
+            dropdown.addEventListener('change', function() {
+                const selectedGame = this.value;
+                localStorage.setItem('global_active_game', selectedGame);
+                setActiveGameCookie(selectedGame);
+                markChooser(selectedGame);
+                if (navLabel) navLabel.textContent = selectedGame;
+                if (status) status.textContent = 'Active game updated to: ' + selectedGame;
+                if (typeof applyGlobalGameTheme === 'function') {
+                    applyGlobalGameTheme(selectedGame);
+                }
+                updateHomeBackground(selectedGame.trim().toLowerCase());
+                if (status) {
+                    setTimeout(function () { status.textContent = ''; }, 2500);
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
