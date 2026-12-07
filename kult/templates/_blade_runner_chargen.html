@@ -1,0 +1,444 @@
+<div class="game-generator" data-games="blade runner,bladerunner" id="br-chargen" style="display: none;">
+<hr>
+<h2 style="color:#ff8866; letter-spacing:0.5px;">Blade Runner characters</h2>
+<p style="color:#ccc; max-width:720px; line-height:1.5;">
+    Two separate generators. <strong style="color:#ff8866;">Rebel</strong> uses Rebellion archetypes.
+    <strong style="color:#7ab8ff;">Blade Runner</strong> uses LAPD classes. They are not the same list.
+</p>
+<p style="margin:0 0 16px;">
+    <a href="#br-panel-rebel" style="color:#ff8866; font-weight:bold; margin-right:14px;">↓ Rebel generator</a>
+    <a href="#br-panel-runner" style="color:#7ab8ff; font-weight:bold;">↓ Blade Runner generator</a>
+</p>
+
+<div id="br-panel-rebel">
+<h3 style="color:#ff8866;">REBEL generator</h3>
+<div style="max-width: 720px; margin: 0 0 14px; padding: 12px 14px; background: rgba(40,8,12,0.85); border: 1px solid #ff5533; border-radius: 6px;">
+    <div style="color: #ff8866; font-weight: bold; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px;">Rebel classes</div>
+    <div style="color: #f0d0c0; font-size: 15px; line-height: 1.5;">
+        Doctor · Powderkeg · Powerbroker · Siren · Street Rat · Tank
+    </div>
+    <div style="color: #9ab; font-size: 12px; margin-top: 6px;">
+        Replicant Rebellion / Underground. Separate from the LAPD Blade Runner generator.
+    </div>
+</div>
+<p style="color: #aaa; max-width: 720px;">
+    Roll or pick Origin (Human / N-8 / N-9), then a Rebel class.
+    Spend Cover / Rebel Points — not LAPD Promotion or Humanity.
+</p>
+{{ how_to_roll('blade_runner', accent='#ff5533', fg='#f0d0c0', bg='rgba(40,8,12,0.45)', border='#ff5533') }}
+<form method="POST" action="{{ url_for('generate_blade_runner_character') }}" id="br-rebel-form" style="background: rgba(28,8,12,0.85); border: 1px solid #ff5533; padding: 16px; border-radius: 6px; max-width: 720px;">
+    {% include "_csrf_field.html" %}
+    <input type="hidden" name="creator_mode" value="replicant_rebellion">
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <label>Type<br>
+            <select name="char_type">
+                <option value="PC">PC</option>
+                <option value="NPC">NPC</option>
+            </select>
+        </label>
+        <label>Origin<br>
+            <select name="origin" id="br-rebel-origin">
+                <option value="__RANDOM__">Random (D6)</option>
+                {% for o in br_rebel_origins|default(['Human', 'N-8 Replicant', 'N-9 Replicant']) %}
+                    <option value="{{ o }}">{{ o }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Rebel class<br>
+            <select name="archetype" id="br-rebel-archetype" style="min-width: 220px; font-weight: bold;">
+                <option value="__RANDOM__">Random (Rebellion D10)</option>
+                {% for arch in br_rebel_archetypes|default(['Doctor', 'Powderkeg', 'Powerbroker', 'Siren', 'Street Rat', 'Tank']) %}
+                <option value="{{ arch }}">{{ arch }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <div id="br-rebel-class-blurb" style="display:none; margin: 10px 0 0; padding: 8px 10px; border: 1px dashed #ff5533; color: #ffaa77; font-size: 13px; line-height: 1.45;"></div>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <label style="align-self: end; padding-bottom: 6px;">
+            <input type="checkbox" name="dump_attr" value="1"> Drop one attribute C→D for an extra increase
+        </label>
+    </div>
+    <p style="margin: 12px 0 8px; font-size: 13px; color: #ff8866;">
+        Rebel classes: <strong>Doctor</strong> (human-only), <strong>Powderkeg</strong>, <strong>Powerbroker</strong>,
+        <strong>Siren</strong> (replicant-only), <strong>Street Rat</strong>, <strong>Tank</strong>.
+        Mismatched Origin/class picks are rerolled. Cover occupation rolls with the sheet.
+    </p>
+    {{ background_creation_fields(bg='#1a080c', fg='#f0d0c0', border='#ff5533') }}
+    <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #5a3038;">
+        <h4 style="margin: 0 0 8px; color: #ff8866; font-size: 14px; letter-spacing: 0.4px; text-transform: uppercase;">Love Interest / Key Relationship</h4>
+        <p style="margin: 0 0 10px; font-size: 12px; color: #9ab;">
+            Rebellion tables include whether they know about the Underground.
+        </p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <label>Who they are<br>
+                <select name="rel_who">
+                    <option value="__RANDOM__">Random (D12)</option>
+                    {% for row in br_rebel_rel_who|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>What it’s like<br>
+                <select name="rel_like">
+                    <option value="__RANDOM__">Random (D12)</option>
+                    {% for row in br_rebel_rel_like|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>What’s going on<br>
+                <select name="rel_now">
+                    <option value="__RANDOM__">Random (D12)</option>
+                    {% for row in br_rebel_rel_now|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Name<br>
+                <select name="rel_name">
+                    <option value="__RANDOM__">Random name</option>
+                    {% for row in br_rebel_rel_names|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Do they know?<br>
+                <select name="rel_knows">
+                    <option value="__RANDOM__">Random (D12 · 1–8 No / 9–12 Yes)</option>
+                    {% for row in br_rebel_rel_knows|default(['No', 'Yes']) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+    </div>
+    <button type="submit" style="background: #ff5533; color: #fff; font-weight: bold; border: none; padding: 8px 16px; cursor: pointer; margin-top: 12px;">
+        Generate Rebel
+    </button>
+</form>
+<script id="br-rebel-lists-json" type="application/json">{{ (br_rebel_lists if br_rebel_lists is defined else {}) | tojson }}</script>
+<script>
+(function () {
+    const lists = JSON.parse((document.getElementById('br-rebel-lists-json') || {}).textContent || '{}');
+    const archMeta = lists.archetypes || {};
+    const sel = document.getElementById('br-rebel-archetype');
+    const blurb = document.getElementById('br-rebel-class-blurb');
+    if (!sel || !blurb) return;
+    function refresh() {
+        const name = sel.value;
+        const info = (name && name !== '__RANDOM__') ? (archMeta[name] || null) : null;
+        const summary = info && info.summary;
+        if (name && name !== '__RANDOM__' && summary) {
+            blurb.style.display = '';
+            blurb.textContent = name + ' — ' + summary;
+        } else if (name === '__RANDOM__') {
+            blurb.style.display = '';
+            blurb.textContent = 'Random Rebel class — type summary and key skills roll with the Rebellion D10.';
+        } else {
+            blurb.style.display = 'none';
+            blurb.textContent = '';
+        }
+    }
+    sel.addEventListener('change', refresh);
+    refresh();
+})();
+</script>
+</div>
+
+
+<div id="br-panel-runner">
+<h3 style="color:#4da6ff;">BLADE RUNNER generator</h3>
+<div style="max-width: 720px; margin: 0 0 14px; padding: 12px 14px; background: rgba(8,16,40,0.85); border: 1px solid #4da6ff; border-radius: 6px;">
+    <div style="color: #7ab8ff; font-weight: bold; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px;">Blade Runner classes</div>
+    <div style="color: #c8d8f0; font-size: 15px; line-height: 1.5;">
+        {% for arch in br_archetypes %}{{ arch }}{% if not loop.last %} · {% endif %}{% else %}Analyst · Cityspeaker · Doxie · Enforcer · Fixer · Inspector · Skimmer{% endfor %}
+    </div>
+    <div style="color: #9ab; font-size: 12px; margin-top: 6px;">
+        LAPD Rep-Detect. Separate from the Rebel generator above.
+    </div>
+</div>
+<p style="color: #aaa; max-width: 720px;">
+    Roll or pick Human/Replicant, a Blade Runner class, and years on the force.
+    Attributes start at C (key at B+). Skills start at D (key skills at C+). Replicants are always rookies,
+    get +1 Strength or Agility increase, +2 Health, −2 Resolve, and −1 Promotion/Chinyen.
+</p>
+{{ how_to_roll('blade_runner', accent='#4da6ff', fg='#c8d8f0', bg='rgba(8,16,40,0.55)', border='#4da6ff') }}
+<form method="POST" action="{{ url_for('generate_blade_runner_character') }}" id="br-runner-form" style="background: rgba(8,12,28,0.8); border: 1px solid #4da6ff; padding: 16px; border-radius: 6px; max-width: 720px;">
+    {% include "_csrf_field.html" %}
+    <input type="hidden" name="creator_mode" value="lapd">
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <label>Type<br>
+            <select name="char_type">
+                <option value="PC">PC</option>
+                <option value="NPC">NPC</option>
+            </select>
+        </label>
+        <label>Nature<br>
+            <select name="nature" id="br-runner-nature">
+                <option value="__RANDOM__">Random (D6)</option>
+                <option value="Human">Human</option>
+                <option value="Replicant">Replicant</option>
+            </select>
+        </label>
+        <label>Blade Runner class<br>
+            <select name="archetype" id="br-runner-archetype" style="min-width: 220px; font-weight: bold;">
+                <option value="__RANDOM__">Random (LAPD D12)</option>
+                {% for arch in br_archetypes %}
+                <option value="{{ arch }}">{{ arch }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <div id="br-runner-class-blurb" style="display:none; margin: 10px 0 0; padding: 8px 10px; border: 1px dashed #4da6ff; color: #9cf; font-size: 13px; line-height: 1.45;"></div>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <label>Years on the force<br>
+            <select name="years" id="br-runner-years">
+                <option value="__RANDOM__">Random (D12)</option>
+                {% for y in br_years %}
+                    <option value="{{ y }}">{{ y }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Attribute increases<br>
+            <select name="attr_mode" id="br-runner-attr-mode">
+                <option value="random">Random — auto-spend</option>
+                <option value="allocate">Player allocate</option>
+            </select>
+        </label>
+        <label>Skill increases<br>
+            <select name="skill_mode" id="br-runner-skill-mode">
+                <option value="random">Random — auto-spend</option>
+                <option value="allocate">Player allocate</option>
+            </select>
+        </label>
+        <label style="align-self: end; padding-bottom: 6px;">
+            <input type="checkbox" name="dump_attr" id="br-runner-dump" value="1"> Drop one attribute C→D for an extra increase
+        </label>
+        <label id="br-runner-dump-target-wrap" style="display:none;">Dump attribute<br>
+            <select name="dump_target" id="br-runner-dump-target">
+                <option value="__RANDOM__">Random non-key</option>
+                {% for a in (br_lists.attributes if br_lists is defined else ['Strength','Agility','Intelligence','Empathy']) %}
+                <option value="{{ a }}">{{ a }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <p style="margin: 12px 0 8px; font-size: 13px; color: #9cf;">
+        Blade Runner classes: <strong>Analyst</strong>, <strong>Cityspeaker</strong> (human-only), <strong>Doxie</strong> (replicant-only),
+        <strong>Enforcer</strong>, <strong>Fixer</strong>, <strong>Inspector</strong>, <strong>Skimmer</strong> (human-only).
+        Mismatched Nature/class picks are rerolled. Replicants ignore years on the force and stay Rookie.
+        Standard issue is Badge, PK-D or .357, KIA, Spinner.
+    </p>
+    <div id="br-runner-attr-allocate" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid #4da6ff;">
+        <h4 style="margin:0 0 8px; color:#9cf; font-size:13px; text-transform:uppercase;">Allocate attribute increases</h4>
+        <div style="display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 10px; padding:8px 12px; border:1px solid #4da6ff; background:rgba(10,20,50,0.7); border-radius:4px;">
+            <div>
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#7af;">Attribute increases remaining</div>
+                <div style="font-size:22px; font-weight:bold; color:#9cf;"><span id="br-runner-attr-pts-left">0</span><span style="font-size:13px; font-weight:normal; color:#7af;"> free after key→B</span></div>
+            </div>
+            <button type="button" id="br-runner-attr-auto" style="background:#4da6ff; color:#000; font-weight:bold; border:none; padding:6px 12px; cursor:pointer;">Auto generate</button>
+        </div>
+        <p id="br-runner-attr-help" style="margin:0 0 8px; font-size:12px; color:#7af;">Key attribute is raised to B first; pick where remaining increases go.</p>
+        <div id="br-runner-attr-inc-row" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+    <div id="br-runner-skill-allocate" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid #4da6ff;">
+        <h4 style="margin:0 0 8px; color:#9cf; font-size:13px; text-transform:uppercase;">Allocate skill increases</h4>
+        <div style="display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 10px; padding:8px 12px; border:1px solid #4da6ff; background:rgba(10,20,50,0.7); border-radius:4px;">
+            <div>
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#7af;">Skill increases remaining</div>
+                <div style="font-size:22px; font-weight:bold; color:#9cf;"><span id="br-runner-skill-pts-left">0</span><span style="font-size:13px; font-weight:normal; color:#7af;"> free after key skills→C</span></div>
+            </div>
+            <button type="button" id="br-runner-skill-auto" style="background:#4da6ff; color:#000; font-weight:bold; border:none; padding:6px 12px; cursor:pointer;">Auto generate</button>
+        </div>
+        <p id="br-runner-skill-help" style="margin:0 0 8px; font-size:12px; color:#7af;">Key skills start at C; pick remaining increases (key skills favored but any skill is legal).</p>
+        <div id="br-runner-skill-inc-row" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+    {{ background_creation_fields(bg='#0a1020', fg='#c8d8f0', border='#4da6ff') }}
+    <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #334460;">
+        <h4 style="margin: 0 0 8px; color: #7ab8ff; font-size: 14px; letter-spacing: 0.4px; text-transform: uppercase;">Love Interest / Key Relationship</h4>
+        <p style="margin: 0 0 10px; font-size: 12px; color: #9ab;">
+            Core Creator tables: Who they are, What it’s like, What’s going on, and Name.
+        </p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <label>Who they are<br>
+                <select name="rel_who">
+                    <option value="__RANDOM__">Random (D12)</option>
+                    {% for row in br_rel_who|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>What it’s like<br>
+                <select name="rel_like">
+                    <option value="__RANDOM__">Random (D12)</option>
+                    {% for row in br_rel_like|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>What’s going on<br>
+                <select name="rel_now">
+                    <option value="__RANDOM__">Random (D12)</option>
+                    {% for row in br_rel_now|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Name<br>
+                <select name="rel_name">
+                    <option value="__RANDOM__">Random name</option>
+                    {% for row in br_rel_names|default([]) %}
+                        <option value="{{ row }}">{{ row }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+    </div>
+    <button type="submit" style="background: #4da6ff; color: #000; font-weight: bold; border: none; padding: 8px 16px; cursor: pointer; margin-top: 12px;">
+        Generate Blade Runner
+    </button>
+</form>
+<script id="br-lists-json" type="application/json">{{ (br_lists if br_lists is defined else {}) | tojson }}</script>
+<script>
+(function () {
+    const lists = JSON.parse((document.getElementById('br-lists-json') || {}).textContent || '{}');
+    const yearsMeta = lists.years || {};
+    const archMeta = lists.archetypes || {};
+    const attrs = lists.attributes || ['Strength','Agility','Intelligence','Empathy'];
+    const skills = lists.skills || [];
+    const yearsSel = document.getElementById('br-runner-years');
+    const archSel = document.getElementById('br-runner-archetype');
+    const natureSel = document.getElementById('br-runner-nature');
+    const attrMode = document.getElementById('br-runner-attr-mode');
+    const skillMode = document.getElementById('br-runner-skill-mode');
+    const dump = document.getElementById('br-runner-dump');
+    const dumpWrap = document.getElementById('br-runner-dump-target-wrap');
+    const attrBox = document.getElementById('br-runner-attr-allocate');
+    const skillBox = document.getElementById('br-runner-skill-allocate');
+    const attrRow = document.getElementById('br-runner-attr-inc-row');
+    const skillRow = document.getElementById('br-runner-skill-inc-row');
+    if (!yearsSel || !attrMode) return;
+
+    function yearsLabel() {
+        const nature = natureSel ? natureSel.value : '';
+        if (nature === 'Replicant') return 'Rookie';
+        const y = yearsSel.value;
+        return (y && y !== '__RANDOM__') ? y : 'Seasoned';
+    }
+    function countPicked(row) {
+        let n = 0;
+        if (!row) return 0;
+        row.querySelectorAll('select').forEach(function (sel) {
+            if (sel.value && sel.value !== '__RANDOM__') n += 1;
+        });
+        return n;
+    }
+    function updateBrPoints(freeAttr, freeSkill) {
+        const aEl = document.getElementById('br-runner-attr-pts-left');
+        const sEl = document.getElementById('br-runner-skill-pts-left');
+        if (aEl) {
+            const left = Math.max(0, freeAttr - countPicked(attrRow));
+            aEl.textContent = String(left);
+            aEl.style.color = left === 0 ? '#9cf' : '#ffcc66';
+        }
+        if (sEl) {
+            const left = Math.max(0, freeSkill - countPicked(skillRow));
+            sEl.textContent = String(left);
+            sEl.style.color = left === 0 ? '#9cf' : '#ffcc66';
+        }
+    }
+    function fillIncRow(row, count, namePrefix, options, randomLabel, onChange) {
+        if (!row) return;
+        row.innerHTML = '';
+        for (let i = 1; i <= count; i++) {
+            const lab = document.createElement('label');
+            lab.innerHTML = 'Increase ' + i + '<br>';
+            const sel = document.createElement('select');
+            sel.name = namePrefix + i;
+            const rnd = document.createElement('option');
+            rnd.value = '__RANDOM__';
+            rnd.textContent = randomLabel || 'Random';
+            sel.appendChild(rnd);
+            (options || []).forEach(function (opt) {
+                const o = document.createElement('option');
+                o.value = opt;
+                o.textContent = opt;
+                sel.appendChild(o);
+            });
+            if (onChange) sel.addEventListener('change', onChange);
+            lab.appendChild(sel);
+            row.appendChild(lab);
+        }
+    }
+    function autoFillRow(row, options) {
+        if (!row) return;
+        const pool = (options || []).slice();
+        row.querySelectorAll('select').forEach(function (sel) {
+            if (!pool.length) return;
+            const idx = Math.floor(Math.random() * pool.length);
+            const val = pool[idx];
+            const ok = Array.prototype.some.call(sel.options, function (o) { return o.value === val; });
+            if (ok) sel.value = val;
+        });
+    }
+    let brFreeAttr = 0;
+    let brFreeSkill = 0;
+    function refresh() {
+        const y = yearsMeta[yearsLabel()] || {attrs: 3, skills: 10};
+        const archName = archSel && archSel.value !== '__RANDOM__' ? archSel.value : null;
+        const arch = archName ? (archMeta[archName] || null) : null;
+        const key = arch ? arch.key : null;
+        const keySkills = arch ? (arch.skills || []) : skills;
+        if (dumpWrap) dumpWrap.style.display = (dump && dump.checked) ? '' : 'none';
+        const showAttr = attrMode.value === 'allocate';
+        const showSkill = skillMode.value === 'allocate';
+        if (attrBox) attrBox.style.display = showAttr ? 'block' : 'none';
+        if (skillBox) skillBox.style.display = showSkill ? 'block' : 'none';
+        brFreeAttr = Math.max(0, (y.attrs || 0) - 1);
+        if (dump && dump.checked) brFreeAttr += 1;
+        const onPts = function () { updateBrPoints(brFreeAttr, brFreeSkill); };
+        if (showAttr) fillIncRow(attrRow, Math.min(6, brFreeAttr), 'attr_inc_', attrs, 'Random attribute', onPts);
+        const keyCount = Math.min((keySkills || []).length, y.skills || 0);
+        brFreeSkill = Math.max(0, (y.skills || 0) - keyCount);
+        if (showSkill) fillIncRow(skillRow, Math.min(16, brFreeSkill), 'skill_inc_', skills, 'Random skill', onPts);
+        const blurb = document.getElementById('br-runner-class-blurb');
+        if (blurb) {
+            const summary = arch && arch.summary;
+            if (archName && summary) {
+                blurb.style.display = '';
+                blurb.textContent = archName + ' — ' + summary;
+            } else if (!archName) {
+                blurb.style.display = '';
+                blurb.textContent = 'Random Blade Runner class — type summary and key skills roll with the LAPD D12.';
+            } else {
+                blurb.style.display = 'none';
+                blurb.textContent = '';
+            }
+        }
+        const ah = document.getElementById('br-runner-attr-help');
+        if (ah) ah.textContent = 'Key ' + (key || 'attribute') + ' rises to B automatically. Year pool ' + (y.attrs || 0) + ' (−1 key). Pick ' + brFreeAttr + ' remaining increase(s).';
+        const sh = document.getElementById('br-runner-skill-help');
+        if (sh) sh.textContent = 'Year skill pool ' + (y.skills || 0) + '. Key skills start at C (' + keyCount + ' spent). Pick ' + brFreeSkill + ' remaining increase(s).';
+        updateBrPoints(brFreeAttr, brFreeSkill);
+    }
+    [yearsSel, archSel, natureSel, attrMode, skillMode, dump].forEach(function (el) {
+        if (el) el.addEventListener('change', refresh);
+    });
+    const brAttrAuto = document.getElementById('br-runner-attr-auto');
+    if (brAttrAuto) brAttrAuto.addEventListener('click', function (e) {
+        e.preventDefault();
+        autoFillRow(attrRow, attrs);
+        updateBrPoints(brFreeAttr, brFreeSkill);
+    });
+    const brSkillAuto = document.getElementById('br-runner-skill-auto');
+    if (brSkillAuto) brSkillAuto.addEventListener('click', function (e) {
+        e.preventDefault();
+        autoFillRow(skillRow, skills);
+        updateBrPoints(brFreeAttr, brFreeSkill);
+    });
+    refresh();
+})();
+</script>
+</div><!-- #br-panel-runner -->
+</div><!-- #br-chargen -->

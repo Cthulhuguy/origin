@@ -1,0 +1,59 @@
+{# Setting geography for story generators (countries, US states, Colombian cities).
+   {% from "_setting_geo_fields.html" import setting_geo_fields with context %}
+   {{ setting_geo_fields('kult') }}
+#}
+{% macro _opt_none_random() -%}
+<option value="__NONE__" selected>— None —</option>
+<option value="__RANDOM__">🎲 Random</option>
+{%- endmacro %}
+
+{% macro setting_geo_fields(uid='geo', border='#8b6914', text='#c4a574', bg='#0a0806', fg='#e8d5b5') -%}
+{% set m = mythos_catalog_lists if mythos_catalog_lists is defined else {} %}
+{% set countries = m.get('countries', []) %}
+{% set states = m.get('states', []) %}
+{% set colombian = m.get('colombian_cities', []) %}
+<div data-slot-section style="background: rgba(0,0,0,0.25); border: 1px solid {{ border }}; border-radius: 6px; padding: 14px; margin-bottom: 16px;">
+    <h4 style="margin: 0 0 8px; color: {{ border }}; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Setting — Countries &amp; US States</h4>
+    <p style="margin: 0 0 12px; font-size: 12px; color: {{ text }}; line-height: 1.45;">
+        Optional geography seeds for the scenario. <strong>Country 1 / 2 / 3</strong> use the shared world list,
+        <strong>State 1 / 2 / 3</strong> are US states (+ D.C.) for domestic setting pressure,
+        <strong>Colombian City 1 / 2 / 3</strong> cover Cartagena, Medellín, Bogotá (and neighborhoods), plus towns nationwide.
+        Use <strong>Random</strong> to fill a dropdown.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">Country {{ i }} (setting)<br>
+            <select name="setting_country_{{ i }}" id="{{ uid }}-country-{{ i }}"
+                style="width: 100%; margin-top: 5px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px; border-radius: 4px; font-size: 12px;">
+                {{ _opt_none_random() }}
+                {% for c in countries %}
+                <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">State {{ i }} (US setting)<br>
+            <select name="setting_state_{{ i }}" id="{{ uid }}-state-{{ i }}"
+                style="width: 100%; margin-top: 5px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px; border-radius: 4px; font-size: 12px;">
+                {{ _opt_none_random() }}
+                {% for s in states %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: {{ fg }};">Colombian City {{ i }}<br>
+            <select name="setting_colombian_city_{{ i }}" id="{{ uid }}-colombian-city-{{ i }}"
+                style="width: 100%; margin-top: 5px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px; border-radius: 4px; font-size: 12px;">
+                {{ _opt_none_random() }}
+                {% for c in colombian %}
+                <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</div>
+{%- endmacro %}
