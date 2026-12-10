@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+{% block bg_page %}Sessions{% endblock %}
+{% block content %}
+{% macro session_picture(img, card_id, is_host) %}
+<div class="session-image-card" id="{{ card_id }}" style="background: #181818; border: 1px solid #333; border-radius: 6px; padding: 10px;">
+    <img src="{{ user_file_url(img.filename) }}" alt="" class="session-image-photo" style="width: 100%; max-height: 160px; object-fit: cover; border-radius: 4px; border: 1px solid #555; display: block; margin-bottom: 8px; cursor: zoom-in;">
+    <div class="session-image-caption" style="white-space: pre-wrap; color: #ddd; font-size: 13px; margin-bottom: 8px;">{{ img.caption or '' }}{% if not img.caption %}<span style="color: #888;">No note yet.{% if is_host %} Expand the picture to write one.{% endif %}</span>{% endif %}</div>
+    <button type="button" class="session-expand-btn" onclick="toggleExpandImage('{{ card_id }}')" style="background: #333; color: #4da6ff; border: 1px solid #555; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">🔍 Expand</button>
+    {% if is_host and img.id %}
+    <form class="session-image-note-editor" action="{{ url_for('update_image_caption', image_id=img.id) }}" method="POST" style="display: none; margin-top: 14px; text-align: left;">
+{% include "_csrf_field.html" %}
+        <label style="display: block; color: #9bd49b; font-size: 14px; font-weight: bold;">Note on this picture<br>
+            <textarea name="caption" rows="6" placeholder="Write what this picture is, who is in it, or what happened…" style="width: 100%; margin-top: 6px; padding: 10px; font-size: 15px; line-height: 1.4; background: #0d0d0d; color: #fff; border: 1px solid #4a7c59; border-radius: 4px;">{{ img.caption or '' }}</textarea>
+        </label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px;">
+            <button type="submit" style="background: #1f6feb; color: #fff; border: none; padding: 8px 16px; cursor: pointer; font-weight: bold;">Save note</button>
+            <span class="session-image-note-status" style="color: #9bd49b; font-size: 13px;"></span>
+        </div>
+    </form>
+    <form action="{{ url_for('delete_session_image', image_id=img.id) }}" method="POST" onsubmit="return confirm('Remove this picture?');" class="session-image-delete" style="margin-top: 8px;">
+{% include "_csrf_field.html" %}
+        <button type="submit" style="background: #8b2e2e; color: #fff; border: none; padding: 3px 8px; font-size: 11px;">Remove picture</button>
+    </form>
+    {% endif %}
+</div>
+{% endmacro %}
+<div style="max-width: 960px; margin: 20px auto; background: rgba(18, 18, 18, 0.88); border: 1px solid #00f3ff; padding: 25px; border-radius: 8px;">
+    <h2>Sessions</h2>
+    <p style="color: #aaa;">Tables for the <strong style="color: #fff;">Active Game</strong> on Home. Each table is one game: name, invite code, who is seated (real name + character), last recap, and pictures. Click or Expand a picture to fill the page. The host can write a note on that picture there and Save. Everyone can read the board. <strong style="color: #fff;">Players choose their own character</strong> here with <strong style="color: #fff;">Seat my character</strong>. The host still writes recaps, photos, picture notes, or new logs, and can also seat a sheet for a player. Ending a run does not erase these logs. Switch Active Game on Home to see tables for the other title.</p>
+    <p id="sessions-filter-status" style="color: #4da6ff; font-weight: bold; margin-top: 0;"></p>
+
+    {% if not boards %}
+    <p id="sessions-empty-none" style="color: #888;">No tables yet. Create one on the Table page, or join with an invite code. Characters stay on your account either way.</p>
+    {% endif %}
+    <p id="sessions-empty-for-game" style="color: #888; font-style: italic; display: none;">No tables for <span class="sessions-active-label">this game</span>. Create one on the Table page, or set Active Game on Home to the game that table is playing.</p>
+
+    {% for board in boards %}
+    <section class="table-board" id="table-{{ board.id }}" data-game="{{ board.game or '' }}" data-archived="{{ '1' if board.archived else '0' }}" style="border: 1px solid {% if board.archived %}#555{% else %}#4a7c59{% endif %}; background: rgba(12,22,12,0.55); border-radius: 8px; padding: 16px; margin: 22px 0;">
+        <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <h3 style="margin: 0;">{{ board.name }}{% if board.archived %} <span style="color: #888; font-size: 14px;">(ended)</span>{% endif %}</h3>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                {% if not board.archived %}
+                <form method="POST" action="{{ url_for('table_switch') }}" style="margin: 0;">
+{% include "_csrf_field.html" %}
+                    <input type="hidden" name="table_id" value="{{ board.id }}">
+                    <button type="submit">Play here</button>
+                </form>
+                {% elif board.is_host %}
+                <form method="POST" action="{{ url_for('table_reopen') }}" style="margin: 0;">
+{% include "_csrf_field.html" %}
+                    <input type="hidden" name="table_id" value="{{ board.id }}">
+                    <button type="submit">Reopen this run</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        <p style="color: #ddd; margin: 10px 0 4px;">
+            Table: <strong>{{ board.name }}</strong>
+            · Game: <strong style="color: #4da6ff;">{{ board.game or 'not set' }}</strong>
+            · Invite code: <strong style="letter-spacing: 2px; color: #9bd49b;">{{ board.invite }}</strong>
+        </p>
+        {% if board.is_host and not board.game %}
+        <form method="POST" action="{{ url_for('table_set_game', table_id=board.id) }}" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin: 8px 0 12px;">
+{% include "_csrf_field.html" %}
+            <input type="hidden" name="next" value="{{ url_for('sessions', _anchor='table-' ~ board.id) }}">
+            <label style="font-size: 13px; color: #aaa;">Set this table's game<br>
+                <select name="game" required style="padding: 6px;">
+                    <option value="" disabled selected>Select a Game</option>
+                    {% for g in ledger_game_catalog %}
+                    <option value="{{ g }}">{{ g }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit" style="padding: 6px 12px;">Save game</button>
+        </form>
+        {% endif %}
+
+        <h4>Who is at this table</h4>
+        <ul style="list-style: none; padding: 0;">
+            {% for person in board.people %}
+            <li style="margin-bottom: 10px; padding: 8px; background: #181818; border: 1px solid #333; border-radius: 6px;">
+                <strong>{{ person.label }}</strong>
+                <span style="color: #888;"> · {{ person.username }} · {{ person.role }}</span>
+                <div style="margin-top: 4px; color: #ddd;">
+                    {% if person.characters %}
+                        Characters:
+                        {% for ch in person.characters %}
+                            <a href="{{ url_for('character_sheet', id=ch.id) }}" style="color: #4da6ff;">{{ ch.name }}</a>
+                            <span style="color: #888;"> ({{ ch.game }})</span>{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span style="color: #888;">No {{ board.game or 'matching' }} character seated yet.</span>
+                    {% endif %}
+                </div>
+                {% if person.can_seat and not board.archived %}
+                <form method="POST" action="{{ url_for('table_seat_player', table_id=board.id) }}" style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+{% include "_csrf_field.html" %}
+                    <input type="hidden" name="user_id" value="{{ person.user_id }}">
+                    {% if person.seat_options %}
+                    <select name="character_id" required style="padding: 4px 8px; max-width: 280px;">
+                        <option value="" disabled selected>{% if person.seat_self %}Choose your character{% else %}Seat a character for this player{% endif %}</option>
+                        {% for ch in person.seat_options %}
+                        <option value="{{ ch.id }}">{{ ch.name }} ({{ ch.char_type }} · {{ ch.origin }})</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" style="font-size: 12px; background: #1f6feb; color: #fff; border: none; padding: 5px 10px; cursor: pointer;">{% if person.seat_self %}Seat my character{% else %}Seat for this player{% endif %}</button>
+                    {% else %}
+                    <span style="font-size: 12px; color: #888;">{% if person.seat_self %}No matching sheet in your library. Generate a {{ board.game or 'table-game' }} character on Characters, then return here to seat it.{% else %}No matching sheet to seat. Create one on Characters, or generate a {{ board.game or 'table-game' }} character in your library.{% endif %}</span>
+                    {% endif %}
+                </form>
+                {% endif %}
+                {% if board.is_host %}
+                <form method="POST" action="{{ url_for('table_member_name', table_id=board.id) }}" style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+{% include "_csrf_field.html" %}
+                    <input type="hidden" name="user_id" value="{{ person.user_id }}">
+                    <input name="real_name" value="{{ person.real_name }}" placeholder="Real name" style="padding: 4px 8px;">
+                    <button type="submit" style="font-size: 12px;">Save name</button>
+                </form>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <h4>What happened last</h4>
+        {% if board.is_host %}
+        <form method="POST" action="{{ url_for('table_last_recap', table_id=board.id) }}" enctype="multipart/form-data" style="background: #181818; border: 1px solid #333; padding: 12px; border-radius: 6px;">
+{% include "_csrf_field.html" %}
+            <input type="hidden" name="game" class="board-game-field" value="{{ board.game }}">
+            <label style="display: block; font-size: 13px; color: #aaa;">Recap<br>
+                <textarea name="recap" rows="5" style="width: 100%; margin-top: 4px; padding: 8px;" placeholder="What happened at the table last time…">{{ board.latest.recap if board.latest else '' }}</textarea>
+            </label>
+            <label style="display: block; font-size: 13px; color: #aaa; margin-top: 8px;">Character growth &amp; notes<br>
+                <textarea name="growth_notes" rows="3" style="width: 100%; margin-top: 4px; padding: 8px;">{{ board.latest.growth_notes if board.latest else '' }}</textarea>
+            </label>
+            <label style="display: block; font-size: 13px; color: #aaa; margin-top: 8px;">Add pictures
+                <input type="file" name="session_images" accept="image/png,image/jpeg,image/webp,image/gif" multiple style="display: block; margin-top: 6px;">
+            </label>
+            <input type="hidden" name="session_image_captions" value="">
+            <button type="submit" style="margin-top: 10px; background: #1f6feb; color: #fff; border: none; padding: 8px 14px; cursor: pointer; font-weight: bold;">Save last session</button>
+        </form>
+        {% else %}
+        <div style="background: #181818; border: 1px solid #333; padding: 12px; border-radius: 6px; color: #ddd;">
+            {% if board.latest and board.latest.recap %}
+            <div style="white-space: pre-wrap;">{{ board.latest.recap }}</div>
+            {% else %}
+            <p style="color: #888; margin: 0;">No recap yet. The host writes session notes.</p>
+            {% endif %}
+            {% if board.latest and board.latest.growth_notes %}
+            <div style="margin-top: 10px; white-space: pre-wrap; color: #ccc;"><strong>Growth:</strong> {{ board.latest.growth_notes }}</div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if board.latest and board.latest.images %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px;">
+            {% for img in board.latest.images %}
+            {{ session_picture(img, 'latest-image-' ~ board.id ~ '-' ~ loop.index, board.is_host) }}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <details style="margin-top: 16px;">
+            <summary style="cursor: pointer; color: #4da6ff; font-weight: bold;">{{ 'Log a new night / older recaps' if board.is_host else 'Older recaps' }} ({{ board.sessions|length }})</summary>
+            {% if board.is_host %}
+            <form method="POST" action="{{ url_for('sessions') }}" enctype="multipart/form-data" class="new-night-form" style="margin-top: 12px; background: #181818; border: 1px solid #333; padding: 12px; border-radius: 6px;">
+{% include "_csrf_field.html" %}
+                <input type="hidden" name="table_id" value="{{ board.id }}">
+                <input type="hidden" name="game" value="{{ board.game }}">
+                <p style="color: #aaa; font-size: 13px; margin-top: 0;">This log is for <strong style="color: #4da6ff;">{{ board.game or 'the table game' }}</strong>. One table, one game.</p>
+                <label style="display: block;">Recap<br>
+                    <textarea name="recap" rows="5" required style="width: 100%; margin-top: 4px; padding: 8px;"></textarea>
+                </label>
+                <label style="display: block; margin-top: 8px;">Character growth &amp; notes<br>
+                    <textarea name="growth_notes" rows="3" style="width: 100%; margin-top: 4px; padding: 8px;"></textarea>
+                </label>
+                <div style="margin-top: 8px;">
+                    <strong style="font-size: 13px;">Pictures</strong>
+                    <input type="file" name="session_images" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+                    <input type="hidden" name="session_image_captions" value="">
+                </div>
+                <div style="margin-top: 8px; max-height: 120px; overflow: auto; border: 1px solid #333; padding: 8px;">
+                    {% for c in board.characters %}
+                    <label class="char-checkbox-item" data-game="{{ c.game }}" style="display: block;">
+                        <input type="checkbox" name="character_ids" value="{{ c.id }}" {% if c.table_id == board.id %}checked{% endif %}>
+                        {{ c.name }} ({{ c.char_type }} · {{ c.game }})
+                    </label>
+                    {% else %}
+                    <span style="color: #888;">No characters on this table yet.</span>
+                    {% endfor %}
+                </div>
+                <button type="submit" style="margin-top: 10px; background: #28a745; color: #fff; border: none; padding: 8px 16px; cursor: pointer;">Log this night</button>
+            </form>
+            {% endif %}
+
+            {% for s in board.sessions %}
+            <div class="session-item" id="session-{{ s.id }}" data-game="{{ s.game }}" style="background: #222; border: 1px solid #444; padding: 15px; border-radius: 6px; margin: 16px 0 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 12px;">
+                    <h4 style="margin: 0; color: #4da6ff;">{{ s.game }}{% if s.campaign %} — {{ s.campaign.name }}{% endif %}</h4>
+                    {% if board.is_host %}
+                    <form action="{{ url_for('delete_session', id=s.id) }}" method="POST" onsubmit="return confirm('Delete this session log?');" style="margin: 0;">
+{% include "_csrf_field.html" %}
+                        <button type="submit" style="background: #d9534f; color: #fff; border: none; padding: 3px 8px; border-radius: 3px; font-size: 11px; cursor: pointer;">Delete</button>
+                    </form>
+                    {% endif %}
+                </div>
+                {% if s.characters %}
+                <p style="margin: 5px 0;"><strong>Characters:</strong>
+                    {% for ch in s.characters %}
+                    <a href="{{ url_for('character_sheet', id=ch.id) }}" style="color: #4da6ff;">{{ ch.name }}</a>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                {% endif %}
+                {% if s.images %}
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px;">
+                    {% for img in s.images %}
+                    {{ session_picture(img, 'session-image-' ~ s.id ~ '-' ~ loop.index, board.is_host) }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if board.is_host %}
+                <form action="{{ url_for('add_session_images', id=s.id) }}" method="POST" enctype="multipart/form-data" style="margin-top: 12px; border: 1px dashed #444; padding: 10px;">
+{% include "_csrf_field.html" %}
+                    <strong style="font-size: 13px;">Add another picture</strong>
+                    <input type="file" name="session_images" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <textarea name="session_image_captions" rows="2" placeholder="Description" style="width: 100%; margin-top: 6px; padding: 6px;"></textarea>
+                    <button type="submit" style="margin-top: 8px; background: #1f6feb; color: #fff; border: none; padding: 6px 12px; cursor: pointer;">Upload picture</button>
+                </form>
+                <form action="{{ url_for('update_session_recap', id=s.id) }}" method="POST" style="margin-top: 12px;">
+{% include "_csrf_field.html" %}
+                    <strong>Recap</strong>
+                    <textarea name="recap" rows="6" style="width: 100%; margin-top: 6px; padding: 8px;">{{ s.recap }}</textarea>
+                    <button type="submit" style="margin-top: 8px;">Update recap</button>
+                </form>
+                {% elif s.recap %}
+                <div style="margin-top: 12px; white-space: pre-wrap; color: #ddd;"><strong>Recap:</strong> {{ s.recap }}</div>
+                {% endif %}
+                {% if s.growth_notes %}
+                <div style="margin-top: 12px; white-space: pre-wrap; color: #ddd;"><strong>Growth:</strong> {{ s.growth_notes }}</div>
+                {% endif %}
+            </div>
+            {% else %}
+            <p class="no-sessions-msg" style="color: #888; font-style: italic;">No session logs for this table yet.</p>
+            {% endfor %}
+        </details>
+    </section>
+    {% endfor %}
+</div>
+
+<script>
+    function setSessionCaptionText(card, text) {
+        const caption = card.querySelector('.session-image-caption');
+        if (!caption) return;
+        const note = (text || '').replace(/\s+$/, '');
+        if (note) {
+            caption.textContent = note;
+        } else {
+            const host = !!card.querySelector('.session-image-note-editor');
+            caption.innerHTML = host
+                ? '<span style="color: #888;">No note yet. Expand the picture to write one.</span>'
+                : '<span style="color: #888;">No note yet.</span>';
+        }
+    }
+
+    function toggleExpandImage(cardId) {
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        const img = card.querySelector('.session-image-photo') || card.querySelector('img');
+        const caption = card.querySelector('.session-image-caption');
+        const btn = card.querySelector('.session-expand-btn');
+        const editor = card.querySelector('.session-image-note-editor');
+        if (!card.classList.contains('fullscreen-mode')) {
+            card.classList.add('fullscreen-mode');
+            card.style.position = 'fixed';
+            card.style.top = '16px';
+            card.style.left = '16px';
+            card.style.right = '16px';
+            card.style.bottom = '16px';
+            card.style.zIndex = '9999';
+            card.style.background = '#121212';
+            card.style.overflowY = 'auto';
+            card.style.padding = '20px';
+            if (img) { img.style.maxHeight = 'calc(100vh - 280px)'; img.style.objectFit = 'contain'; img.style.cursor = 'zoom-out'; }
+            if (caption) {
+                caption.style.fontSize = '18px';
+                if (editor) caption.style.display = 'none';
+            }
+            if (btn) btn.textContent = '❌ Collapse';
+            if (editor) {
+                editor.style.display = 'block';
+                const ta = editor.querySelector('textarea');
+                if (ta) ta.focus();
+            }
+        } else {
+            card.classList.remove('fullscreen-mode');
+            card.style.position = '';
+            card.style.top = '';
+            card.style.left = '';
+            card.style.right = '';
+            card.style.bottom = '';
+            card.style.zIndex = '';
+            card.style.background = '#181818';
+            card.style.overflowY = '';
+            card.style.padding = '10px';
+            if (img) { img.style.maxHeight = '160px'; img.style.objectFit = 'cover'; img.style.cursor = 'zoom-in'; }
+            if (caption) { caption.style.fontSize = '13px'; caption.style.display = ''; }
+            if (btn) btn.textContent = '🔍 Expand';
+            if (editor) editor.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        const img = e.target.closest && e.target.closest('.session-image-photo');
+        if (!img) return;
+        const card = img.closest('.session-image-card');
+        if (!card || !card.id) return;
+        e.preventDefault();
+        e.stopPropagation();
+        toggleExpandImage(card.id);
+    });
+
+    document.addEventListener('submit', function (e) {
+        const form = e.target.closest && e.target.closest('.session-image-note-editor');
+        if (!form) return;
+        e.preventDefault();
+        const status = form.querySelector('.session-image-note-status');
+        const ta = form.querySelector('textarea[name="caption"]');
+        const card = form.closest('.session-image-card');
+        if (status) status.textContent = 'Saving…';
+        const body = new URLSearchParams();
+        body.set('caption', ta ? ta.value : '');
+        body.set('as_json', '1');
+        fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+        }).then(function (res) {
+            return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        }).then(function (pack) {
+            if (!pack.ok || !pack.data || !pack.data.ok) {
+                if (status) status.textContent = 'Could not save.';
+                return;
+            }
+            if (card) setSessionCaptionText(card, pack.data.caption || '');
+            if (status) status.textContent = 'Saved.';
+            setTimeout(function () { if (status) status.textContent = ''; }, 2500);
+        }).catch(function () {
+            if (status) status.textContent = 'Could not save.';
+        });
+    });
+
+    function updateSessionBackground(cleanName) {
+        document.body.style.setProperty('background-color', 'transparent', 'important');
+        document.body.style.setProperty('background-image', 'none', 'important');
+        document.documentElement.style.setProperty('background-color', 'transparent', 'important');
+        if (typeof applyPageBackground === 'function') applyPageBackground(cleanName);
+    }
+
+    function gameKey(name) {
+        return String(name || '')
+            .toLowerCase()
+            .replace(/[öō]/g, 'o')
+            .replace(/é/g, 'e')
+            .replace(/á/g, 'a')
+            .replace(/ü/g, 'u')
+            .replace(/ä/g, 'a')
+            .replace(/[^a-z0-9]+/g, '');
+    }
+
+    function sameGame(a, b) {
+        const ka = gameKey(a);
+        const kb = gameKey(b);
+        if (!ka || !kb) return false;
+        return ka === kb || ka.indexOf(kb) !== -1 || kb.indexOf(ka) !== -1;
+    }
+
+    function filterSessionTables(activeGame) {
+        const boards = document.querySelectorAll('.table-board');
+        const all = !activeGame || activeGame === 'All';
+        let visible = 0;
+        boards.forEach(function (el) {
+            const g = el.getAttribute('data-game') || '';
+            const show = all || sameGame(g, activeGame);
+            el.style.display = show ? '' : 'none';
+            if (show) visible += 1;
+        });
+        const emptyGame = document.getElementById('sessions-empty-for-game');
+        if (emptyGame) {
+            emptyGame.style.display = (boards.length && visible === 0) ? 'block' : 'none';
+            const label = emptyGame.querySelector('.sessions-active-label');
+            if (label) label.textContent = activeGame || 'All';
+        }
+        const status = document.getElementById('sessions-filter-status');
+        if (status) {
+            status.textContent = all
+                ? (boards.length ? 'Showing tables for the Active Game.' : '')
+                : 'Showing tables for ' + activeGame + '.';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const savedGame = localStorage.getItem('global_active_game') || 'All';
+        filterSessionTables(savedGame);
+        if (savedGame && savedGame !== 'All') {
+            updateSessionBackground(savedGame.trim().toLowerCase());
+        }
+        const dropdown = document.getElementById('global-game-dropdown');
+        if (dropdown) {
+            dropdown.addEventListener('change', function () {
+                const selectedGame = dropdown.value || 'All';
+                filterSessionTables(selectedGame);
+                setTimeout(function () { updateSessionBackground(selectedGame.trim().toLowerCase()); }, 50);
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{# Shared Player Character dropdowns (×5) for Story Generators.
+   Usage: {% from "_pc_fields.html" import pc_fields with context %}
+          {{ pc_fields('pb', saved_chars=pirate_borg_table_characters,
+                       border='#b30000', text='#ff8a80', bg='#111', fg='#ffd7d0',
+                       label='Player characters (from Characters)',
+                       empty_hint='No characters yet. Generate one on Characters, then return here.',
+                       filled_hint='Sheets go into the GM prompt. Gemini speaks to each selected PC separately.') }}
+   Selects post as character_id_1 .. character_id_5 (character_id_1 also mirrors legacy character_id).
+#}
+{% macro pc_fields(
+    uid,
+    saved_chars=None,
+    border='#5a4a30',
+    text='#c4a574',
+    bg='#0a0806',
+    fg='#e8d5b5',
+    label='Player characters (from Characters)',
+    empty_hint='No saved characters for this game yet. Generate one on Characters, then return here.',
+    filled_hint='Pick up to five player characters. Each selected sheet is stamped into the GM prompt; Gemini must speak to each of you separately.',
+    optgroup_label='Saved characters',
+    slots=5
+) -%}
+{% set roster = saved_chars if saved_chars is not none else [] %}
+{% set has_made = roster is iterable and roster|length > 0 %}
+<div class="pc-fields" data-pc-root data-slot-section
+     style="margin: 0 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <div style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }}; margin-bottom: 6px;">
+        {{ label }}
+    </div>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        {{ filled_hint if has_made else empty_hint }}
+        Leave a slot on <strong style="color: {{ fg }};">None</strong> to omit it.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        {% for i in range(1, (slots|int) + 1) %}
+        <label style="display: block; font-size: 13px; color: inherit;">Player character {{ i }}<br>
+            <select name="character_id_{{ i }}" id="{{ uid }}-character-id-{{ i }}"
+                {% if i == 1 %}data-legacy-character-id="1"{% endif %}
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+                <option value="__NONE__" selected>— None / sheet at the table —</option>
+                {% if has_made %}
+                <optgroup label="{{ optgroup_label }}">
+                {% for tc in roster %}
+                {% set owner_label = tc.owner_display or tc.owner_username or '' %}
+                <option value="{{ tc.id }}">★ {{ tc.name }} ({{ tc.char_type or 'PC' }}{% if tc.career %} — {{ tc.career }}{% endif %}{% if owner_label and tc.owner_id != current_user_id %} · {{ owner_label }}{% endif %})</option>
+                {% endfor %}
+                </optgroup>
+                {% else %}
+                <option value="" disabled>— No characters for this game yet —</option>
+                {% endif %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+    {# Legacy single-field readers still see character_id (= slot 1). Kept in sync by JS. #}
+    <input type="hidden" name="character_id" id="{{ uid }}-character-id" value="__NONE__">
+</div>
+<script>
+(function () {
+    var hid = document.getElementById({{ (uid ~ '-character-id')|tojson }});
+    var sel = document.getElementById({{ (uid ~ '-character-id-1')|tojson }});
+    if (!hid || !sel) return;
+    function sync() { hid.value = sel.value || '__NONE__'; }
+    sel.addEventListener('change', sync);
+    sync();
+})();
+</script>
+{%- endmacro %}

@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block bg_page %}Media{% endblock %}
+{% block content %}
+<div style="max-width: 900px; margin: 20px auto; background: rgba(18, 18, 18, 0.88); border: 1px solid #00f3ff; padding: 25px; border-radius: 8px;"><h2>Media Locker</h2>
+<p style="color: #aaa; max-width: 760px; line-height: 1.5;">
+    Your account shelf for every game — music, resources, and how-to guides.
+    Open with or without a table; Active Game / the filter below only changes what you see, not what you own.
+    Session photos still live on Sessions.
+</p>
+
+<h3>Add Game Media / Links</h3>
+<form method="POST">
+{% include "_csrf_field.html" %}
+    <label>Game:</label><br>
+    <div style="display: flex; gap: 10px; align-items: center; max-width: 400px; margin-bottom: 15px;">
+        <select name="game" id="game-select" style="flex-grow: 1;" required>
+            <option value="" disabled selected>Select a Game</option>
+            <option value="__NEW__">+ Add New Game...</option>
+            {% for g in ledger_game_catalog %}
+            <option value="{{ g }}">{{ g }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="new_game_name" id="new-game-input" placeholder="Type new game name..." style="display: none; flex-grow: 1;">
+    </div>
+
+    <label>Category:</label><br>
+    <select name="media_type" required>
+        <option value="Music">1. YouTube Music / Ambiance Soundtrack</option>
+        <option value="Content">2. Game-Related Content & Resources</option>
+        <option value="Guide">3. How-To Play / Tutorial Guide</option>
+    </select><br><br>
+
+    <label>Title / Description:</label><br>
+    <input type="text" name="title" placeholder="e.g. Soundtrack, Lore Video, or Rulebook Tutorial" size="45" required><br><br>
+
+    <label>Link / URL:</label><br>
+    <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." size="45" required><br><br>
+
+    <button type="submit">Add Link</button>
+</form>
+
+<hr>
+
+<h3>Game Libraries</h3>
+<label>Filter by Game:</label>
+<select id="filter-game" style="margin-bottom: 20px;">
+    {% for g in ledger_game_catalog %}
+    <option value="{{ g }}">{{ g }}</option>
+    {% endfor %}
+</select>
+
+{% set games_list = ledger_game_catalog %}
+
+<div id="media-container">
+    {% for g in games_list %}
+        {% set game_items = media_items | selectattr('game', 'equalto', g) | list %}
+        {% if game_items %}
+            <div class="game-media-section" data-game="{{ g }}" style="background: #181818; border: 1px solid #444; padding: 15px; border-radius: 6px; margin-bottom: 25px;">
+                <h3 style="color: #4da6ff; margin-top: 0;">{{ g }}</h3>
+                
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <!-- 1. Music Column -->
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="border-bottom: 1px solid #333; padding-bottom: 5px; font-size: 14px;">🎵 Music & Ambiance</h4>
+                        <ul style="padding-left: 18px; margin: 5px 0;">
+                            {% set music_list = game_items | selectattr('media_type', 'equalto', 'Music') | list %}
+                            {% if music_list %}
+                                {% for item in music_list %}
+                                    <li style="margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                                        <a href="{{ item.url }}" target="_blank" style="color: #4da6ff; text-decoration: none;">{{ item.title }}</a>
+                                        <form action="{{ url_for('delete_media', id=item.id) }}" method="POST" style="margin: 0;">
+{% include "_csrf_field.html" %}
+                                            <button type="submit" style="background: none; border: none; color: #d9534f; cursor: pointer; font-size: 11px;">[Delete]</button>
+                                        </form>
+                                    </li>
+                                {% endfor %}
+                            {% else %}
+                                <li style="color: #777; font-style: italic; list-style: none; font-size: 12px;">No music links.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <!-- 2. Game Content Column -->
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="border-bottom: 1px solid #333; padding-bottom: 5px; font-size: 14px;">🔗 Game Content & Resources</h4>
+                        <ul style="padding-left: 18px; margin: 5px 0;">
+                            {% set content_list = game_items | selectattr('media_type', 'equalto', 'Content') | list %}
+                            {% if content_list %}
+                                {% for item in content_list %}
+                                    <li style="margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                                        <a href="{{ item.url }}" target="_blank" style="color: #4da6ff; text-decoration: none;">{{ item.title }}</a>
+                                        <form action="{{ url_for('delete_media', id=item.id) }}" method="POST" style="margin: 0;">
+{% include "_csrf_field.html" %}
+                                            <button type="submit" style="background: none; border: none; color: #d9534f; cursor: pointer; font-size: 11px;">[Delete]</button>
+                                        </form>
+                                    </li>
+                                {% endfor %}
+                            {% else %}
+                                <li style="color: #777; font-style: italic; list-style: none; font-size: 12px;">No content links.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <!-- 3. How-To Guides Column -->
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="border-bottom: 1px solid #333; padding-bottom: 5px; font-size: 14px;">📚 How-To Play Guides</h4>
+                        <ul style="padding-left: 18px; margin: 5px 0;">
+                            {% set guide_list = game_items | selectattr('media_type', 'equalto', 'Guide') | list %}
+                            {% if guide_list %}
+                                {% for item in guide_list %}
+                                    <li style="margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                                        <a href="{{ item.url }}" target="_blank" style="color: #4da6ff; text-decoration: none;">{{ item.title }}</a>
+                                        <form action="{{ url_for('delete_media', id=item.id) }}" method="POST" style="margin: 0;">
+{% include "_csrf_field.html" %}
+                                            <button type="submit" style="background: none; border: none; color: #d9534f; cursor: pointer; font-size: 11px;">[Delete]</button>
+                                        </form>
+                                    </li>
+                                {% endfor %}
+                            {% else %}
+                                <li style="color: #777; font-style: italic; list-style: none; font-size: 12px;">No guides added.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const activeGame = localStorage.getItem('global_active_game');
+        const gameSelect = document.getElementById('game-select');
+        const newGameInput = document.getElementById('new-game-input');
+        const filterDropdown = document.getElementById('filter-game');
+        const sections = document.querySelectorAll('.game-media-section');
+       
+        function applyFilter() {
+            const selected = (filterDropdown.value || 'All').trim().toLowerCase();
+            sections.forEach(sec => {
+                const secGame = (sec.getAttribute('data-game') || '').trim().toLowerCase();
+                if (selected === 'all' || secGame === selected) {
+                    sec.style.display = 'block';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+        }
+
+        if (activeGame && activeGame !== 'All') {
+            const activeLower = activeGame.trim().toLowerCase();
+            let canonical = null;
+            for (let opt of gameSelect.options) {
+                if (opt.value.trim().toLowerCase() === activeLower) { canonical = opt.value; break; }
+            }
+            if (!canonical) {
+                const customOpt = document.createElement('option');
+                customOpt.value = activeGame;
+                customOpt.textContent = activeGame;
+                gameSelect.appendChild(customOpt);
+                canonical = activeGame;
+            }
+            gameSelect.value = canonical;
+            if (canonical !== activeGame) {
+                localStorage.setItem('global_active_game', canonical);
+            }
+            if (filterDropdown) {
+                let filterMatch = null;
+                for (let opt of filterDropdown.options) {
+                    if (opt.value.trim().toLowerCase() === activeLower) { filterMatch = opt.value; break; }
+                }
+                if (filterMatch) filterDropdown.value = filterMatch;
+            }
+        }
+
+        applyFilter();
+
+        filterDropdown.addEventListener('change', applyFilter);
+
+        gameSelect.addEventListener('change', function() {
+            if (this.value === '__NEW__') {
+                gameSelect.style.display = 'none';
+                newGameInput.style.display = 'block';
+                newGameInput.name = 'game';
+                gameSelect.name = '';
+                newGameInput.required = true;
+                newGameInput.focus();
+            }
+        });
+    });
+</script>
+
+<script>
+    function updateMediaBackground(cleanName) {
+        document.body.style.setProperty('background-color', 'transparent', 'important');
+        document.body.style.setProperty('background-image', 'none', 'important');
+        document.documentElement.style.setProperty('background-color', 'transparent', 'important');
+        if (typeof applyPageBackground === 'function') {
+            applyPageBackground(cleanName);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const savedGame = localStorage.getItem('global_active_game') || 'All';
+        updateMediaBackground(savedGame.trim().toLowerCase());
+
+        const dropdown = document.getElementById('global-game-dropdown');
+        if (dropdown) {
+            dropdown.addEventListener('change', function() {
+                const selectedGame = this.value;
+                setTimeout(() => {
+                    updateMediaBackground(selectedGame.trim().toLowerCase());
+                }, 50);
+            });
+        }
+    });
+</script>
+{% endblock %}

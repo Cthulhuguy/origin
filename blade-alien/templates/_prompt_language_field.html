@@ -1,0 +1,26 @@
+{# Shared Gemini prompt language for every Story Generator.
+   Usage: {% from "_prompt_language_field.html" import prompt_language_field with context %}
+          {{ prompt_language_field('mv', border='#e23636', text='#ffb4b4', bg='#1a1014', fg='#ffd7d7') }}
+#}
+{% macro prompt_language_field(uid='pl', border='#666', text='#aaa', bg='#111', fg='#eee') -%}
+<div class="prompt-language-field" data-prompt-language-root
+     style="margin: 12px 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <label style="display: block; color: inherit; font-size: 13px;">
+        <span style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }};">
+            Gemini prompt language / Idioma
+        </span><br>
+        <select name="prompt_language" id="{{ uid }}-prompt-language"
+            style="width: 100%; max-width: 420px; margin-top: 6px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+            <option value="en" selected>English only</option>
+            <option value="es">Spanish only / Solo español</option>
+            <option value="both">Both — English + Español</option>
+        </select>
+    </label>
+    <p style="margin: 8px 0 0; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        One Generate GM Prompt uses every dropdown that is not <strong style="color: {{ fg }};">None</strong>.
+        <strong style="color: {{ fg }};">Random</strong> rolls a concrete pick from that list.
+        This control is for Gemini’s spoken language — not the nav UI language.
+        <strong style="color: {{ fg }};">English only</strong> keeps the whole GM reply in English.
+    </p>
+</div>
+{%- endmacro %}

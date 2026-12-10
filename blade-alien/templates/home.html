@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block bg_page %}Home{% endblock %}
+{% block content %}
+<style>
+    .home-stage {
+        min-height: calc(100vh - 110px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 0;
+        box-sizing: border-box;
+    }
+    .home-stage #home-card {
+        margin: 0;
+        width: min(860px, 100%);
+    }
+    .chooser-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 8px 0 22px;
+    }
+    @media (max-width: 720px) {
+        .chooser-grid { grid-template-columns: 1fr; }
+    }
+    .chooser-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        border-radius: 10px;
+        padding: 28px 22px;
+        min-height: 180px;
+        cursor: pointer;
+        border: 1px solid #444;
+        background: rgba(10, 10, 10, 0.55);
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chooser-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    }
+    .chooser-card h2 {
+        margin: 0 0 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .chooser-card p { color: #bbb; margin: 0; line-height: 1.45; }
+    .chooser-alien { border-color: #6aff6a; }
+    .chooser-alien h2 { color: #8dff8d; font-family: "Share Tech Mono", monospace; }
+    .chooser-br { border-color: #ffb347; }
+    .chooser-br h2 { color: #ffc56a; font-family: Orbitron, sans-serif; }
+    .chooser-card.is-active { box-shadow: 0 0 0 2px #4da6ff inset; }
+</style>
+<div class="home-stage">
+<div id="home-card" style="background: rgba(24, 24, 24, 0.90); border: 1px solid #444; padding: 30px; border-radius: 8px; text-align: center; backdrop-filter: blur(5px); transition: background 0.4s ease;">
+    <h1>Blade Alien</h1>
+    <p style="color: #aaa; margin-bottom: 24px;">Choose <strong style="color:#fff;">Alien</strong> or <strong style="color:#fff;">Blade Runner</strong>. That Active Game filters characters, stories, sessions, and media, and switches fonts and backgrounds. Characters and stories live on your account. A table is only what the group is playing tonight.</p>
+
+    <div class="chooser-grid">
+        <a class="chooser-card chooser-alien" href="{{ url_for('characters') }}" data-game="Alien">
+            <h2>Alien</h2>
+            <p>Free League ALIEN RPG. Character careers, cinematic story generators, xenomorph campaigns, and the same Characters / Stories / Sessions / Media Locker / Table tabs as table-ledger.</p>
+        </a>
+        <a class="chooser-card chooser-br" href="{{ url_for('characters') }}" data-game="Blade Runner">
+            <h2>Blade Runner</h2>
+            <p>Free League Blade Runner RPG. LAPD Blade Runners and Replicant Rebellion, case files, operations, and matching in-app pages.</p>
+        </a>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label for="global-game-dropdown" style="font-weight: bold; font-size: 16px; display: block; margin-bottom: 10px;">Active Game System:</label>
+        <select id="global-game-dropdown" style="padding: 10px; font-size: 16px; width: 80%; max-width: 400px;">
+            {% for g in ledger_games %}
+            <option value="{{ g }}">{{ g }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <p id="selection-status" style="color: #4da6ff; font-weight: bold; margin-top: 15px;"></p>
+</div>
+</div>
+
+<script>
+    function updateHomeBackground(cleanName) {
+        document.body.style.setProperty('background-color', 'transparent', 'important');
+        document.body.style.setProperty('background-image', 'none', 'important');
+        document.documentElement.style.setProperty('background-color', 'transparent', 'important');
+        if (typeof applyPageBackground === 'function') {
+            applyPageBackground(cleanName);
+        }
+        const homeCard = document.getElementById('home-card');
+        if (homeCard) homeCard.style.background = "rgba(24, 24, 24, 0.90)";
+    }
+
+    function setActiveGameCookie(g) {
+        try {
+            const maxAge = 60 * 60 * 24 * 400;
+            document.cookie = 'tl_active_game=' + encodeURIComponent(g) + '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+        } catch (e) {}
+    }
+
+    function markChooser(game) {
+        document.querySelectorAll('.chooser-card').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-game') === game);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const dropdown = document.getElementById('global-game-dropdown');
+        const status = document.getElementById('selection-status');
+        const navLabel = document.getElementById('nav-active-game-label');
+        let savedGame = window.canonicalizeActiveGame(localStorage.getItem('global_active_game') || '');
+        if (!savedGame || savedGame === 'All') savedGame = 'Alien';
+        if (savedGame !== (localStorage.getItem('global_active_game') || '')) {
+            localStorage.setItem('global_active_game', savedGame);
+        }
+        if (dropdown) {
+            let canonical = null;
+            const savedLower = savedGame.trim().toLowerCase();
+            for (const opt of dropdown.options) {
+                if (opt.value.trim().toLowerCase() === savedLower) {
+                    canonical = opt.value;
+                    break;
+                }
+            }
+            if (!canonical && savedGame) {
+                for (const opt of dropdown.options) {
+                    if (opt.value && window.gamesMatch && window.gamesMatch(opt.value, savedGame)) {
+                        canonical = opt.value;
+                        break;
+                    }
+                }
+            }
+            dropdown.value = canonical || savedGame;
+            if (canonical && canonical !== savedGame) {
+                localStorage.setItem('global_active_game', canonical);
+                savedGame = canonical;
+            }
+        }
+
+        const activeForBg = (dropdown && dropdown.value) || savedGame;
+        markChooser(activeForBg);
+        setActiveGameCookie(activeForBg);
+        updateHomeBackground(activeForBg.trim().toLowerCase());
+
+        document.querySelectorAll('.chooser-card').forEach(function (el) {
+            el.addEventListener('click', function () {
+                const selectedGame = this.getAttribute('data-game');
+                localStorage.setItem('global_active_game', selectedGame);
+                setActiveGameCookie(selectedGame);
+                if (navLabel) navLabel.textContent = selectedGame;
+                if (typeof applyGlobalGameTheme === 'function') applyGlobalGameTheme(selectedGame);
+            });
+        });
+
+        if (dropdown) {
+            dropdown.addEventListener('change', function() {
+                const selectedGame = this.value;
+                localStorage.setItem('global_active_game', selectedGame);
+                setActiveGameCookie(selectedGame);
+                markChooser(selectedGame);
+                if (navLabel) navLabel.textContent = selectedGame;
+                if (status) status.textContent = 'Active game updated to: ' + selectedGame;
+                if (typeof applyGlobalGameTheme === 'function') {
+                    applyGlobalGameTheme(selectedGame);
+                }
+                updateHomeBackground(selectedGame.trim().toLowerCase());
+                if (status) {
+                    setTimeout(function () { status.textContent = ''; }, 2500);
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
