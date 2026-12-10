@@ -5244,7 +5244,8 @@ def character_sheet(id):
             row=row,
         )
     conn.close()
-    return render_template(
+    try:
+        return render_template(
         "character_sheet.html",
         char=char,
         journal=journal,
@@ -5326,7 +5327,15 @@ def character_sheet(id):
         twd_catalog=walking_dead_form_catalog(),
         weirdhope_catalog=weirdhope_form_catalog(),
         eco_mofos_catalog=eco_mofos_form_catalog(),
-    )
+        )
+    except HTTPException:
+        raise
+    except Exception:
+        import traceback
+
+        traceback.print_exc()
+        flash("Could not open that character sheet. You are still signed in — open it from Characters.")
+        return redirect(url_for("characters"))
 
 
 def insert_session_log(conn, table_id, game, recap, growth_notes="", campaign_id=None, character_ids=None):

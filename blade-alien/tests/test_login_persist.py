@@ -165,6 +165,62 @@ class FlaskLoginTests(unittest.TestCase):
             self.assertIn("Sign out", body)
             self.assertNotIn("Sign in</h2>", body)
             self.assertIn("Character Sheet", body)
+            self.assertNotIn("That page hit an error", body)
+
+    def _generate_follow(self, client, path, extra):
+        page = client.get("/characters")
+        html = page.get_data(as_text=True)
+        self.assertEqual(page.status_code, 200)
+        data = {"_csrf": _csrf(html), "char_type": "PC"}
+        data.update(extra)
+        resp = client.post(path, data=data, follow_redirects=True)
+        body = resp.get_data(as_text=True)
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("Sign out", body)
+        self.assertNotIn("Sign in</h2>", body)
+        self.assertNotIn("That page hit an error", body)
+        self.assertIn("Character Sheet", body)
+        return body
+
+    def test_generate_blade_runner_lapd_opens_sheet(self):
+        ident = {
+            "sub": "user:br-lapd",
+            "email": "brlapd@example.com",
+            "name": "BR LAPD",
+            "kind": "person",
+        }
+        with patch("app.cursor_identity.read_identity", return_value=ident):
+            body = self._generate_follow(
+                app.test_client(),
+                "/characters/generate/blade-runner",
+                {
+                    "creator_mode": "lapd",
+                    "nature": "__RANDOM__",
+                    "archetype": "__RANDOM__",
+                    "years": "__RANDOM__",
+                    "attr_mode": "random",
+                    "skill_mode": "random",
+                },
+            )
+            self.assertIn("Nature", body)
+
+    def test_generate_blade_runner_rebel_opens_sheet(self):
+        ident = {
+            "sub": "user:br-rebel",
+            "email": "brrebel@example.com",
+            "name": "BR Rebel",
+            "kind": "person",
+        }
+        with patch("app.cursor_identity.read_identity", return_value=ident):
+            self._generate_follow(
+                app.test_client(),
+                "/characters/generate/blade-runner",
+                {
+                    "creator_mode": "replicant_rebellion",
+                    "origin": "__RANDOM__",
+                    "archetype": "__RANDOM__",
+                },
+            )
 
 
 if __name__ == "__main__":
