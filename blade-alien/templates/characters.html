@@ -532,6 +532,7 @@
 </script>
 </div>
 
+{% if extra_chargen|default(false) %}
 <div class="game-generator" data-games="call of cthulhu,callofcthulhu" style="display: none;">
 <hr>
 
@@ -7625,6 +7626,8 @@
 </div>
 
 <hr>
+
+{% endif %}
 
 {% macro character_row(c, zone) %}
             <tr class="character-row" data-game="{{ c.game }}" data-zone="{{ zone }}">

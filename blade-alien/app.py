@@ -360,6 +360,20 @@ def _csrf_hmac(user_id: int) -> str:
     return hmac.new(key, f"csrf:v1:{int(user_id)}".encode("utf-8"), hashlib.sha256).hexdigest()
 
 
+def _csrf_identity_token(sub: str) -> str:
+    """CSRF that stays valid even if SQLite assigns a new users.id after a wipe."""
+    raw = app.secret_key
+    key = raw.encode("utf-8") if isinstance(raw, str) else bytes(raw)
+    return hmac.new(key, f"csrf:ident:v1:{sub}".encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def _request_identity():
+    try:
+        return cursor_identity.read_identity(request.headers)
+    except Exception:
+        return None
+
+
 def _secret_key() -> str:
     """Stable signing key so login cookies survive restarts and Fly deploys.
 
@@ -458,6 +472,13 @@ def user_file_url(filename):
 @app.template_global()
 def csrf_token():
     """CSRF secret: HMAC(user_id) when signed in, else a session/cookie random token."""
+    ident = _request_identity()
+    sub = (ident or {}).get("sub") if ident else ""
+    if sub:
+        tok = _csrf_identity_token(str(sub))
+        session["_csrf"] = tok
+        g._csrf_token = tok
+        return tok
     uid = session.get("user_id")
     if uid:
         tok = _csrf_hmac(int(uid))
@@ -558,8 +579,14 @@ def _validate_csrf() -> bool:
     session_tok = (session.get("_csrf") or "").strip()
     uid = session.get("user_id")
     expected_hmac = _csrf_hmac(int(uid)) if uid else ""
+    ident = _request_identity()
+    ident_tok = _csrf_identity_token(str(ident["sub"])) if ident and ident.get("sub") else ""
 
     for provided in candidates:
+        if ident_tok and _csrf_tokens_match(provided, ident_tok):
+            session["_csrf"] = provided
+            g._csrf_token = provided
+            return True
         if expected_hmac and _csrf_tokens_match(provided, expected_hmac):
             session["_csrf"] = provided
             g._csrf_token = provided
@@ -585,9 +612,14 @@ LIGHT_ENDPOINTS = frozenset(OPEN_ENDPOINTS | {"static"})
 
 
 def _skip_heavy_catalogs() -> bool:
-    """Home / login must render without loading every Stories catalog."""
+    """Home / login / character generate must skip Stories catalogs."""
     try:
-        return (request.endpoint or "") in LIGHT_ENDPOINTS
+        ep = request.endpoint or ""
+        if ep in LIGHT_ENDPOINTS:
+            return True
+        if ep in ("characters", "character_sheet") or ep.startswith("generate_"):
+            return True
+        return False
     except Exception:
         return True
 
@@ -2640,7 +2672,10 @@ def require_account():
                     request.form.get("as_json") == "1"
                     or "application/json" in (request.headers.get("Accept") or "")
                 )
-                if not uid_sess and endpoint not in ("login", "register", "login_reset"):
+                ident = _request_identity()
+                # A Cursor-identity viewer is still signed in even if SQLite/user_id drifted.
+                signed = bool(uid_sess or ident or user)
+                if not signed and endpoint not in ("login", "register", "login_reset"):
                     if wants_json:
                         return jsonify({"error": "Please sign in again."}), 401
                     flash("Please sign in again, then retry Generate.")
@@ -2650,8 +2685,8 @@ def require_account():
                         {"error": "Missing or invalid CSRF token. Refresh and try again."}
                     ), 400
                 flash(
-                    "Session expired or missing CSRF token. "
-                    "Hard-refresh this page (Ctrl+Shift+R / Cmd+Shift+R) and try again."
+                    "That Generate request expired. You are still signed in — "
+                    "refresh Characters and try again."
                 )
                 ref_path = ""
                 if request.referrer:
@@ -2661,7 +2696,7 @@ def require_account():
                             ref_path = rp.path or ""
                     except Exception:
                         ref_path = ""
-                fallback_url = url_for("login" if not uid_sess else "home")
+                fallback_url = url_for("characters" if signed else "login")
                 return redirect(_safe_local_next(ref_path, fallback_url))
 
     if endpoint in OPEN_ENDPOINTS:
@@ -3210,9 +3245,9 @@ def _unhandled_error(err):
     return (
         "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Blade Alien</title></head>"
         "<body style='font-family:sans-serif;background:#121212;color:#eee;padding:40px'>"
-        "<h1>Blade Alien</h1><p>That page hit an error. Try Home or sign in again.</p>"
+        "<h1>Blade Alien</h1><p>That page hit an error. You are still signed in.</p>"
         "<p><a href='/' style='color:#4da6ff'>Home</a> · "
-        "<a href='/login' style='color:#4da6ff'>Sign in</a></p>"
+        "<a href='/characters' style='color:#4da6ff'>Characters</a></p>"
         "</body></html>",
         500,
         {"Content-Type": "text/html; charset=utf-8"},
@@ -3507,6 +3542,7 @@ def characters():
         current_user_id=uid,
         active_game_pref=active_game_pref,
         show_blade_runner_generators=show_br,
+        extra_chargen=False,
         alien_careers=list(ALIEN_CAREERS.keys()),
         alien_catalog=alien_form_catalog(),
         br_archetypes=list(BR_ARCHETYPES.keys()),
@@ -3625,7 +3661,25 @@ def characters():
     )
 
 
+def _generate_keep_session(view):
+    """Character generate must never 500 into a fake sign-out page."""
+
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        try:
+            return view(*args, **kwargs)
+        except Exception:
+            import traceback
+
+            traceback.print_exc()
+            flash("Character generate hit an error. You are still signed in — try again.")
+            return redirect(url_for("characters"))
+
+    return wrapped
+
+
 @app.route("/characters/generate/alien", methods=["POST"])
+@_generate_keep_session
 def generate_alien_character():
     career = request.form.get("career") or ""
     if career in ("", "__RANDOM__"):
@@ -3682,6 +3736,7 @@ def generate_alien_character():
 
 
 @app.route("/characters/generate/blade-runner", methods=["POST"])
+@_generate_keep_session
 def generate_blade_runner_character():
     def _opt_rel(key: str):
         val = request.form.get(key) or ""
@@ -4145,6 +4200,9 @@ def _insert_generated_character(built):
         sheet_json = json.dumps(built["sheet"])
     sit = sit_table_id(built["game"])
     owner_id = current_user_id()
+    if not owner_id:
+        flash("Could not save that character. Refresh Characters and try Generate again.")
+        return redirect(url_for("characters"))
     phys_max = built.get("physical_pool_max", sheet.get("physical_pool_max") if isinstance(sheet, dict) else None)
     phys_cur = built.get(
         "physical_pool_current",

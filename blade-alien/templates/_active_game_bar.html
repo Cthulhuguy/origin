@@ -25,7 +25,7 @@
     }
     function wantsBladeRunner(g) {
         const low = String(g || '').toLowerCase();
-        return low.indexOf('blade' !== -1 && low.indexOf('runner') !== -1);
+        return low.indexOf('blade') !== -1 && low.indexOf('runner') !== -1;
     }
     function applyGame(game, opts) {
         const g = canon(game);

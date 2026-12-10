@@ -133,6 +133,39 @@ class FlaskLoginTests(unittest.TestCase):
             conn.close()
             self.assertIsNotNone(restored)
 
+    def test_generate_alien_stays_signed_in(self):
+        ident = {
+            "sub": "user:generate",
+            "email": "gen@example.com",
+            "name": "Gen Viewer",
+            "kind": "person",
+        }
+        with patch("app.cursor_identity.read_identity", return_value=ident):
+            c = app.test_client()
+            page = c.get("/characters")
+            html = page.get_data(as_text=True)
+            self.assertEqual(page.status_code, 200)
+            self.assertLess(len(page.data), 1_200_000)
+            self.assertNotIn("CALL OF CTHULHU generator", html)
+            csrf = _csrf(html)
+            resp = c.post(
+                "/characters/generate/alien",
+                data={
+                    "_csrf": csrf,
+                    "char_type": "PC",
+                    "pregen_id": "__NONE__",
+                    "career": "__RANDOM__",
+                    "method": "random",
+                    "skill_mode": "random",
+                },
+                follow_redirects=True,
+            )
+            body = resp.get_data(as_text=True)
+            self.assertEqual(resp.status_code, 200)
+            self.assertIn("Sign out", body)
+            self.assertNotIn("Sign in</h2>", body)
+            self.assertIn("Character Sheet", body)
+
 
 if __name__ == "__main__":
     unittest.main()

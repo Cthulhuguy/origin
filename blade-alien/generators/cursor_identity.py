@@ -48,7 +48,7 @@ def read_identity(headers) -> Optional[dict[str, Any]]:
         if _jwks_client is None:
             keys_url = f"{issuer}/keys"
             try:
-                _jwks_client = PyJWKClient(keys_url, cache_keys=True, timeout=5)
+                _jwks_client = PyJWKClient(keys_url, cache_keys=True, timeout=8, lifespan=3600)
             except TypeError:
                 _jwks_client = PyJWKClient(keys_url)
         signing_key = _jwks_client.get_signing_key_from_jwt(token)
