@@ -58,7 +58,7 @@ INSTRUCTIONS: dict[str, dict[str, Any]] = {
             "Classless Corporat: add d2 to each Trait roll before that table. Position examples still stand (Engineer Hard/Knowledge 3d6+2 & Soft 3d6−4; Nepo-Baby Integrity 2d6−1; etc.).",
             "Savings, Undos, and HP come from the class (HP = Integrity sticky-note + class die). Create Yo: deadly office tool, suit, then Welcome Pack — d6 bag, d12 essential, d12 special.",
             "Office Supplies: roll a few d10s on Useless Office Stuff (potted plant, monitor, thermos, Berf gun…), or use that table in place of Deadly Office Tools.",
-            "Equipment.pdf shop prices (bags, cantina, lodging, services) are stamped into the Stories Gemini GM prompt — not picked on this form.",
+            "Equipment.pdf shop prices (bags, cantina, lodging, services) are stamped into the Stories Claude GM prompt — not picked on this form.",
             "Pick or roll class tables (project, stress quirks, favors, nostalgia artifact, etc.). Designer/Bootlicker start with a random Incantation (Knowledge DR12).",
         ],
     },
@@ -287,7 +287,7 @@ INSTRUCTIONS: dict[str, dict[str, Any]] = {
             "Pick a Journey Role first (Roles.pdf): Guard, Caretaker, Forager, or Cook. Journey Tasks use a Standard Roll at TN 7 + the Journey Modifier — Critical / Success / Failure outcomes stamp onto the sheet. Any Specialty may sit under any Role.",
             "Under that Role, pick a Specialty (or Auto generate / Random). Fourteen Specialty sheets: Athlete, Communicator, Cryptographer, Engineer, Experiment, Hunter, Medic, Mercenary, Navigator, Occultist, Scholar, Skeptic, Survivalist, Wrecker. Starting Attributes, Limits, Carrying Capacity, Tier 1 skills, and equipment/proficiency rules come from that sheet. Specialty TV starts at 1. Survivalist Wild Nature adds TV to both Limits.",
             "Optional creation notes: weapon proficiency picks (when the Specialty says “any weapon category”) and Scholar field of study. Tier 2 needs ~20+ total max AP; Tier 3 ~22+. Auto generate rolls a Role and Specialty together and submits immediately.",
-            "In play: Facilitator sets a Target Number; the player rolls 1d12. Equal or higher succeeds. Spending Attribute Points can push a roll and may raise Physical or Mental Stress toward a Limit. PLAYERS ROLL ALL DICE — Gemini asks and waits.",
+            "In play: Facilitator sets a Target Number; the player rolls 1d12. Equal or higher succeeds. Spending Attribute Points can push a roll and may raise Physical or Mental Stress toward a Limit. PLAYERS ROLL ALL DICE — Claude asks and waits.",
         ],
     },
 }

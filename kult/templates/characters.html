@@ -1085,7 +1085,7 @@
     (Athlete, Communicator, Cryptographer, Engineer, Experiment, Hunter, Medic, Mercenary, Navigator, Occultist, Scholar, Skeptic, Survivalist, Wrecker).
     Role stamps Journey Task rules (TN&nbsp;7 + Journey Modifier). Specialty stamps Attributes, Limits,
     Carrying Capacity, Tier&nbsp;1 skills, equipment / proficiency, and Tier&nbsp;2–3 for advancement.
-    Sojourn: <strong style="color:#9ec8ff;">1d12 vs Target Number</strong> — players roll; Gemini asks and waits.
+    Sojourn: <strong style="color:#9ec8ff;">1d12 vs Target Number</strong> — players roll; Claude asks and waits.
     The character sheet is a live <strong style="color:#9ec8ff;">Physical / Mental pool</strong> dashboard
     (spend to boost rolls, track Overexertion Stress, and log Wounds when a pool hits Limit&nbsp;0).
     Use <strong style="color:#9ec8ff;">Auto generate</strong> to roll Role + Specialty together.
@@ -4775,11 +4775,11 @@
             <div><strong style="color: #aaa;">DR:</strong> <span id="gotham-prev-dr"></span></div>
         </div>
 
-        <!-- GM Prompt for Gemini box -->
+        <!-- GM Prompt for Claude box -->
         <div style="background: #0d1117; border: 1px solid #f1c40f; padding: 12px; border-radius: 3px; margin-top: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
                 <strong style="color: #f1c40f; font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.5px;">
-                    Character prompt for Gemini (dossier from this page)
+                    Character prompt for Claude (dossier from this page)
                 </strong>
                 <div style="display: flex; gap: 8px; align-items: center;">
                     <button type="button" id="gotham-copy-prompt-btn" style="background: #27ae60; color: #fff; border: none; padding: 4px 12px; font-weight: bold; cursor: pointer; border-radius: 2px; font-size: 0.85em;">
@@ -4859,7 +4859,7 @@
         const ethStr = 'Order: ' + (ethics.Order || 0) + ' | Anarchy: ' + (ethics.Anarchy || 0) + ' | Justice: ' + (ethics.Justice || 0) + ' | Crime: ' + (ethics.Crime || 0);
 
         const body = [
-            'You are Gemini, acting as the Game Master for a live tabletop session of Gotham RPG (Batman RPG / Monolith). I am the player.',
+            'You are Claude, acting as the Game Master for a live tabletop session of Gotham RPG (Batman RPG / Monolith). I am the player.',
             '',
             'CRITICAL INSTRUCTIONS FOR GM:',
             '- Tone: Gritty, dark, atmospheric Gotham City noir. Rain-slicked asphalt, looming art-deco and gothic architecture, gargoyles, corrupt institutions, neon smog, psychological tension.',
@@ -4965,7 +4965,7 @@
         copyBtn.addEventListener('click', function() {
             if (!promptText.value) return;
             navigator.clipboard.writeText(promptText.value).then(function() {
-                if (statusEl) statusEl.textContent = 'Copied to clipboard. Paste into Gemini.';
+                if (statusEl) statusEl.textContent = 'Copied to clipboard. Paste into Claude.';
             }).catch(function() {
                 promptText.select();
                 document.execCommand('copy');

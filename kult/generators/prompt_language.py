@@ -1,4 +1,4 @@
-"""Gemini prompt language for every Stories generator.
+"""Claude prompt language for every Stories generator.
 
 English (default), Spanish only, or both languages side-by-side.
 Stamped by finalize_story so every game gets the same rule without
@@ -202,7 +202,7 @@ def apply_prompt_language_to_story(
         if not isinstance(raw, str) or not raw.strip():
             continue
         base = strip_language_block(raw).lstrip()
-        # Put language FIRST so Gemini sees it before the long briefing.
+        # Put language FIRST so Claude sees it before the long briefing.
         built[key] = (block + "\n\n" + base).strip() + "\n"
 
     if isinstance(built.get("gm_prompt"), str) and built["gm_prompt"].strip():

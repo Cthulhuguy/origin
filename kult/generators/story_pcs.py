@@ -2,7 +2,7 @@
 
 Form fields: character_id_1 .. character_id_5 (legacy character_id = slot 1).
 Also accepts CoC investigator_id / DG agent_id as slot-1 fallbacks.
-Sheets are stamped as separately addressed PLAYER CHARACTER blocks so Gemini
+Sheets are stamped as separately addressed PLAYER CHARACTER blocks so Claude
 speaks to each player by name.
 """
 

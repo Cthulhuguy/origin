@@ -364,7 +364,7 @@
             "6. Follow the rules strictly from the Notebook sources provided.\n" +
             "7. ADDRESS EACH PLAYER SEPARATELY: When more than one player character is at the table, speak to each of us by name, separately. Do not lump the party into one voice. Give each PC their own beat, question, or sensory detail when the scene calls for it. Never decide, speak, or act for any of them.\n" +
             "8. DO NOT OVER-NARRATE: Keep narration tight. Describe what is immediately perceptible, then STOP and let us make decisions. Do not write long prose that plays past our choices, solves problems for us, or steers us into a scripted path.\n" +
-            "9. PLAYERS ROLL ALL DICE: You (Gemini) never roll dice for us — not skill tests, damage, reaction, random tables, oracles, initiative, or any other roll. When a roll is needed, ASK us to roll (name the die, DR/TN, and rule), WAIT for us to say the result, then apply that number. Do not invent, simulate, or assume a roll result. If we have not reported a number yet, STOP and ask again.\n" +
+            "9. PLAYERS ROLL ALL DICE: You (Claude) never roll dice for us — not skill tests, damage, reaction, random tables, oracles, initiative, or any other roll. When a roll is needed, ASK us to roll (name the die, DR/TN, and rule), WAIT for us to say the result, then apply that number. Do not invent, simulate, or assume a roll result. If we have not reported a number yet, STOP and ask again.\n" +
             "10. WHO WE ARE, WHY WE ARE HERE, STORIES HOOK & IMMEDIATE SURROUNDINGS ONLY: Explain why the players are there, describe who they are (from their stamped character sheets/roles, without puppeting their thoughts or dialogue), describe their immediate surroundings, and state what their mission is if there is one — always anchored to a concrete hook supplied directly by the Stories generator options selected for this session (even if there is no formal mission, give us the active hook from those Stories selections). Do NOT over-explain, do NOT give things away, and NEVER include explanations, lore dumps, or descriptions that leave our immediate surroundings (do not describe off-screen rooms, distant areas, unseen threats, or places we have not navigated to yet). Keep it tight so the players must actively navigate, look around, ask questions, and explore to uncover anything beyond where we are standing right now.\n" +
             "\n" +
             "ALWAYS-ON PLAYER AGENCY (EVERY TURN):\n" +
@@ -441,7 +441,7 @@
             return lines.join("\n");
         }
         const head = [
-            "You are Gemini, acting as the Game Master for a live tabletop RPG. I am the player.",
+            "You are Claude, acting as the Game Master for a live tabletop RPG. I am the player.",
             "Add the following " + kind + " into the ongoing campaign as canon. Keep every listed fact (names, stats, gear, wounds, curses, locations, obligations) in play when you narrate, play NPCs, and resolve rolls.",
             "Match the tone of this game. Do not contradict this briefing. Do not ask me to re-type it.",
             "Do not make up rules, stats, prices, or procedures that are not in this briefing. If you do not know a rule, ask one short question instead of inventing it, then continue the scene.",
@@ -461,7 +461,7 @@
 
     function copyText(text, statusEl) {
         function ok() {
-            if (statusEl) statusEl.textContent = "Copied. Paste into Gemini.";
+            if (statusEl) statusEl.textContent = "Copied. Paste into Claude.";
         }
         function fail() {
             if (statusEl) statusEl.textContent = "Select the text and copy (Ctrl+C / Cmd+C).";
@@ -545,7 +545,7 @@
         if (!story) return rules;
         if (bodyAlreadyHasRules(story)) return story;
         // Story / locked Stories choices FIRST so Random rolls and catalogs are not
-        // buried under a long rules packet in the textarea or Gemini context.
+        // buried under a long rules packet in the textarea or Claude context.
         const marker = "--- USER SCENARIO ---";
         let rulesRef = rules;
         if (rulesRef.indexOf(marker) !== -1) {
@@ -681,7 +681,7 @@
             box.innerHTML =
                 '<label style="display:block;font-size:13px;color:inherit;">' +
                 '<span style="font-weight:bold;letter-spacing:0.04em;text-transform:uppercase;">' +
-                "Gemini prompt language / Idioma</span><br>" +
+                "Claude prompt language / Idioma</span><br>" +
                 '<select name="prompt_language" style="width:100%;max-width:420px;margin-top:6px;padding:8px;">' +
                 '<option value="en" selected>English only</option>' +
                 '<option value="es">Spanish only / Solo español</option>' +
@@ -690,7 +690,7 @@
                 '<p style="margin:8px 0 0;font-size:11px;line-height:1.4;opacity:0.9;">' +
                 "One Generate uses every selection that is not <strong>None</strong>. " +
                 "<strong>Random</strong> rolls a concrete pick from that dropdown. " +
-                "This control is for Gemini’s spoken language — not the nav UI language. " +
+                "This control is for Claude’s spoken language — not the nav UI language. " +
                 "<strong>English only</strong> keeps the whole GM reply in English." +
                 "</p>";
             let placed = false;
@@ -711,7 +711,7 @@
     }
 
     /**
-     * One complete Gemini paste: story briefing first (with locked Stories
+     * One complete Claude paste: story briefing first (with locked Stories
      * choices / resolved Randoms), then rules when needed, then table voice.
      */
     function completeStoryPrompt(form, data, gameHint) {
@@ -725,7 +725,7 @@
         if (form) body = withStorySelections(body, form, pack.rolls);
         body = withTableVoice(body, game);
         // Re-stamp language LAST from the form select so UI Español never
-        // overrides an "English only" Gemini choice (and vice versa).
+        // overrides an "English only" Claude choice (and vice versa).
         body = withPromptLanguage(body, form, pack.rolls);
         const url = rulesUrlFor(game);
         if (!url || bodyAlreadyHasRules(body)) {
@@ -766,6 +766,7 @@
             b.indexOf("=== STORY / SESSION BRIEFING") !== -1 ||
             b.indexOf("I am playing as ") !== -1 ||
             b.indexOf("PLAYER CHARACTER (WHO I AM PLAYING") !== -1 ||
+            b.indexOf("You are Claude, Game Master") !== -1 ||
             b.indexOf("You are Gemini, Game Master") !== -1 ||
             b.indexOf("MARVEL MULTIVERSE —") !== -1
         );
@@ -804,7 +805,7 @@
         if (rules && !bodyAlreadyHasRules(body)) {
             body = mergeRulesIntoBody(rules, body);
         }
-        // Full session briefings (Marvel etc.) are already Gemini-ready — do not wrap in
+        // Full session briefings (Marvel etc.) are already Claude-ready — do not wrap in
         // a generic "add this mission to the campaign" shell that hides the PC selection.
         if (looksLikeFullStoryBriefing(body)) {
             return withPromptLanguage(withTableVoice(body, game), form);
@@ -817,7 +818,7 @@
 
     function applyStoryPayload(form, rootOrSource, data) {
         /**
-         * After a Stories generate fetch: write ONE complete Gemini prompt into the
+         * After a Stories generate fetch: write ONE complete Claude prompt into the
          * result textarea (rules + briefing + locked selections + table voice).
          * Returns a Promise<string> with that prompt.
          */
@@ -886,7 +887,7 @@
         const characterOnly = isCharacterKind(root.getAttribute("data-gm-kind") || "");
         root.innerHTML = characterOnly
             ? (
-                "<h3>Character prompt for Gemini</h3>" +
+                "<h3>Character prompt for Claude</h3>" +
                 "<p>Only the character facts from this page (name, stats, gear, notes). Stories GM tips stay on the Stories page.</p>" +
                 '<div class="gm-prompt-actions">' +
                 '<button type="button" class="gm-prompt-build">Generate character prompt</button>' +
@@ -896,8 +897,8 @@
                 '<textarea class="gm-prompt-out" rows="10" readonly placeholder="Generate, then copy."></textarea>'
             )
             : (
-                "<h3>GM prompt for Gemini</h3>" +
-                "<p>One complete paste for Gemini as Game Master — rules (when needed), this record, and standing table voice.</p>" +
+                "<h3>GM prompt for Claude</h3>" +
+                "<p>One complete paste for Claude as Game Master — rules (when needed), this record, and standing table voice.</p>" +
                 '<div class="gm-prompt-actions">' +
                 '<button type="button" class="gm-prompt-build">Generate GM prompt</button>' +
                 '<button type="button" class="gm-prompt-copy">Copy</button>' +

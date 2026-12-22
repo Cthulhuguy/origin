@@ -96,7 +96,7 @@ PRESSURES = {
 }
 
 # Distilled GM craft from Kult: Divinity Lost Ch.10 Constructing a Scenario.
-# Always-on reminders for Gemini — not a copyrighted dump; official scenarios still follow Notebook.
+# Always-on reminders for Claude — not a copyrighted dump; official scenarios still follow Notebook.
 SCENARIO_CONSTRUCTION_MARK = "SCENARIO CONSTRUCTION (ALWAYS ON — GM CRAFT)"
 
 SCENARIO_CONSTRUCTION_LINES = [
@@ -629,7 +629,7 @@ def generate_kult_story(
         "KULT: DIVINITY LOST — MASTER GAME MASTER (GEMINI) STORY BRIEFING",
         "================================================================================",
         "",
-        "You are Gemini, Game Master for Kult: Divinity Lost. I am the player / table.",
+        "You are Claude, Game Master for Kult: Divinity Lost. I am the player / table.",
         "Write modern occult horror. The Illusion holds until it tears. Prefer Stability,",
         "Relations, and See Through the Illusion over dungeon crawls.",
         "PCs are Aware (or Sleepers waking). Do not invent contradicting lore for the threats.",

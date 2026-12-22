@@ -35,7 +35,7 @@ def table_voice_for(game: str | None = None) -> str:
         "8. DO NOT OVER-NARRATE: Keep narration tight. Describe what is immediately "
         "perceptible, then STOP and let us make decisions. Do not write long prose that "
         "plays past our choices, solves problems for us, or steers us into a scripted path.\n"
-        "9. PLAYERS ROLL ALL DICE: You (Gemini) never roll dice for us — not skill tests, "
+        "9. PLAYERS ROLL ALL DICE: You (Claude) never roll dice for us — not skill tests, "
         "damage, reaction, random tables, oracles, initiative, or any other roll. When a "
         "roll is needed, ASK us to roll (name the die, DR/TN, and rule), WAIT for us to "
         "say the result, then apply that number. Do not invent, simulate, or assume a "

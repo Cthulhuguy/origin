@@ -103,7 +103,7 @@ def public_lists() -> dict[str, Any]:
 
 
 def format_gm_dossier(entry: dict[str, Any], *, game_name: str = "this game") -> str:
-    """Format a complete, accurate GM playbook block for Gemini."""
+    """Format a complete, accurate GM playbook block for Claude."""
     name_up = str(entry["name"]).upper()
     lines = [
         f"{name_up} — FAMOUS POS NPC DOSSIER (RUN UNFLINCHINGLY; DO NOT WHITEWASH OR FAWN):",

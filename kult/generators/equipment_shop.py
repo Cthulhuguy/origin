@@ -1,7 +1,7 @@
 """Shared Equipment.pdf shop kit for Stories (all games except excluded).
 
 Catalog sourced from Corp-Borg Equipment.pdf (bags, office supplies, cantina,
-lodging & services). Selected items stamp into the Gemini briefing as locked
+lodging & services). Selected items stamp into the Claude briefing as locked
 shop purchases / price reminders.
 """
 
