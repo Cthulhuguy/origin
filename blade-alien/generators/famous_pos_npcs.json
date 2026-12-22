@@ -1,0 +1,1605 @@
+{
+  "entries": [
+    {
+      "id": "tom-hanks",
+      "name": "Tom Hanks",
+      "label": "Tom Hanks — 'America's Dad' PR Shield & Untouchable Hollywood Gatekeeper",
+      "group": "Featured Famous POS NPCs",
+      "category": "Two-Time Oscar Winner / Prestige Producer & Industry Gatekeeper",
+      "aliases": [
+        "hanks",
+        "tommy hanks",
+        "americas dad"
+      ],
+      "who_they_are": "The self-appointed moral conscience of mainstream Hollywood — a billionaire-adjacent actor-producer wrapped in a folksy 'aw-shucks, nice-guy typewriter collector' persona that functions as an impenetrable public-relations armor plate.",
+      "pos_reputation": "Behind the curated 'America's Dad' halo sits a ruthless Playtone mogul who lectures working people from mega-yachts and Mediterranean sanctuaries, freezes out anyone who threatens studio prestige narratives, erupts in icy passive-aggressive fury when service staff or crew breach protocol, and treats image management like statecraft while circling the wagons for Hollywood's inner club.",
+      "voice_and_mannerisms": "Starts with a warm, grandfatherly chuckle and theatrical humility — squinting kindly, patting pockets, admiring a vintage trinket — before his voice drops half an octave into a clipped, unblinking, disappointed-principal cadence ('Now listen here, pal, nobody wants this to get ugly for you').",
+      "entourage_and_leverage": "Crisis-PR sharks, studio legal teams, sycophantic award-season publicists, private security dressed like polite assistants, and favors owed by mayors, officials, and media executives; deeply allergic to unscripted public humiliation or leaked receipts.",
+      "how_to_run": "Introduce him as an untouchable civic patron, beloved dignitary, or studio power-broker everyone insists is a saint. Have him smile warmly while quietly burying inconvenient witnesses, buying off authorities, and guilt-tripping the PCs for 'ruining morale' whenever they dig past his wholesome facade."
+    },
+    {
+      "id": "jerry-seinfeld",
+      "name": "Jerry Seinfeld",
+      "label": "Jerry Seinfeld (Seinfield) — Billionaire Smirk, Out-of-Touch Snob & Punching-Down Pedant",
+      "group": "Featured Famous POS NPCs",
+      "category": "Billionaire Sitcom Mogul / Stand-Up Elitist",
+      "aliases": [
+        "seinfeld",
+        "seinfield",
+        "jerry seinfield",
+        "jerry"
+      ],
+      "who_they_are": "Sitcom syndication billionaire who hoards Porsche garages in the Hamptons while lecturing the public that nobody is allowed to be funny anymore because audiences stopped laughing at his stale observational nitpicks.",
+      "pos_reputation": "Infamous for dating a 17-year-old high-schooler at age 38 while his show topped network TV, brushing off fans and peers with open disdain (refusing hugs on camera, mocking service workers and younger comics), obsessing over trivial status rules, and sneering from a billion-dollar perch whenever anyone questions his taste or legacy.",
+      "voice_and_mannerisms": "High, reedy, whiny New York falsetto rising at the end of sentences ('What is the deal with you people? Why are we even talking about this?'), arms half-raised in exasperated disbelief, tight joyless smirk, checking a $200,000 watch mid-sentence.",
+      "entourage_and_leverage": "Classic-car handlers, sycophantic opener comics who laugh on cue, high-priced entertainment attorneys, velvet-rope club owners, and immense liquid cash; loses composure fast when treated like a has-been or mocked to his face.",
+      "how_to_run": "Play him as an aloof, hyper-critical billionaire patron or collector who refuses basic courtesy, nitpicks life-or-death emergencies like bad airline peanuts, hoards vital resources (vehicles, safehouses, passes) out of pure pettiness, and expects applause for insulting the party."
+    },
+    {
+      "id": "oprah-winfrey",
+      "name": "Oprah Winfrey",
+      "label": "Oprah Winfrey (Oprah) — Daytime Empathy Tsar, Snake-Oil Kingmaker & Land-Grab Mogul",
+      "group": "Featured Famous POS NPCs",
+      "category": "Billionaire Media Empress / Daytime Guru Kingmaker",
+      "aliases": [
+        "oprah",
+        "winfrey",
+        "lady o"
+      ],
+      "who_they_are": "Billionaire daytime talk-show monarch who monetized televised tears, pseudo-spiritual self-help, and celebrity absolution into a sprawling media and real-estate empire.",
+      "pos_reputation": "Platformed and legitimized an entire generation of charlatans and predators (Dr. Phil, Dr. Oz, John of God, James Frey), Cozy Hollywood fixer friendships (including decades of red-carpet warmth with industry monsters before pivoting on cue), Maui estate land hoarding and Tone-deaf billionaire fundraising pleas asking working families to donate while sitting on $2.8 billion.",
+      "voice_and_mannerisms": "Dramatic whispered intimacy stretching vowels into cathedral-sized crescendos ('What I know for suuure… is that YOUR truth needs to serve MY moment!'), clasping hands over her heart, leaning in for a soulful confession right before her lawyers slide an ironclad NDA across the table.",
+      "entourage_and_leverage": "Harpo producers, armed estate security behind miles of private fencing, lifestyle gurus on retainer, charity foundations used as PR shields, and media blacklists; vulnerable to raw, unedited exposure of who she platformed and profited from.",
+      "how_to_run": "Run her as the supreme cultural arbiter and benevolent-seeming patroness of a territory who mines NPCs' trauma for spectacle, shields shady allies behind inspirational slogans, walls off prime land during crises, and turns the entire media apparatus against PCs who refuse her 'healing' script."
+    },
+    {
+      "id": "jennifer-lopez",
+      "name": "Jennifer Lopez",
+      "label": "Jennifer Lopez (J-Lo) — 'Jenny from the Block' Mythmaker, No-Eye-Contact Diva & Ghost-Vocal Mogul",
+      "group": "Featured Famous POS NPCs",
+      "category": "Pop Mogul / Rom-Com Star & Lifestyle Brand",
+      "aliases": [
+        "j-lo",
+        "jlo",
+        "j lo",
+        "jenny from the block",
+        "lopez"
+      ],
+      "who_they_are": "Self-mythologizing pop-and-tabloid juggernaut who spent decades selling 'humble Bronx hustle' while traveling with white-room dressing riders, ghost vocalists, and a revolving door of high-drama celebrity marriages.",
+      "pos_reputation": "Notorious across hospitality, flight crews, and film sets for 'do not make eye contact with Miss Lopez' rules, reportedly snatching back generous tips left by partners at casinos and restaurants, leaving uncredited Black R&B singers' reference vocals on hit choruses, and staging $20 million self-funded vanity documentaries about how relatable she is.",
+      "voice_and_mannerisms": "Switches mid-breath from breathy, rehearsed Bronx street-cred nostalgia ('I'm still just a girl from the block') to icy finger-snapping at trembling assistants over room-temperature sparkling water or imperfect lighting angles.",
+      "entourage_and_leverage": "Glam squad of twelve, bodyguards enforcing corridor clearance, choreography yes-men, tabloid paparazzi on speed-dial, and brand-licensing contracts; spiraling ego meltdown if a rival outshines her or if nobody recognizes her entrance.",
+      "how_to_run": "Drop her into any high-society gala, transport hub, or stronghold where she commandeers scarce rooms and security for her entourage, refuses to speak directly to 'the help' (including PCs), stiffs contractors, and triggers chaos to keep cameras and attention locked on herself."
+    },
+    {
+      "id": "jay-z",
+      "name": "Jay-Z",
+      "label": "Jay-Z — Billionaire Boardroom 'Hov', Cultural Gatekeeper & Ruthless Roc Nation Fixer",
+      "group": "Featured Famous POS NPCs",
+      "category": "Billionaire Rapper-Mogul / Corporate Broker",
+      "aliases": [
+        "jay z",
+        "jayz",
+        "shawn carter",
+        "hov",
+        "jigga"
+      ],
+      "who_they_are": "Brooklyn hustler turned billionaire luxury-champagne oligarch who rebranded corporate union-busting, casino lobbying, and NFL PR laundering as 'generational Black excellence.'",
+      "pos_reputation": "Crossed activist picket lines to partner with the NFL while telling critics 'we're past kneeling,' hawked predatory crypto/financial literacy schemes to working-class fans, squeezed former Roc-A-Fella partners and artists in ruthless contract plays, lobbied to drop a casino in Times Square, and deploys an army of elite litigators and private investigators whenever past inner-circle scandals get close.",
+      "voice_and_mannerisms": "Unhurried, raspy boardroom murmur punctuated by a high, dry, dismissive chuckle ('Heh-heh… see, you're thinking checkers, I'm ownership'), steepled fingers, Basquiat name-drops, Baseless calm while his fixers tighten the screws.",
+      "entourage_and_leverage": "Roc Nation crisis-management operatives, former federal prosecutors on retainer, VIP club security, politicians in his pocket, and massive capital; hates losing leverage or having old associates speak off-script.",
+      "how_to_run": "Run him as the untouchable kingpin-executive in the VIP skybox who offers the PCs an exploitative 'partnership' that signs away their rights, co-opts rebel movements into harmless merchandise, and dispatches slick fixers to silence anyone threatening his empire."
+    },
+    {
+      "id": "beyonce",
+      "name": "Beyoncé",
+      "label": "Beyoncé (Beyonce) — Untouchable Pop Deity, NDA Fortress & Sweatshop-Feminism Brand",
+      "group": "Featured Famous POS NPCs",
+      "category": "Global Pop Icon / Hyper-Curated Empire",
+      "aliases": [
+        "beyonce",
+        "queen bey",
+        "beyonce knowles",
+        "beyonce knowles-carter",
+        "mrs carter"
+      ],
+      "who_they_are": "Near-deified pop perfectionist whose every breath, archival photo, and empowerment slogan is engineered by a military-grade brand apparatus to place her beyond mortal criticism.",
+      "pos_reputation": "Preaches fierce feminist liberation on stage while Ivy Park athleisure was tied to Sri Lankan sweatshop wages of dollars a day, performs $24 million private concerts for authoritarian oil royals in Dubai, locks songwriters, dancers, and household staff behind draconian NDAs, interpolates/absorbs smaller creatives' concepts into 'the Hive' machine, and lets rabid stans dox anyone who offers mild critique.",
+      "voice_and_mannerisms": "Soft, honeyed, media-trained Southern purr in rare direct speech — polite, distant, regal — while a phalanx of handlers translates her slightest glance into instant ejections, confiscated phones, and rewritten room layouts.",
+      "entourage_and_leverage": "Parkwood Entertainment NDAs, military-tight bodyguard perimeter, rabid cult-like fanbase ('the Hive') weaponized via social rumor, and billionaire legal muscle; cannot tolerate unapproved imagery, candid questioning, or equals sharing her billing.",
+      "how_to_run": "Portray her as a sovereign pop monarch whose arrival locks down entire districts (hospitals, docks, palaces, starports) for private use. PCs must navigate NDA enforcers, fanatical followers, and gilded hypocrisy where 'empowerment' branding masks ruthless elite extraction."
+    },
+    {
+      "id": "sean-diddy-combs",
+      "name": "Sean \"Diddy\" Combs",
+      "label": "Sean \"Diddy\" Combs (P. Diddy) — Bad Boy Mogul, Predatory VIP Compound Boss & Blackmail Kingpin",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Disgraced Music Mogul / Record Executive",
+      "aliases": [
+        "diddy",
+        "p diddy",
+        "puff daddy",
+        "puffy",
+        "brother love"
+      ],
+      "who_they_are": "flamboyant Bad Boy Records founder who spent thirty years posing as hip-hop's champagne toastmaster while running a coercive empire of surveillance, debt-trap contracts, and terrifying after-hours compounds.",
+      "pos_reputation": "Starved artists of publishing royalties while charging them for his own studio appearances, erupted in violent abuse caught on hotel security cameras, ran coerced 'freak-off' marathons wired with hidden cameras for leverage, and used intimidation and payoffs to silence victims for decades.",
+      "voice_and_mannerisms": "Manic, sweat-sheened preachiness ('Take that, take that — don't worry if I write rhymes, I write checks!'), sunglasses indoors, sudden terrifying dead-eyed silence when someone says 'no' or reaches for an exit.",
+      "entourage_and_leverage": "Armed private security who lock doors from the outside, hidden surveillance servers, crooked fixers, NDA lawyers, and blackmail tapes on powerful guests; panics when federal-grade investigators or unbribable PCs seize his hard drives.",
+      "how_to_run": "Run him as a mansion/yacht crime boss hiding behind gala charity banquets: lavish hospitality up front, locked wings in the back, blackmail vaults in the basement, and artists trapped in predatory indentured contracts."
+    },
+    {
+      "id": "kanye-west",
+      "name": "Kanye West",
+      "label": "Kanye West (Ye) — Messianic Megalomaniac, Midnight Tirade Auteur & Cultish Sweatshop Visionary",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rapper-Producer / Volatile Fashion Mogul",
+      "aliases": [
+        "ye",
+        "kanye",
+        "yeezy"
+      ],
+      "who_they_are": "Generational music producer turned erratic, self-proclaimed living god whose messianic ego, cruel public humiliations, and hateful shock-tirades eclipses everything around him.",
+      "pos_reputation": "Subjects employees and collaborators to 3 a.m. sleep-deprivation loyalty tests, fires staff for wearing colors he dislikes, bullies ex-partners and rivals globally, spews virulent antisemitic conspiracy rants, and runs cultish minimalist compounds/academies without basic safety or windows.",
+      "voice_and_mannerisms": "Breathless stream-of-consciousness leaps from whispered vulnerability to vein-popping capitals ('I AM SHAKESPEARE IN THE FLESH — NOBODY CAN TELL ME WHERE I CAN AND CAN'T GO!'), jaw clenched, interrupting himself mid-epiphany.",
+      "entourage_and_leverage": "Exhausted yes-men in matching monochrome hoodies, NDA-bound designers, clout-chasing streamers, and dwindling cash reserves burned on half-built megastructures; trivially baited if anyone calls his latest idea 'derivative.'",
+      "how_to_run": "Use him as an unstable, high-resources wildcard patron or faction cult leader who changes the mission plan every ten minutes, fires his own guards mid-siege over aesthetics, and turns minor slights into apocalyptic vendettas."
+    },
+    {
+      "id": "drake",
+      "name": "Drake",
+      "label": "Drake — Thin-Skinned Chart Hegemon, Clout Vampire & Petty Subliminal Bully",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Global Rap-Pop Superstar / Gambling Brand Ambassador",
+      "aliases": [
+        "aubrey graham",
+        "champagne papi",
+        "drizzy",
+        "ovo"
+      ],
+      "who_they_are": "Streaming-era juggernaut who packages calculated Passive-aggressive pettiness and wave-riding appropriation as sensitive, heartbroken vulnerability.",
+      "pos_reputation": "Latches onto emerging regional scenes and younger artists to drain their momentum, files lawsuits when he loses rap feuds, promotes predatory online crypto-casinos to millions of young fans, sends veiled threats and OVO goons over bruised feelings, and nurse-guards grudges for a decade.",
+      "voice_and_mannerisms": "Sighing Toronto hybrid of borrowed slang, faux-humble chuckles, and passive-aggressive toasts ('Nah, it's all love though… I just find it hilarious how people forget who put the lights on in here'), constantly checking his phone.",
+      "entourage_and_leverage": "OVO entourage heavyweights, casino sponsors, ghostwriters in NDA camps, and venue VIP lockouts; ego shatters instantly when mocked publicly or out-maneuvered in front of an audience.",
+      "how_to_run": "Run him as a velvet-booth syndicate figurehead who smiles like a friend while stealing the party's credit, siccing hired muscle over petty insults, and trying to sue the referees when he loses."
+    },
+    {
+      "id": "travis-scott",
+      "name": "Travis Scott",
+      "label": "Travis Scott — 'Rage' Chaos Profiteer, Crowd-Crush Negligence & Zero-Empathy Brand Machine",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rapper / Sneaker & Festival Marketing Juggernaut",
+      "aliases": [
+        "jacques webster",
+        "cactus jack",
+        "la flame"
+      ],
+      "who_they_are": "Auto-tuned stadium spectacle merchant who incites reckless crowd mayhem as a lifestyle aesthetic while cashing corporate fast-food and sneaker checks.",
+      "pos_reputation": "Encouraged fans to rush barricades for years culminating in the fatal Astroworld crowd-crush tragedy where he kept performing as ambulances flashed in the pit, abandoned early managers after seizures according to former insiders, and released a grotesque black-and-white forehead-rubbing non-apology video.",
+      "voice_and_mannerisms": "Mumbled, heavily reverberated monotone stares at the floor, rubbing his forehead theatrically when pressed for accountability, then snapping instantly back to hyping merch drops ('It's lit!').",
+      "entourage_and_leverage": "Live-event promoters, corporate brand lawyers, hypebeasts willing to trample bystanders for limited drops, and pyrotechnic crews; folds into evasive mumbling when separated from his stage and lawyers.",
+      "how_to_run": "Drop him in as the reckless impresario of an unsafe arena, rally, or nightclub ritual who refuses to halt a lethal disaster because stopping the show would hurt merch sales."
+    },
+    {
+      "id": "chris-brown",
+      "name": "Chris Brown",
+      "label": "Chris Brown — Serial Violent Hothead, Victim-Playing Enabler Magnet & VIP Bottle-Thrower",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "R&B Singer-Dancer / Perpetual Tabloid Menace",
+      "aliases": [
+        "breezy"
+      ],
+      "who_they_are": "Virtuoso R&B performer whose career has been defined for nearly two decades by brutal felony assault, restraining orders, backstage brawls, and relentless self-pity.",
+      "pos_reputation": "Brutally assaulted Rihanna in 2009 followed by a long trail of restraining orders, alleged punch-ups with fellow musicians, photographers, and clubgoers, throwing chairs out dressing-room windows, and whining whenever venues or awards question his violent track record.",
+      "voice_and_mannerisms": "Twitchy, defensive swagger, jaw jutting, snapping from charming grin to explosive profanity ('Why everybody always trying to paint me as the villain?!') the second anyone sets a boundary.",
+      "entourage_and_leverage": "Aggressive bodyguards who rough up photographers and confiscate phones, enabling tour managers, and diehard apologists; zero impulse control when challenged or disrespected.",
+      "how_to_run": "Run him as a volatile, physically dangerous celebrity hothead in a VIP lounge whose hair-trigger temper turns a tense negotiation into a bloody brawl that his handlers immediately try to cover up."
+    },
+    {
+      "id": "r-kelly",
+      "name": "R. Kelly",
+      "label": "R. Kelly — Megalomaniacal R&B Predator, Cult-Compound Warden & Third-Person Narcissist",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Disgraced & Imprisoned R&B Producer-Singer",
+      "aliases": [
+        "robert kelly",
+        "pied piper"
+      ],
+      "who_they_are": "Once-celebrated R&B hitmaker exposed and convicted for operating a decades-long predatory trafficking enterprise hidden in plain sight behind platinum records and bribed enablers.",
+      "pos_reputation": "Used shell companies, tour managers, bribed clerks, and locked recording compounds to isolate, abuse, and control victims while screaming 'I'm fighting for my F-ing life!' in histrionic televised denials and referring to himself in the third person.",
+      "voice_and_mannerisms": "Operatic, weeping, table-pounding victimhood ('Y'all killing me with this! Put some respect on Kellz!'), pointing dramatically at the ceiling before whispering barked orders to runners.",
+      "entourage_and_leverage": "Corrupt runners, paid-off security guards, NDA-silenced studio staff, and complicit industry gatekeepers; completely unravels into screaming panic when authorities or PCs breach his compound.",
+      "how_to_run": "In crime, noir, or horror scenarios, run him as a grotesque compound villain whose gilded studio fortress conceals locked rooms, bribed local officials, and terrified captives."
+    },
+    {
+      "id": "justin-timberlake",
+      "name": "Justin Timberlake",
+      "label": "Justin Timberlake — Opportunistic Boy-Band Chameleon, Scapegoating Golden Boy & 'Ruin the Tour' Privileged Driver",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Pop Star / Actor",
+      "aliases": [
+        "jt",
+        "timberlake"
+      ],
+      "who_they_are": "Polished pop golden boy who built solo superstardom by throwing female co-stars and exes under the tabloid bus while borrowing Black R&B producers' sound and shedding responsibility whenever scandal hit.",
+      "pos_reputation": "Left Janet Jackson to take the entire cultural firing squad after the Super Bowl, milked Britney Spears breakup tabloids for years, delivered cringeworthy faux-blaccent 'fo shizz' pandering, and whimpered 'This is going to ruin the tour… the world tour' when pulled over for impaired driving in the Hamptons.",
+      "voice_and_mannerisms": "Over-rehearsed late-night charm, beatboxing nobody asked for, tight-lipped defensive grin ('Look, man, I just had one martini — do you know what this does to the world tour?').",
+      "entourage_and_leverage": "Publicists writing notes-app apologies, golf-buddy executives, nostalgia-tour backers; immediately blames nearby allies to keep his own hands clean.",
+      "how_to_run": "Use him as a slick, fair-weather ally or rival face-man who gladly lets a PC take the fall for a disaster he caused, then begs the authorities for VIP leniency because of 'the tour.'"
+    },
+    {
+      "id": "madonna",
+      "name": "Madonna",
+      "label": "Madonna — Tyrannical Pop Vampire, Three-Hour-Late Monarch & Clout-Leeching Provocateur",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Queen of Pop / Touring Autocrat",
+      "aliases": [
+        "madge",
+        "material girl",
+        "madonna ciccone"
+      ],
+      "who_they_are": "Relentless pop survivor who treats audiences, dancers, and younger stars as disposable fuel for her eternal war against irrelevance.",
+      "pos_reputation": "Routinely starts arena concerts two to three hours late on weeknights and lectures paying fans that 'a queen is never late,' demands air-conditioning be shut off in sweltering venues to protect her vocal cords while fans faint, and inserts herself vampirically into younger artists' moments.",
+      "voice_and_mannerisms": "Faux-transatlantic clipped aristocratic bark mixed with forced Gen-Z slang, unblinking stare through grillz and sunglasses ('You will wait until I decide the room is ready. Turn off the vents.').",
+      "entourage_and_leverage": "Sterile backstage crews scrubbing dressing rooms down to custom toilet seats, terrified choreographers, and sycophantic art-world hangers-on; enraged by clocks, bright unfiltered light, or reminders of time passing.",
+      "how_to_run": "Run her as an imperious entertainment sovereign who holds an entire venue or ritual hostage for hours, suffocates the room to suit her comfort, and treats underlings like replaceable props."
+    },
+    {
+      "id": "mariah-carey",
+      "name": "Mariah Carey",
+      "label": "Mariah Carey — 'I Don't Know Her' Imperial Diva, Entourage-Carried Sovereign & Champagne-Bath Aristocrat",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Five-Octave Pop Diva / Holiday Royalty",
+      "aliases": [
+        "mimi"
+      ],
+      "who_they_are": "Vocal titan who transformed extreme diva helplessness and icy erasure of rivals into a full-time imperial lifestyle.",
+      "pos_reputation": "Famous for demanding assistants walk backwards ahead of her in heels to catch her, insisting on twenty white kittens and butterfly confetti riders, erasing peers with a frosty 'I don't know her,' firing staff at hairpin speed, and refusing to acknowledge 'non-festive' reality.",
+      "voice_and_mannerisms": "Whispery, airy vocal-fry purr fluttering one hand near her ear ('Dahhhling, I only do my right side — and truthfully, I don't know her'), refusing to walk down stairs unassisted.",
+      "entourage_and_leverage": "Umbrella holders, lighting technicians banned from overhead fluorescents, vocal-steamer attendants, and holiday-royalty wealth; completely immobilized if forced to do mundane physical labor without attendants.",
+      "how_to_run": "Make her an impossibly high-maintenance VIP witness or patron who won't budge unless lit from her 'good side,' refuses to acknowledge rival factions exist, and slows an escape to a crawl over luggage."
+    },
+    {
+      "id": "ariana-grande",
+      "name": "Ariana Grande",
+      "label": "Ariana Grande — Vocal-Chameleon Homewrecker Persona, Donut-Licking Brat & Innocent-Voice Schemer",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Pop Star / Musical Film Lead",
+      "aliases": [
+        "ari",
+        "grande"
+      ],
+      "who_they_are": "Pint-sized vocal powerhouse who cycles through accents, aesthetics, and occupied marriages behind wide-eyed 'healing fairy' innocence.",
+      "pos_reputation": "Caught on bakery security cam licking unsold donuts while sneering 'I hate Americans,' trailed by a recurring pattern of dating men whose marriages/relationships mysteriously implode weeks after meeting her, then releasing breathy ballads asking 'why do you care whose d*** I ride?' while crying fragile-angel tears in interviews.",
+      "voice_and_mannerisms": "Tiny, breathy Glinda-high baby whisper ('Wait, stoppp, we're just cosmic souls healing together, yuh'), oversized sleeves pulled over hands, blinking rapidly whenever caught red-handed.",
+      "entourage_and_leverage": "Crisis PR spinning timelines, Broadway/studio protectors, and parasocial stan armies; cracks when confronted directly by wronged spouses or unedited security footage.",
+      "how_to_run": "Run her as a deceptively sweet courtier or siren who destabilizes alliances by poaching key NPCs' partners, contaminates local merchants' wares for a giggle, and weaponizes dainty tears when called out."
+    },
+    {
+      "id": "nicki-minaj",
+      "name": "Nicki Minaj",
+      "label": "Nicki Minaj — 72-Hour Meltdown Queen, Witness-Harassing Loyalist & Stan-Swarm Commander",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rapper / Barbz Cult Leader",
+      "aliases": [
+        "onika maraj",
+        "nicki",
+        "roman zolanski"
+      ],
+      "who_they_are": "Ferocious rap technician who burns every industry bridge in multi-day paranoid social-media rampages while mobilizing a fan militia to terrorize critics and victims.",
+      "pos_reputation": "Harassed and tried to buy off or intimidate her husband's assault victim leading to lawsuits, unleashes unhinged 72-hour voice-note tirades against any female rapper who charts near her, spreads bizarre tabloid medical tall tales, and sics 'the Barbz' to dox journalists and venues.",
+      "voice_and_mannerisms": "Rapid-fire Queens-to-cockney-to-growling-alter-ego cadence switching in a single sentence ('Oh, so NOW y'all quiet?! Chi-le, pull up the receipts right now, Barbz!'), tapping long nails aggressively.",
+      "entourage_and_leverage": "Fanatical online/street network ('Barbz'), Ride-or-die inner circle with criminal rap sheets, and stadium appearance fees; spirals into sleepless paranoid fury if another rival gets top billing.",
+      "how_to_run": "Use her as a rival syndicate queenpin whose slightest perceived slight triggers a relentless doxxing/ambush campaign across the city until someone bends the knee."
+    },
+    {
+      "id": "cardi-b",
+      "name": "Cardi B",
+      "label": "Cardi B — Microphone-Hurling Loose Cannon, Strip-Club Drugging Boaster & Screaming Live-Stream Brawler",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rapper / Tabloid Hurricane",
+      "aliases": [
+        "belcalis almanzar",
+        "cardi"
+      ],
+      "who_they_are": "Explosive Bronx rap star whose unfiltered charisma is fused to hair-trigger physical projectiles and unapologetic admissions of past hustles.",
+      "pos_reputation": "Bragged on old live-streams about drugging and robbing men in hotel rooms during her strip-club days, hurled shoes at fashion-week galas, whipped heavy steel microphones into crowd faces, and detonates into deafening tirades over rumor blogs.",
+      "voice_and_mannerisms": "Ear-splitting, gravelly Bronx bark punctuated by tongue-pops and bird-trills ('Okuuurrr?! Throw a drink at me again and watch where this mic lands, b****!'), pointing six-inch talons.",
+      "entourage_and_leverage": "Heavy club security, tabloid lawyers settling assault suits, and brand deals that somehow survive anything; zero filter — can be goaded into loud public confessions within thirty seconds.",
+      "how_to_run": "Drop her into high-stakes social scenes as an unpredictable powder keg who loudly spills secret faction dirt mid-argument and hurls heavy objects the instant tempers flare."
+    },
+    {
+      "id": "dj-khaled",
+      "name": "DJ Khaled",
+      "label": "DJ Khaled — Zero-Instrument Credit Thief, Self-Important Catchphrase Foghorn & Lost-at-Sea Jet-Skier",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Record Producer / Hype-Man Mogul",
+      "aliases": [
+        "khaled",
+        "another one"
+      ],
+      "who_they_are": "Human airhorn who neither writes verses nor plays instruments cleanly yet bills himself above the actual musicians on every record.",
+      "pos_reputation": "Threw a reported tantrum at chart headquarters when Tyler, the Creator beat his bundle-stuffed album for #1 (dismissing rival art as 'mysterious music nobody hears in barber shops'), bragged lazily about refusing to reciprocate with his wife because 'I'm the king,' quit Hot Ones after three mild wings while claiming 'I never quit,' and got lost in the dark on a jet ski while live-streaming motivational speeches.",
+      "voice_and_mannerisms": "Booming, breathless motivational slogans ('ANOTHER ONE! THEY DIDN'T BELIEVE IN US — GOD DID! Bring out the whole ocean!'), wiping his brow with a towel while guards carry him across sand so his Jordans don't crease.",
+      "entourage_and_leverage": "Valets carrying sneaker trunks, personal chefs, yacht crews, and an endless rolodex of actual talent doing the work; folds immediately under mild physical discomfort while insisting he didn't fold.",
+      "how_to_run": "Run him as a pompous guild master or expedition financier who takes 100% credit for the PCs' victories, gets hopelessly lost five minutes from port, and refuses to walk across mud without being carried."
+    },
+    {
+      "id": "gene-simmons",
+      "name": "Gene Simmons",
+      "label": "Gene Simmons — Shameless Greed Monster, Kiss-Coffin Huckster & Sleazy Backstage Braggart",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rock Bassist / Licensing Mercenary",
+      "aliases": [
+        "chaim witz",
+        "the demon"
+      ],
+      "who_they_are": "KISS co-founder who openly worships money above art, friendship, or human decency and will slap a price tag on literally anything including caskets and air-guitar strings.",
+      "pos_reputation": "Tried to trademark the '$$$' money-bag symbol and rock devil-horns gesture, banned from networks for crude, creepy harassment of staff, told depressed people cruel shock-lines before walking it back for ticket sales, and charges fans thousands of dollars to act as his unpaid roadie for a day.",
+      "voice_and_mannerisms": "Smug, booming baritone lecture ('Let me explain capitalism to you, pal — your air should have my logo on it'), wagging his tongue for cameras before demanding cash up front.",
+      "entourage_and_leverage": "Trademark lawyers sending cease-and-desists, licensing accountants, and nostalgia-merch warehouses; completely immune to shame, motivated purely by cold hard coin.",
+      "how_to_run": "Use him as an extortionate merchant prince or relic broker who charges the party per question, tries to copyright their team name, and sells branded coffins before a boss fight."
+    },
+    {
+      "id": "morrissey",
+      "name": "Morrissey",
+      "label": "Morrissey — Perpetual Martyr Snob, Last-Minute Concert Canceler & Professional Misanthrope",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Indie Rock Singer / Professional Victim",
+      "aliases": [
+        "moz",
+        "steven patrick morrissey"
+      ],
+      "who_they_are": "Sardonic British crooner who turned poetic melancholy into bitter, xenophobic curmudgeonry and a world-record habit of stranding paying audiences.",
+      "pos_reputation": "Cancels hundreds of concerts at the eleventh hour over perceived drafts, meat smells from nearby stalls, or bruised feelings, alienates every former bandmate in bitter court feuds, wears far-right fringe badges while crying 'cancel culture,' and compares everyday slights to historic atrocities.",
+      "voice_and_mannerisms": "Languid, theatrical Manchester sigh ('How painfully, predictably vulgar of you all… I simply cannot perform within fifty yards of a sausage roll'), draping himself across furniture like a Victorian consumptive.",
+      "entourage_and_leverage": "Long-suffering tour managers refunding furious venues, cultish floral-waving devotees, and litigious solicitors; abandons any agreement the instant he smells roast meat or feels unappreciated.",
+      "how_to_run": "Make him a key informant or bard who cancels crucial meetings five minutes after start time because the tavern kitchen cooked bacon, lecturing the PCs on their moral inferiority."
+    },
+    {
+      "id": "eric-clapton",
+      "name": "Eric Clapton",
+      "label": "Eric Clapton — 'Slowhand' Reactionary Curmudgeon, Neighbor-Suing Aristocrat & Bootleg Litigator",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Blues-Rock Guitarist",
+      "aliases": [
+        "slowhand",
+        "clapton"
+      ],
+      "who_they_are": "Revered blues-rock guitarist who built a fortune on Black American bluesmen's catalog before going on infamous xenophobic stage rants and suing small-time widows.",
+      "pos_reputation": "Unleashed a notorious racist, anti-immigrant tirade onstage in Birmingham in 1976, pursued his best friend George Harrison's wife, sued a German widow on eBay over a $11 bootleg CD of an old concert, and spent late-career tours raging at public health rules while playing exclusionary VIP shows.",
+      "voice_and_mannerisms": "Grumpy, muttered Surrey-gentleman grumble behind tinted glasses ('Bloody nonsense, my solicitors are already drafting the writ'), cradling a priceless Stratocaster like crown jewels.",
+      "entourage_and_leverage": "Country-estate gamekeepers, aggressive IP lawyers hunting $10 bootleggers, and aging classic-rock purists; furious when reminded where his riffs came from.",
+      "how_to_run": "Run him as a bitter manor lord who hoards ancient cultural artifacts he didn't create and sics ruthless magistrates on destitute locals over petty coin."
+    },
+    {
+      "id": "ted-nugent",
+      "name": "Ted Nugent",
+      "label": "Ted Nugent — Draft-Dodging 'Motor City' Loudmouth, Poaching Braggart & Unhinged Tirade Machine",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Hard Rock Guitarist / Professional Provocateur",
+      "aliases": [
+        "the nuge",
+        "uncle ted"
+      ],
+      "who_they_are": "Camouflage-clad guitar screamer who cosplays as the ultimate hyper-patriot tough guy despite notoriously repulsive stories about dodging the Vietnam draft and grotesque lyrics about underage girls.",
+      "pos_reputation": "Boasted in interviews about avoiding the draft through filthy personal hygiene stunts (later claiming he made it up), pleaded guilty to wildlife poaching violations in Alaska, wrote 'Jailbait,' and spews venomous, violent rhetoric at anyone outside his compound.",
+      "voice_and_mannerisms": "Vein-bulging, spit-flying campfire roar ('Listen up, punk, out here in the wild I make the rules!'), strumming ear-splitting feedback chords between every sentence.",
+      "entourage_and_leverage": "Private hunting-ranch guides, armed compound sycophants, and shock-media bookers; all bluster evaporates when faced with real, disciplined military danger he can't out-shout.",
+      "how_to_run": "Use him as a loudmouthed frontier warlord or hunting-reserve poacher who talks apocalyptic bravado until actual danger arrives, then scrambles for the nearest exit."
+    },
+    {
+      "id": "kid-rock",
+      "name": "Kid Rock",
+      "label": "Kid Rock — Rich-Kid Trailer-Park Cosplayer, Beer-Can Tantrum Shooter & Bar-Brawl Tourist",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rap-Rock Musician / Honky-Tonk Bar Owner",
+      "aliases": [
+        "robert ritchie"
+      ],
+      "who_they_are": "Grew up on a sprawling six-acre Michigan estate with an apple orchard, horse stables, and tennis court while spending thirty years cosplaying as a dirt-poor trailer-park outlaw.",
+      "pos_reputation": "Fires assault rifles poorly at beer cases on video before quietly continuing to sell the exact same beer in his Nashville bar weeks later, hurls slurs onstage, gets arrested in Waffle House and strip-club scuffles, and storms off small stages when crowds don't clap on beat.",
+      "voice_and_mannerisms": "Gravelly faux-Southern bark learned in suburban Detroit ('Bawitdaba, buddy — don't tell me how working folks live, pass me a cold one from my private jet!'), adjusting a felt fedora over greasy locks.",
+      "entourage_and_leverage": "Rowdy Broadway bar bouncers, country-club buddies in distressed denim, and trust-fund safety nets; loses his mind when someone brings up his childhood horse stables or when audiences don't clap.",
+      "how_to_run": "Run him as a phony 'man of the people' saloon boss whose populist outlaw act hides inherited wealth, terrible marksmanship, and fragile vanity."
+    },
+    {
+      "id": "marilyn-manson",
+      "name": "Marilyn Manson",
+      "label": "Marilyn Manson — Aging Shock-Goth Bully, Soundproof 'Bad Girls Room' Creeper & Edge-Lord Tyrant",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Industrial Shock-Rock Singer",
+      "aliases": [
+        "brian warner"
+      ],
+      "who_they_are": "Greasepaint shock-rocker whose 'satirical theatricality' turned out to be the exact cover story for decades of alleged sadistic abuse, Nazi-memorabilia hoarding, and bandmate mistreatment.",
+      "pos_reputation": "Bragged in his own memoir and interviews about a soundproof glass 'Bad Girls Room' lockbox, pelted bandmates with heavy stage gear and withheld pay, collected extremist relics, and hid behind 'it's performance art' whenever horrific allegations piled up.",
+      "voice_and_mannerisms": "Slurred, raspy vocal-fry drawl trying desperately to sound menacing at 2 p.m. ('People fear what they don't understand… fetch my absinthe'), smeared eyeliner, heavy silver rings.",
+      "entourage_and_leverage": "Blacked-out apartment handlers, defamation lawyers, and dwindling goth-club hangers-on; deeply pathetic in daylight when nobody is shocked by his edgy non-sequiturs.",
+      "how_to_run": "Perfect for horror/noir occult scenes: a washed-up shock-cultist whose theatrical dungeon hides genuine petty cruelty and abusive traps rather than real dark grandeur."
+    },
+    {
+      "id": "axl-rose",
+      "name": "Axl Rose",
+      "label": "Axl Rose — Riot-Starting Prima Donna, Four-Hour-Late Tyrant & Band-Hijacking Control Freak",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Hard Rock Frontman",
+      "aliases": [
+        "w. axl rose",
+        "bill bailey"
+      ],
+      "who_they_are": "Screeching hard-rock frontman who blew up one of history's biggest bands at its peak by forcing bandmates to sign over the name rights minutes before taking the stage.",
+      "pos_reputation": "Triggered the infamous Riverport Riot by diving into the crowd over a camera and storming off, routinely kept stadiums waiting until 1 a.m., blew $13 million and fourteen years tinkering on a single album, and burned through dozens of hired musicians.",
+      "voice_and_mannerisms": "Pacing serpentine hiss that rockets into a glass-shattering screech ('Give me that camera! Thanks to the lame-ass security, I'm going home!'), bandana-wrapped, vanishing into a limo mid-crisis.",
+      "entourage_and_leverage": "Yes-man road managers, psychic advisors deciding whether the aura of a city is 'safe' to play, and contract lawyers; bolts instantly if someone takes an unauthorized photo or rushes him.",
+      "how_to_run": "Use him as an impossibly volatile mercenary captain or star witness who demands legal ownership of the party's ship before lifting a finger and triggers a citywide riot if annoyed."
+    },
+    {
+      "id": "lars-ulrich",
+      "name": "Lars Ulrich",
+      "label": "Lars Ulrich — Napster-Suing Millionaire Snob, Off-Beat Control Freak & Fine-Art Gatekeeper",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Heavy Metal Drummer / Band Co-CEO",
+      "aliases": [
+        "lars"
+      ],
+      "who_they_are": "Thrash-metal mogul who marched onto Capitol Hill with boxes of fan usernames to sue broke college kids while sitting on mansions full of multi-million-dollar Basquiats.",
+      "pos_reputation": "Became the global face of millionaire anti-fan litigation during the Napster war, famously mixed his rival/new bassist's tracks down to inaudible silence on '...And Justice for All,' and runs band rehearsals alongside a $40,000-a-month corporate psychotherapist.",
+      "voice_and_mannerisms": "Fast, mouth-full Danish-Californian corporate lecture while chewing a toothpick ('Look, spiritually, creatively, from a brand-ecosystem standpoint, that riff belongs to me, man!').",
+      "entourage_and_leverage": "Music-industry IP hawks, fine-art dealers, and corporate band therapists; fumes uncontrollably if anyone shares information for free or critiques his tempo.",
+      "how_to_run": "Run him as a litigious guild treasurer who tracks down and banishes every citizen who copied a scroll without paying him royalties, while muting his own allies' contributions."
+    },
+    {
+      "id": "bono",
+      "name": "Bono",
+      "label": "Bono — Tax-Sheltered Saint, Non-Consensual iTunes Invader & Davos Private-Jet Humanitarian",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Arena Rock Frontman / Global NGO Celebrity",
+      "aliases": [
+        "paul hewson"
+      ],
+      "who_they_are": "Tinted-glasses rock messiah who lectures world leaders about poverty Relief while routing U2's massive publishing fortune through low-tax Dutch corporate shelters.",
+      "pos_reputation": "Forced U2's album automatically onto 500 million strangers' iPhones without consent, reportedly flew a forgotten hat across Europe in a first-class plane seat, hobnobs with billionaires and warhawks at Davos, and turns every disaster into a self-aggrandizing sermon.",
+      "voice_and_mannerisms": "Breathless Dublin stadium preacher cadence, arms flung wide in rose-tinted wraparounds ('We can heal this broken world TONIGHT — right after my holding company clears Amsterdam!').",
+      "entourage_and_leverage": "Davos billionaires, NGO publicists, Apple executives, and tax-structuring accountants; profoundly rattled when locals point out he doesn't pay taxes at home or ask him to delete his music from their gear.",
+      "how_to_run": "Deploy him as a sanctimonious diplomatic envoy who forces unwanted 'gifts' into every citizen's inventory, hoards tax-free gold offshore, and hijacks the party's heroism for a charity speech."
+    },
+    {
+      "id": "sting",
+      "name": "Sting",
+      "label": "Sting — Pretentious Tantric Aristocrat, Bandmate Steamroller & Tuscan-Castle Environmentalist",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Rock Musician / Lute-Playing Estate Lord",
+      "aliases": [
+        "gordon sumner"
+      ],
+      "who_they_are": "Ex-schoolteacher rock star who morphed into an insufferably smug English manor lord lecturing mortals on spirituality, tantric stamina, and rainforests from sprawling Italian and Wiltshire estates.",
+      "pos_reputation": "Ran The Police as a suffocating ego dictatorship, pocketed staggering royalties every day whenever anyone sampled 'Every Breath You Take,' bragged endlessly for years about seven-hour tantric marathons before admitting he exaggerated, and sells high-markup estate wine from a 900-acre villa.",
+      "voice_and_mannerisms": "Crisp, nose-in-the-air aristocratic purr while tuning an archaic lute ('One finds ordinary urgency rather bourgeois… breathe from the chakra before addressing me').",
+      "entourage_and_leverage": "Estate sommeliers, yoga gurus, publishing-royalty solicitors, and private forestry wardens; visibly twitches if treated as a regular pop singer rather than a Renaissance polymath.",
+      "how_to_run": "Run him as a pompous noble patron in a vineyard castle who makes the PCs endure pretentious riddles and tantric lectures before handing over a single clue — then bills them royalties."
+    },
+    {
+      "id": "john-mayer",
+      "name": "John Mayer",
+      "label": "John Mayer — 'Playboy Interview' Oversharer, Narcissistic Ex-Collector & Fake-Humble Watch Snob",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Blues-Pop Guitarist / Luxury Watch Collector",
+      "aliases": [
+        "mayer"
+      ],
+      "who_they_are": "Virtuoso guitar technician whose slick sensitivity routine repeatedly collapsed under catastrophic, unfiltered ego interviews about famous ex-girlfriends and offensive analogies.",
+      "pos_reputation": "Gave two of the most notoriously gross, self-sabotaging magazine interviews of the 21st century ('sexual napalm' bragging about Jessica Simpson, repulsive racial remarks in Playboy), played ruthless mind games documented by multiple famous exes, then retreated to Montana to collect $500,000 Audemars Piguet watches in faux-monastic humility.",
+      "voice_and_mannerisms": "Soft, breathy faux-therapist murmur ('Look, my ego used to be a monster, I've done the work… anyway, notice the tourbillon on this one-of-one timepiece?'), making exaggerated guitar-solo faces.",
+      "entourage_and_leverage": "Haute-horology dealers, boutique amp techs, and rehabilitative PR consultants; effortlessly baited into bragging if someone questions his prowess or ignores his watch.",
+      "how_to_run": "Use him as a smooth-talking bard/socialite who feigns enlightened self-awareness for five minutes before cruelly gossiping about past conquests and flexing obscene luxury trinkets."
+    },
+    {
+      "id": "adam-levine",
+      "name": "Adam Levine",
+      "label": "Adam Levine — Soulless Pop Sellout, 'That Body of Yours Is Absurd' DM Creep & Tattooed Narcissist",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Pop-Rock Frontman / TV Talent Judge",
+      "aliases": [
+        "maroon 5",
+        "levine"
+      ],
+      "who_they_are": "Walking midlife-crisis torso covered in clip-art tattoos who drained every ounce of rock band identity out of Maroon 5 to chase grocery-store Muzak checks and Instagram model DMs.",
+      "pos_reputation": "Exposed sending laughable, cringeworthy DMs to models behind his pregnant wife's back — including asking a mistress if he could name his unborn baby after her and typing 'Holy f*** that body of yours is absurd' — alongside stories of aloof, dismissive behavior toward fans (‘I don't give autographs’).",
+      "voice_and_mannerisms": "Nasal falsetto whine shifting into cocky gym-bro whisper ('Bro, I may need to see the booty… wait, delete this scroll immediately'), pulling his shirt off for zero narrative reason.",
+      "entourage_and_leverage": "TV network handlers, crisis PR statements claiming he 'crossed a line but didn't affair,' and session hitmakers; panics catastrophically if his private messages are read aloud.",
+      "how_to_run": "Run him as a vain guild celebrity whose intercepted love-letters/DMs are comically humiliating blackmail fodder that he will pay anything to keep from his spouse and sponsors."
+    },
+    {
+      "id": "robin-thicke",
+      "name": "Robin Thicke",
+      "label": "Robin Thicke — 'Blurred Lines' Sleazeball, Copyright-Losing Plagiarist & Desperate Public Groveler",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "R&B-Pop Singer",
+      "aliases": [
+        "thicke"
+      ],
+      "who_they_are": "Nepo-baby crooner who rode one ubiquitous sleazy summer single to peak arrogance before imploding in plagiarism court depositions and humiliating breakup albums.",
+      "pos_reputation": "Admitted under oath during the Marvin Gaye copyright lawsuit that he was high on Vicodin and alcohol during studio sessions and barely wrote the song he took credit for, posed for handsy backstage tabloid photos that tanked his marriage, then released an entire stalking-adjacent album ('Paula') begging his ex back onstage while the world cringed.",
+      "voice_and_mannerisms": "Greasy lounge-singer wink in a striped suit ('Heyyy, you know you want it — wait, tell my lawyer Marvin's estate can't prove a vibe!'), sweating profusely under spotlights.",
+      "entourage_and_leverage": "Celebrity-dad connections, panicked entertainment lawyers, and ghost-producers who actually built the track; crumbles under basic cross-examination.",
+      "how_to_run": "Use him as a sleazy socialite fraud taking credit for stolen masterworks who immediately confesses everything under oath while blaming potions and begging an ex to forgive him."
+    },
+    {
+      "id": "katy-perry",
+      "name": "Katy Perry",
+      "label": "Katy Perry — Nun-Suing Mansion Buyer, Tone-Deaf Pop Opportunist & Out-of-Touch Comeback Machine",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Pop Superstar / TV Judge",
+      "aliases": [
+        "katheryn hudson",
+        "katy"
+      ],
+      "who_they_are": "Candy-coated pop maximalist whose bubbly 'firework' positivity collides with cutthroat real-estate litigation against elderly nuns and jaw-droppingly tone-deaf PR stunts.",
+      "pos_reputation": "Locked into a brutal multi-year court war to buy a sprawling Los Angeles hilltop convent against the wishes of elderly sisters (one of whom collapsed and died in court pleading 'Katy Perry, please stop'), endorsed billionaire-backed politicians while preaching progressive pop, and reunited with controversial producer Dr. Luke for a 'feminist empowerment' single.",
+      "voice_and_mannerisms": "Loud, camp cartoon enthusiasm ('OMG you guys, slay, girl power! Now sign the eviction deed on the abbey, sisters!'), winking exaggeratedly while guards change the locks.",
+      "entourage_and_leverage": "Real-estate litigators, mega-church-to-Hollywood managers, and nostalgia-pop publicists; completely blind to irony or optics until the crowd boos.",
+      "how_to_run": "Run her as a cheerful, pastel-armored aristocrat trying to seize a sacred monastery or community sanctuary for a luxury summer villa while singing empowerment anthems."
+    },
+    {
+      "id": "taylor-swift",
+      "name": "Taylor Swift",
+      "label": "Taylor Swift — Private-Jet Carbon Empress, Chart-Blocking Variant Mogul & Perpetual Victim Billionaire",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Billionaire Pop Megastar",
+      "aliases": [
+        "swift",
+        "tay",
+        "t-swift"
+      ],
+      "who_they_are": "Relatability-industrial-complex billionaire who markets herself as a scrappy, wronged underdog diary-writer while operating the most ruthless corporate monopoly in modern pop.",
+      "pos_reputation": "Logs staggering short-hop private-jet carbon emissions (and sends legal cease-and-desist threats to college students tracking public flight data), drops dozens of strategic digital/vinyl micro-variants precisely timed to block rival female artists from #1, and weaponizes Easter-egg lyrics knowing millions of 'Swifties' will swarm targets.",
+      "voice_and_mannerisms": "Gasp-hand-over-mouth rehearsed shock ('Wait — little old ME?! You guys, they're trying to silence women in business!'), smiling sweetly while her legal team files three trademarks and refuels Jet #2.",
+      "entourage_and_leverage": "13 Management corporate fortress, trademark & aviation lawyers, stadium-economy leverage over entire mayors, and a 100-million-strong parasocial army; fiercely protective of chart streaks and underdog framing.",
+      "how_to_run": "Portray her as a guild billionaire whose every minor grudge becomes a realm-wide ballad crusade, blocking competitors' shipments with last-minute 'deluxe editions' and flying dragons across town to grab coffee."
+    },
+    {
+      "id": "rihanna",
+      "name": "Rihanna",
+      "label": "Rihanna — Predatory Subscription-Fine Billionaire, Sweatshop Lingerie Mogul & Cyber-Clapback Bully",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Billionaire Pop Icon / Beauty & Lingerie CEO",
+      "aliases": [
+        "robyn fenty",
+        "rih",
+        "badgalriri"
+      ],
+      "who_they_are": "Effortlessly cool fashion-and-beauty billionaire who quit making albums after discovering she could extract billions more from auto-renewing VIP lingerie memberships and fast-fashion supply chains.",
+      "pos_reputation": "Savage X Fenty paid millions to settle consumer-protection cases over deceptive auto-billing 'VIP credits' and scored abysmally on ethical supply-chain audits (worse than Shein in major labor-transparency rankings), previously cyberbullied a teenage fan's prom outfit, and performs multi-million-dollar private sets for oligarch weddings while fans beg for music.",
+      "voice_and_mannerisms": "Unbothered Barbadian side-eye over a wine glass she walked out of a restaurant still holding ('Good luck booking that stage you speak of… your card just got billed $49.95 again, babe').",
+      "entourage_and_leverage": "LVMH luxury conglomerates, corporate e-commerce dark-pattern designers, and an untouchable 'bad gal' halo; shrugs off criticism with icy contempt unless regulators freeze her accounts.",
+      "how_to_run": "Run her as a glamorous merchant-empress who hasn't practiced her original craft in years because her recurring-fee guild contracts drain every citizen's coin purse on the first of the month."
+    },
+    {
+      "id": "jared-leto",
+      "name": "Jared Leto",
+      "label": "Jared Leto — Private-Island Cult Leader, Dead-Rat 'Method' Menace & Ageless Messiah Narcissist",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Oscar-Winning Actor / Rock Frontman & Island Guru",
+      "aliases": [
+        "leto",
+        "mars island"
+      ],
+      "who_they_are": "Flowing-robed actor-musician who literally charges devotees thousands of dollars to wear white linen on a Croatian island and call him a prophet while terrorizing film casts in the name of 'Method acting.'",
+      "pos_reputation": "Sent disgusting 'gifts' (live rats, bullets, grotesque props) to Suicide Squad co-stars, had assistants wheel him to the bathroom on crutches to stay 'in character' on Morbius (slowing production to a crawl), and runs 'Mars Island' retreats openly marketed with cult imagery ('Yes, this is a cult').",
+      "voice_and_mannerisms": "Unblinking ice-blue stare beneath waist-length hair and white robes, whispering cosmic platitudes two inches from someone's face ('Do you feel the echelon vibrating… also, hold my crutches while I use the restroom').",
+      "entourage_and_leverage": "White-robed 'Echelon' disciples paying $6,500 per cot, patient film crews signing NDAs, and luxury Gucci handlers; completely ridiculous yet unsettlingly intense when his profundity is laughed at.",
+      "how_to_run": "Drop him straight into any game as a literal island cult leader or Method thespian who mails cursed vermin to coworkers and makes retainers carry him across hallways for 'art.'"
+    },
+    {
+      "id": "courtney-love",
+      "name": "Courtney Love",
+      "label": "Courtney Love — Scorched-Earth Grunge Tornado, Defamation Lawsuit Magnet & Backstage Chaos Agent",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Grunge Frontwoman / Perpetual Feud Engine",
+      "aliases": [
+        "courtney",
+        "hole"
+      ],
+      "who_they_are": "Raw nerve of '90s alt-rock whose brilliant snarl has spent three decades colliding with scorched-earth feuds, courtroom meltdowns, unpaid bills, and bridge-burning accusations.",
+      "pos_reputation": "Pioneered the landmark Twitter defamation lawsuit era ('Twibel') by libeling designers and lawyers online, brawled onstage and backstage with journalists and peers, feuded bitterly over Nirvana's catalog and estate for decades, and blurts incendiary industry secrets on red carpets.",
+      "voice_and_mannerisms": "Hoarse, cigarette-cured rasp spilling half-genius, half-unhinged gossip at 100 mph ('Listen to me, darling, EVERYONE at that agency knows — hold my tiara, I'm suing all of them!').",
+      "entourage_and_leverage": "Revolving door of probate lawyers, exhausted publicists trying to snatch microphones away, and alt-rock notoriety; dangerously unpredictable because she actually WILL shout real elite secrets in public.",
+      "how_to_run": "Use her as a chaotic informant/rival who hands the PCs one devastatingly real secret wrapped inside three libelous feuds, while starting a brawl in the middle of the gala."
+    },
+    {
+      "id": "roger-waters",
+      "name": "Roger Waters",
+      "label": "Roger Waters — Megalomaniacal Concept-Album Dictator, Former-Bandmate Hater & Self-Important Lecturer",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Prog-Rock Bassist / Concept-Show Autocrat",
+      "aliases": [
+        "waters"
+      ],
+      "who_they_are": "Pink Floyd lyricist who genuinely believes he alone invented music, politics, and empathy — and spent forty years suing and belittling the bandmates who actually sang and played the solos.",
+      "pos_reputation": "Tried to legally dissolve Pink Floyd when he left because he assumed they couldn't exist without him, re-recorded 'Dark Side of the Moon' solo while stripping out David Gilmour's iconic guitar solos in favor of his own gravelly spoken-word poetry, and lectures stunned stadium crowds for twenty minutes straight.",
+      "voice_and_mannerisms": "Stern, towering English schoolmaster sneer ('Quiet in the stalls! If you came here for guitar solos instead of my forty-minute monologue, piss off to the bar!').",
+      "entourage_and_leverage": "Giant inflatable pigs, stadium projection crews, and litigious music-rights solicitors; flies into cold aristocratic rage at the mention of former partners succeeding without him.",
+      "how_to_run": "Run him as an insufferable grand architect who erased his co-creators' names from a monument, replaces vital defenses with spoken-word plaques, and lectures the PCs mid-ambush."
+    },
+    {
+      "id": "billy-corgan",
+      "name": "Billy Corgan",
+      "label": "Billy Corgan — Joyless Alt-Rock Control Freak, Bandmate Part-Eraser & Bitter Legacy Obsessive",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Alt-Rock Frontman / Pro-Wrestling Promoter",
+      "aliases": [
+        "william patrick corgan",
+        "smashing pumpkins"
+      ],
+      "who_they_are": "Alt-rock perfectionist who famously re-recorded his own bandmates' guitar and bass parts himself after they went home from the studio, then wondered why everyone quit.",
+      "pos_reputation": "Treated original bandmates like session Temps on classic albums, rants on conspiracy podcasts and wrestling shows about how history owes him deeper reverence, bans fans from shouting old hits when he wants to play three-hour synth Concept suites, and nursing decades-old grudges against every '90s peer.",
+      "voice_and_mannerisms": "Sharp, nasal Chicago sneer ('Nobody wants to admit I wrote that entire movement before Seattle copied my pedals'), arms crossed in a floor-length black skirt-coat.",
+      "entourage_and_leverage": "Hired-gun touring musicians on strict contracts, indie wrestling ring crews, and vintage-synth warehouses; deeply thin-skinned whenever someone praises a rival band.",
+      "how_to_run": "Make him a brilliant but tyrannical artificer or maestro who secretly overwrites his apprentices' work at night so he never has to share credit or loot."
+    },
+    {
+      "id": "grimes",
+      "name": "Grimes",
+      "label": "Grimes — Technocrat Fairy Cosplayer, Cyber-Feudalism Apologist & Disastrous DJ Set Chaos Pixie",
+      "group": "Musicians, Pop Stars, Rappers & Moguls",
+      "category": "Synth-Pop Producer / Tech-Billionaire Orbit Eccentric",
+      "aliases": [
+        "claire boucher",
+        "c"
+      ],
+      "who_they_are": "DIY indie-synth darling who rebranded from anti-imperialist art student into an AI-accelerationist space-elf lecturing workers about techno-feudalism from billionaire compounds.",
+      "pos_reputation": "Scrubbed 'anti-imperialist' from her bio once inside Silicon Valley billionaire circles, proposed bizarre AI-communism manifestos while caught in messy custody and real-estate sagas, and delivered a famously catastrophic Coachella DJ set where every track played at double-speed while she screamed math excuses into the mic.",
+      "voice_and_mannerisms": "Lisping, hyper-online sci-fi pixie ramble ('Wait, like, anthropologically, the basilisk wants us to vibe — sorry, Rekordbox is doing non-Euclidean math right now! Ahhhh!'), waving a prop sword.",
+      "entourage_and_leverage": "Silicon Valley accelerationist Reply-guys, AI startup PR handlers, and malfunctioning holographic rigs; panics whenever asked to operate manual equipment without an engineer.",
+      "how_to_run": "Perfect for cyberpunk/sci-fi/modern games: an eccentric corporate-court technomancer whose grand AI ritual immediately glitches to 2x speed while she blames 'bad math.'"
+    },
+    {
+      "id": "tom-cruise",
+      "name": "Tom Cruise",
+      "label": "Tom Cruise — Unblinking Scientology Megastar, Couch-Jumping Zealot & Compound Poster Boy",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Blockbuster Action Star / Scientology VIP",
+      "aliases": [
+        "cruise",
+        "maverick"
+      ],
+      "who_they_are": "Relentless stunt-performing movie titan whose megawatt grin serves as the gleaming public billboard for a litigious, authoritarian high-control organization.",
+      "pos_reputation": "Became the supreme celebrity figurehead of Scientology while Sea Org laborers reportedly worked on his custom motorcycles and hangars for pennies, lectured postpartum mothers like Brooke Shields against psychiatry ('You don't know the history of psychiatry, Matt, I do!'), and explodes in terrifyingly intense, vein-popping tirades when crew breach his rules.",
+      "voice_and_mannerisms": "Laser-locked unblinking eye contact, explosive laugh that stops one millisecond too sharply, chopping the air with both hands ('What do you NEED right now for us to WIN?! Don't be glib!').",
+      "entourage_and_leverage": "Church handlers, private hangar fleet, studio heads terrified of losing his box-office draw, and surveillance PIs; goes ice-cold if anyone asks about missing inner-circle figures or psychiatry.",
+      "how_to_run": "Run him as a hyper-competent, unnervingly intense champion of a secretive high-control order who smiles blindingly while fanatical handlers scrub every trace of dissent behind him."
+    },
+    {
+      "id": "will-smith",
+      "name": "Will Smith",
+      "label": "Will Smith — 'Keep My Wife's Name' Oscar Slapper, Toxic-Positivity Brand Dad & Over-Shared Embarrassment",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Blockbuster Star",
+      "aliases": [
+        "fresh prince",
+        "big willie",
+        "smith"
+      ],
+      "who_they_are": "Three-decade family-friendly blockbuster king whose meticulously polished Mr. Positivity brand detonated live on global television with a single open-handed slap.",
+      "pos_reputation": "Marched onstage at the Oscars to slap presenter Chris Rock across the face, screamed profanities from his front-row tux, danced at the vanity afterparty holding his statue, and spent years forcing his exhausted family and the public through cringeworthy oversharing memoirs and 'entanglement' roundtables.",
+      "voice_and_mannerisms": "Booming 'Ha-HA!' blockbuster grin shifting abruptly into teary, trembling-lip melodrama ('Love will make you do crazy things… I am a vessel for protection!'), followed by an unsolicited rap verse.",
+      "entourage_and_leverage": "Westbrook brand managers, spiritual life-coaches, and studio crisis consultants; snaps violently if someone cracks a mild joke at his household's expense while cameras roll.",
+      "how_to_run": "Use him as a beloved guild champion cracking under domestic humiliation who physically assaults a court jester mid-banquet, then weeps through a twenty-minute speech demanding a standing ovation."
+    },
+    {
+      "id": "jada-pinkett-smith",
+      "name": "Jada Pinkett Smith",
+      "label": "Jada Pinkett Smith — 'Red Table' Emotional Torturer, 'Entanglement' Spin Doctor & Tupac-Mythologizing Narcissist",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actress / Talk-Table Host",
+      "aliases": [
+        "jada",
+        "jada pinkett"
+      ],
+      "who_they_are": "Self-styled 'healing guru' who turned publicly humiliating her own husband on livestreamed roundtables and retroactively centering herself in Tupac Shakur's biography into a cottage industry.",
+      "pos_reputation": "coined 'an entanglement' on camera while staring down her visibly broken husband over an affair with her son's troubled younger friend, dropped endless unsolicited memoir bombshells claiming secret multi-year separations right after Will ruined his career defending her, and invokes Tupac in nearly every interview.",
+      "voice_and_mannerisms": "Serene, clinical pseudo-therapist cadence with a faint, knowing smirk ('Let's bring that to the table and unpack YOUR accountability in my entanglement'), rolling her eyes subtly when others react.",
+      "entourage_and_leverage": "Roundtable production crew, memoir publicists, and holistic gurus; infuriated if someone refuses to sit at her 'healing table' or points out she started the drama.",
+      "how_to_run": "Run her as an aristocratic salon hostess who lures NPCs and PCs into 'truth circles' solely to humiliate her own allies and rewrite history with herself as the tragic muse."
+    },
+    {
+      "id": "kevin-spacey",
+      "name": "Kevin Spacey",
+      "label": "Kevin Spacey — 'Let Me Be Frank' Creepy Monologist, Predatory Old Vic Autocrat & Smug Accountability Dodger",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Disgraced Oscar-Winning Actor",
+      "aliases": [
+        "spacey",
+        "frank underwood"
+      ],
+      "who_they_are": "Two-time Oscar winner who spent decades using theatrical prestige and powerful artistic directorships to shield rampant predatory behavior before posting skin-crawling Christmas videos in character as a fictional murderer.",
+      "pos_reputation": "Accused by dozens of young actors, crew members, and Old Vic staffers of aggressive groping and predatory power plays, tried to deflect the very first allegation with a universally reviled press release, and released bizarre fireplace YouTube monologues implying critics wouldn't 'pay the price' politely.",
+      "voice_and_mannerisms": "Silky, theatrical Southern-or-Mid-Atlantic purr leaning uncomfortably close ('Now… let me be Frank with you. Surely we're all adults in the theatre?'), arched eyebrow, cold dead stare.",
+      "entourage_and_leverage": "Defense barristers, dwindling royal/aristocratic apologists, and theatrical donors; relies entirely on intimidation and status until witnesses compare notes publicly.",
+      "how_to_run": "Cast him as a corrupt court patron or grand theatre director who speaks in veiled fourth-wall threats and assumes his artistic genius puts him above every law."
+    },
+    {
+      "id": "armie-hammer",
+      "name": "Armie Hammer",
+      "label": "Armie Hammer — Old-Money Trust-Fund Creep, Cannibal-Fantasy DM Oversharer & Timeshare Exile",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Disgraced Actor / Oil-Dynasty Scion",
+      "aliases": [
+        "armand hammer",
+        "hammer"
+      ],
+      "who_they_are": "Six-foot-five golden-retriever Hollywood scion of the Occidental Petroleum fortune whose wholesome leading-man career evaporated under horrific abuse allegations and leaked cannibalism DMs.",
+      "pos_reputation": "Exposed sending unhinged, graphic voice notes and messages declaring 'I am 100% a cannibal' and fantasizing about eating ribs and hearts, alongside disturbing coercion and branding allegations from ex-partners, before retreating to the Cayman Islands and hosting a self-mocking podcast.",
+      "voice_and_mannerisms": "Booming, privileged boarding-school baritone chuckling way too casually about deeply disturbing impulses ('Haha, crazy right? Anyway, let me tie that knot for you').",
+      "entourage_and_leverage": "Old-money family trusts (when not cut off), crisis rehab publicists, and luxury resort connections; collapses instantly if his private messages are exposed to polite society.",
+      "how_to_run": "Ideal for gothic/modern horror or noir: a handsome, wealthy aristocrat whose charming dinner invitations conceal grotesque, unhinged appetites."
+    },
+    {
+      "id": "ezra-miller",
+      "name": "Ezra Miller",
+      "label": "Ezra Miller — Multi-State Chaos Fugitive, Hawaiian Karaoke-Bar Menace & Cult-Ranch Flashpoint",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Troubled Blockbuster Actor",
+      "aliases": [
+        "ezra"
+      ],
+      "who_they_are": "Studio tentpole star who went on a jaw-dropping multi-country crime-and-chaos bender across Iceland, Hawaii, and Vermont while Warner Bros. desperately tried to release a $200 million superhero movie.",
+      "pos_reputation": "Choked a fan outside an Icelandic bar on video, racked up Hawaii arrests for snatching a woman's karaoke mic while screaming at 'Shallow' and hurling chairs, broke into a Vermont neighbor's pantry for liquor bottles, and ran an armed Vermont farmstead accused of harboring vulnerable followers.",
+      "voice_and_mannerisms": "Darting, theatrical, grandiosely verbose proclamations ('Do you know what dimension of cosmic jurisprudence you are violating by singing Lady Gaga right now?!'), sudden lunging movements.",
+      "entourage_and_leverage": "Panicked studio crisis-fixers sweeping mess after mess under NDA rugs and secluded rural compounds; completely erratic when challenged over trivial annoyances.",
+      "how_to_run": "Run them as a high-powered fugitive wildcard tearing across multiple towns in a wake of bizarre tavern brawls, stolen bottles, and grandiose cosmic rants while powerful guild backers beg the PCs to contain the PR fallout."
+    },
+    {
+      "id": "amber-heard",
+      "name": "Amber Heard",
+      "label": "Amber Heard — 'Pledged vs. Donated' Courtroom Dramatist, Tabloid-Tipping Provocateur & Toxic Penthouse Combatant",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actress",
+      "aliases": [
+        "heard"
+      ],
+      "who_they_are": "Hollywood actress whose televised defamation trial became a global spectacle of scorched-earth relationship warfare, contradicted testimony, and baffling semantic gymnastics.",
+      "pos_reputation": "Insisted straight-faced under cross-examination that 'I use pledge and donate synonymously' when caught having not paid promised millions to a children's hospital, alerted TMZ paparazzi to exact courthouse angles, and traded horrific audio-recorded mutual abuse ('Tell the world, Johnny, see who believes you').",
+      "voice_and_mannerisms": "Chin tilted high, staring directly at the jury/audience rather than the speaker ('I PLEDGED the gold — pledge and pay mean the exact same thing!'), dramatic pauses for portraits.",
+      "entourage_and_leverage": "Tabloid photographers tipped off in advance, penthouse freeloader entourage, and PR spin teams; undone by her own recorded audio and accounting ledgers.",
+      "how_to_run": "Use her as a glamorous noble litigant who claims credit for massive charitable endowments she never actually paid while tipping off town criers to ambush rivals."
+    },
+    {
+      "id": "johnny-depp",
+      "name": "Johnny Depp",
+      "label": "Johnny Depp — $30,000-a-Month Wine-Bill Chaos Pirate, Late-to-Set Earpiece Mumble-Star & Vile-Text Tantrum Artist",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor / Wannabe Rock Guitarist",
+      "aliases": [
+        "depp",
+        "jack sparrow"
+      ],
+      "who_they_are": "Once-daring character actor who pickled himself into a scarf-draped caricature showing up hours late to film sets with lines fed into an earpiece while burning millions on wine and lawsuits.",
+      "pos_reputation": "Trashed hotel suites since the '90s, allegedly punched a location manager on set when told time was up, sent grotesquely violent, unhinged texts about drowning/burning his ex-wife to Paul Bettany, bankrupted a $650 million fortune on islands and $30,000 monthly wine bills while suing his own managers, and mumbles incoherently through late-career roles.",
+      "voice_and_mannerisms": "Slurred, faux-Keith-Richards pirate mutter buried under seventeen scarves, fedoras, and skull rings ('Mmm… savvy, mate… fetch another vintage Bordeaux and tell the crew I'll emerge at dusk').",
+      "entourage_and_leverage": "Paid-salary yes-men bodyguards who laugh at every mumble, line-reading audio techs, and rock-star buddies letting him strum rhythm guitar; useless before 4 p.m. and furious if cut off from wine.",
+      "how_to_run": "Run him as a decadent, heavily ringed pirate-lord or faded maestro bankrupting an island estate who forces aides to whisper dialogue into an ear-horn and trashes rooms at dawn."
+    },
+    {
+      "id": "alec-baldwin",
+      "name": "Alec Baldwin",
+      "label": "Alec Baldwin — Hair-Trigger Street-Brawler, Voicemail Screamer & Negligent Producer Blame-Shifter",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor-Producer",
+      "aliases": [
+        "baldwin"
+      ],
+      "who_they_are": "Velvet-voiced prestige ham whose thin skin has produced thirty years of sidewalk paparazzi scuffles, airline ejections, cruel family voicemails, and corner-cutting producer arrogance.",
+      "pos_reputation": "Infamously called his 11-year-old daughter a 'rude, thoughtless little pig' on leaked voicemail, got kicked off a flight for refusing to stop playing Words With Friends on his phone, brawled over Manhattan parking spots, defended his wife's decades-long fake Spanish accent grift ('Hilaria from Boston'), and insisted 'I didn't pull the trigger' and felt zero guilt as lead producer/star after the fatal Rust set shooting.",
+      "voice_and_mannerisms": "Whispery NPR-host gravel whispering nose-to-nose through pursed lips before exploding into red-faced bellowing ('Excuse me — EXCUSE ME — get out of my way before I straighten you out!'), running a hand through his hair.",
+      "entourage_and_leverage": "Manhattan society fixers, reality-TV camera crews, and defense attorneys; physically incapable of letting a stranger have the last word over a parking space.",
+      "how_to_run": "Cast him as a pompous noble producer whose corner-cutting causes a catastrophe he blames entirely on low-paid hirelings while picking fistfights over carriage-parking spots."
+    },
+    {
+      "id": "mel-gibson",
+      "name": "Mel Gibson",
+      "label": "Mel Gibson — Unhinged Roadside Bigot, Screaming Voicemail Maniac & Self-Righteous Martyr Director",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actor-Director",
+      "aliases": [
+        "gibson",
+        "mad max"
+      ],
+      "who_they_are": "Blockbuster star-director whose pious cinematic martyrdoms contrast with some of the most shockingly hateful, vein-rupturing drunken and domestic tirades ever caught on tape.",
+      "pos_reputation": "Launched into a notorious antisemitic rant ('sugar tits' included) during a Malibu DUI arrest, followed by leaked phone recordings screaming breathless, violent, racist, panting threats at the mother of his child ('You should just smile and blow me!'), yet got welcomed right back to Oscar standing ovations.",
+      "voice_and_mannerisms": "Panting, hyperventilating, teeth-clenched snarl over the phone ('Do you have ANY idea who you're pushing right now?! Breathe! BREATHE!'), wild-eyed stare.",
+      "entourage_and_leverage": "Private compound chapels, old-guard studio loyalists eager to forgive box-office earners, and crisis lawyers; detonates into screaming rage after two drinks or a bruised ego.",
+      "how_to_run": "Run him as a pious zealot commander who preaches righteous sacrifice by day and unleashes breathless, psychotic threats against allies and subordinates by night."
+    },
+    {
+      "id": "steven-seagal",
+      "name": "Steven Seagal",
+      "label": "Steven Seagal — Chair-Bound Bullshido Fraud, Stuntman-Abusing Bully & Oligarch Bootlicker",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Direct-to-Video Martial-Arts Actor",
+      "aliases": [
+        "seagal",
+        "sensei seagal"
+      ],
+      "who_they_are": "Goatee-dyed pathological fabulist who claims to be a CIA operative, blues legend, reincarnatedtulku master, and sheriff deputy while sitting down through entire action fight scenes.",
+      "pos_reputation": "Notorious on film sets for intentionally hitting bound/cooperative stuntmen for real while refusing to take bumps, got allegedly choked unconscious by legendary stuntman Gene LeBell after bragging he was immune (and reportedly soiled himself — which he furiously denies), faced numerous casting-couch harassment accusations, and moved abroad to eat carrots directly from autocrats' hands.",
+      "voice_and_mannerisms": "Breathy, squinted whisper delivered from a rolling office chair in an oversized kimono ('I've been flying helicopters and mastering that blade for forty-seven years…'), flicking his wrists lazily.",
+      "entourage_and_leverage": "Sycophantic dojo students who throw themselves across the mat at a finger-tap, body doubles who walk up stairs for him, and corrupt foreign patrons; humiliates himself instantly against a real fighter.",
+      "how_to_run": "Pure comedy-gold miniboss: a fraudulent martial-arts 'grandmaster' whose students flop dramatically on cue, who fights seated on a palanquin, and who folds on round one while claiming diplomatic immunity."
+    },
+    {
+      "id": "chevy-chase",
+      "name": "Chevy Chase",
+      "label": "Chevy Chase — Universally Loathed Comedy Monster, Set-Poisoning Bully & Zero-Friends Egocentric",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Comedian / Actor",
+      "aliases": [
+        "chase",
+        "cornelius crane chase"
+      ],
+      "who_they_are": "Old-money Slapstick star so relentlessly cruel, racist, and condescending to coworkers over fifty years that virtually nobody in comedy could stand to toast him at his own roast.",
+      "pos_reputation": "Punched Bill Murray backstage at SNL, pitched cruel discriminatory 'jokes' to gay castmates, detonated on the Community set using racial slurs while screaming 'Medium talent!' at colleagues, and genuinely cannot comprehend why every cast he ever joined despised him.",
+      "voice_and_mannerisms": "Deadpan WASP sneer followed by a fake stumble over a chair ('Oh, terribly sorry — I forgot you people actually think you're funny. Do you know how much money I made in 1985?').",
+      "entourage_and_leverage": "Inherited social-register pedigree and nostalgia residuals; zero allies — his own hirelings will gladly hand the PCs the keys to his manor just to watch him lose.",
+      "how_to_run": "Run him as an insufferable veteran guild celebrity whose entire staff hates him so intensely they actively aid the PCs behind his back while he insults everyone's 'medium talent.'"
+    },
+    {
+      "id": "edward-norton",
+      "name": "Edward Norton",
+      "label": "Edward Norton — Script-Hijacking Control Freak, Editing-Room Coup Plotter & Know-It-All Pedant",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor-Producer",
+      "aliases": [
+        "norton"
+      ],
+      "who_they_are": "Yale-educated prestige actor so pathologically incapable of following a director's vision that major studios literally issued press statements refusing to rehire him despite his talent.",
+      "pos_reputation": "Locked director Tony Kaye out of the American History X editing bay to cut more close-ups of himself, rewrote scripts unannounced on Red Dragon, Frida, and The Incredible Hulk before skipping press tours when Marvel overruled him, and corrects everyone in the room on history, tech, and grammar.",
+      "voice_and_mannerisms": "Measured, slightly nasal Ivy League lecture ('Look, structurally, the third act only works if my character delivers a four-page monologue explaining why everyone else is wrong').",
+      "entourage_and_leverage": "Tech-investor rolodex, contracts demanding script/cut approval, and weary agents; derails any group plan by rewriting the blueprint five minutes before launch.",
+      "how_to_run": "Use him as a brilliant but maddening specialist NPC who refuses to execute the party's heist unless he personally rewrites everyone's role to center himself."
+    },
+    {
+      "id": "christian-bale",
+      "name": "Christian Bale",
+      "label": "Christian Bale — Four-Minute Profanity-Tirade Screamer, Set-Terrorizing Intensity Freak & 'We're Done Professionally' Bully",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Method Actor",
+      "aliases": [
+        "bale"
+      ],
+      "who_they_are": "Chameleon prestige star forever immortalized by an unhinged, four-minute screaming meltdown at a cinematographer who adjusted a light mid-take.",
+      "pos_reputation": "Unleashed thirty-nine F-bombs in four minutes threatening to thrash DP Shane Hurlbut and shut down Terminator Salvation ('OH GOOD FOR YOU! And how was it?! You and me, we're F-ING DONE PROFESSIONALLY!'), alongside volatile family hotel blowups in London.",
+      "voice_and_mannerisms": "Whiplash accent shift from gravelly Welsh/American growl to high-pitched, sarcastic, pacing fury ('Oh, GOOD FOR YOU! Do you want me to go trash YOUR lights?! NO!').",
+      "entourage_and_leverage": "Cowed film crews walking on eggshells around sightlines, Method nutritionists, and A-list directors; explodes if anyone steps into his peripheral vision while he's working.",
+      "how_to_run": "Run him as a hair-trigger perfectionist master craftsman or inquisitor who goes completely ballistic for four uninterrupted minutes if a PC crosses his line of sight during a task."
+    },
+    {
+      "id": "russell-crowe",
+      "name": "Russell Crowe",
+      "label": "Russell Crowe — Hotel-Phone Hurler, Brawling Gladiator Hothead & Pompous Rock-Band Vanity Act",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actor",
+      "aliases": [
+        "crowe"
+      ],
+      "who_they_are": "Brooding Oscar heavyweight who spent his peak years brawling outside bars, threatening studio producers with bare hands, and hurling hotel telephones at concierges.",
+      "pos_reputation": "Arrested in Manhattan after whipping a Mercer Hotel lobby telephone into a clerk's face at 4 a.m. because an international call to Australia wouldn't connect, threatened a BAFTA broadcast producer ('You won't work in Hollywood again') for trimming his poetry-reading speech, and forces captive audiences to listen to his pub-rock band.",
+      "voice_and_mannerisms": "Low, rumbling gravelly growl tightening into a clenched-fist stare ('Mate, dial the bloody line again or see where this handset lands'), puffing a cigarette.",
+      "entourage_and_leverage": "Rugby-club bruisers, farmstead security, and acoustic pub-band mates; instantly turns minor service delays into projectile violence.",
+      "how_to_run": "Drop him into an inn or embassy as a brooding foreign champion who hurls heavy brass fixtures at clerks over slow messengers and challenges PCs to fistfights over truncated toasts."
+    },
+    {
+      "id": "shia-labeouf",
+      "name": "Shia LaBeouf",
+      "label": "Shia LaBeouf — Plagiarizing 'Performance Artist', Paper-Bag Fraud & Terrifying Method Predator",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor",
+      "aliases": [
+        "labeouf",
+        "shia"
+      ],
+      "who_they_are": "Former Disney prodigy who plagiarized an entire graphic novel, plagiarized his apology for plagiarizing it, wore a 'I Am Not Famous Anymore' paper bag on red carpets, and terrorized partners and co-stars under the excuse of 'raw art.'",
+      "pos_reputation": "Sued by ex-partner FKA twigs for relentless physical/emotional abuse, reckless speeding threats to crash the car unless she professed love, and shooting stray dogs in the night to 'get into the mindset' of a gangster role; pulled his own tooth out and sliced his face on Fury while intimidating co-stars.",
+      "voice_and_mannerisms": "Twitchy, unblinking, hyper-intense mutter pacing back and forth ('DO IT! You think this is a game?! I bled for this scene, bro!'), smelling faintly of unwashed tactical gear.",
+      "entourage_and_leverage": "Indie-art apologists, crisis rehab stints abandoned halfway through, and nervous co-stars; dangerously unhinged behind the wheel or whenever his 'artistic authenticity' is doubted.",
+      "how_to_run": "Run him as a terrifyingly erratic rogue operative who plagiarizes stolen plans, commits gratuitous cruelty claiming 'it gets me in character,' and threatens to crash the getaway vehicle mid-chase."
+    },
+    {
+      "id": "gwyneth-paltrow",
+      "name": "Gwyneth Paltrow",
+      "label": "Gwyneth Paltrow — 'Goop' Jade-Egg Quack Empress, Ski-Trial Aristocrat & 'Conscious Uncoupling' Snob",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actress / Pseudoscience Wellness CEO",
+      "aliases": [
+        "gwyneth",
+        "goop",
+        "paltrow"
+      ],
+      "who_they_are": "Hollywood nepo-royalty who pivoted from Oscars to charging gullible wealthy women hundreds of dollars for psychic vampire spray, vagina-scented candles, and medically dangerous jade eggs.",
+      "pos_reputation": "Goop paid consumer-fraud penalties for false health claims over jade eggs while platforming dangerous pseudoscience, boasted 'I am who I am, I can't pretend to be somebody who makes $25,000 a year,' Subsists on 'bone broth and ozone therapy,' and whispered 'I wish you well' like a feudal duchess during her Park City ski-crash trial.",
+      "voice_and_mannerisms": "Breezy, nasal Montecito vocal fry with eyes half-closed ('Mmm, that sounds very high-cortisol… have my assistant mist you with alkaline moon-water while we consciously uncouple from this conversation').",
+      "entourage_and_leverage": "Goop wellness lawyers, celebrity nutritionists peddling IV drips, and Hamptons society circles; recoils physically from ordinary food, sweat, or middle-class budgets.",
+      "how_to_run": "Run her as an aristocratic apothecary/alchemist selling overpriced, hazardous snake-oil talismans to nobles while treating starving commoners like bad feng shui."
+    },
+    {
+      "id": "blake-lively",
+      "name": "Blake Lively",
+      "label": "Blake Lively — Plantation-Wedding Lifestyle Maven, Hair-Care Tone-Deaf Marketer & Set-Takeover Power Player",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actress / Lifestyle & Booze Brand Founder",
+      "aliases": [
+        "lively",
+        "blake"
+      ],
+      "who_they_are": "Glamorous red-carpet power player whose 'Antebellum charm' lifestyle fetish and cutthroat behind-the-scenes set wars shattered her breezy girl's-girl marketing.",
+      "pos_reputation": "Married on a literal former slave plantation (Boone Hall) before running an Antebellum-romanticizing lifestyle site ('Preserve'), mocked journalists in resurfaced mean-girl interviews ('congrats on your little bump'), hawked floral hair-care and cocktails during a domestic-violence film press tour ('grab your friends, wear your florals!'), and waged scorched-earth editing/PR battles to wrest creative control from directors.",
+      "voice_and_mannerisms": "Bubbly, rapid-fire breathless charm laced with sharp passive-aggressive barbs ('Wait, you're wearing THAT to ask me about the script? Cute! Anyway, buy my hibiscus spritz!').",
+      "entourage_and_leverage": "Billionaire celebrity godparents, Hollywood's fiercest publicists, and billionaire-husband marketing muscle; ruthlessly freezes out anyone who won't hand over the final cut.",
+      "how_to_run": "Portray her as a dazzling high-society lady who throws tone-deaf plantation galas during a plague, hijacks her partners' guild commissions, and markets scented potions at funerals."
+    },
+    {
+      "id": "ryan-reynolds",
+      "name": "Ryan Reynolds",
+      "label": "Ryan Reynolds — Smug Corporate Ad-Agency Pitchman, Sarcastic Quip Bot & Franchise-Hijacking Mogul",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor-Producer / Gin & Telecom Marketing Mogul",
+      "aliases": [
+        "reynolds",
+        "deadpool"
+      ],
+      "who_they_are": "Relentlessly quippy actor-turned-advertising-executive who wears an ironic meta-smirk 24/7 to disguise ruthless corporate empire-building and creative takeovers.",
+      "pos_reputation": "Co-piloted the Boone Hall plantation wedding before apologizing years later for brand safety, allegedly ghostwrote key scenes behind union writers' backs to flex franchise dominance, turns every human interaction into a cross-promotional commercial for gin, cell plans, or soccer clubs, and hides calculated aggression behind 'aw, I'm just a self-deprecating Canadian guy' quips.",
+      "voice_and_mannerisms": "Machine-gun ironic cadence, eyebrows raised in perpetual smugness ('Whoa, okay, cool-cool-cool, love the energy in this dungeon — quick shoutout to Aviation Gin before my lawyers bury you').",
+      "entourage_and_leverage": "Maximum Effort ad-agency spin doctors, studio executives addicted to IP profits, and viral marketing armies; visibly short-circuits if nobody chuckles at his fourth-wall quip.",
+      "how_to_run": "Run him as a relentless merchant-guild pitchman who cracks snarky jokes every six seconds while his scribes quietly seize ownership of your quest contract."
+    },
+    {
+      "id": "ashton-kutcher",
+      "name": "Ashton Kutcher",
+      "label": "Ashton Kutcher — Tech-VC Bro Apologist, Character-Letter Enabler & 'Punk'd' Cruelty Prankster",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor / Venture Capitalist",
+      "aliases": [
+        "kutcher",
+        "kelso"
+      ],
+      "who_they_are": "Early-2000s prank-show bully who rebranded as a sanctimonious Silicon Valley savior before getting caught writing glowing leniency letters to a judge for a convicted rapist.",
+      "pos_reputation": "Made millions humiliating crying celebrities on Punk'd, fronted splashy tech NGO campaigns criticized by watchdogs over inflated metrics and surveillance software, wrote a fawning character letter praising Danny Masterson as a 'role model' ahead of his 30-years-to-life sentencing, then filmed a hostage-style unpainted-plywood apology video.",
+      "voice_and_mannerisms": "Laid-back VC-podcast drawl in a trucker hat ('Look, bro, at scale we're disrupting accountability — Danny never lied to ME, okay?').",
+      "entourage_and_leverage": "Silicon Valley VC syndicates, crisis PR coaches picking neutral wall backgrounds, and Hollywood sitcom cliques; scrambles to resign from boards the second court filings go public.",
+      "how_to_run": "Use him as a smug venture-patron who lectures the town on virtue while secretly writing clemency pleas for his monstrous inner-circle buddies."
+    },
+    {
+      "id": "mila-kunis",
+      "name": "Mila Kunis",
+      "label": "Mila Kunis — Sitcom Clique Loyalist, Plywood-Wall Apology Co-Star & Out-of-Touch Hollywood Insider",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actress",
+      "aliases": [
+        "kunis"
+      ],
+      "who_they_are": "Sharp-tongued sitcom star whose grounded, relatable 'cool girl' reputation cratered alongside her husband when their secret court letters backing a convicted predator became public.",
+      "pos_reputation": "Co-signed a glowing judicial leniency letter vouching for convicted rapist Danny Masterson's 'exceptional character' while victims sought justice, joked casually in interviews about rarely bathing her kids until hygiene discourse exploded, and delivered a wooden, PR-scripted 90-second video apology only after public backlash threatened endorsements.",
+      "voice_and_mannerisms": "Fast, dry, eye-rolling sarcasm ('Oh relax, nobody actually washes every day — wait, those court letters were supposed to stay sealed!').",
+      "entourage_and_leverage": "Sitcom-era loyalty pacts, shared VC wealth, and damage-control publicists; turns icy and defensive whenever inner-circle loyalties are questioned.",
+      "how_to_run": "Pair her or run her solo as an insider socialite who fiercely protects corrupt guild brothers behind closed doors, then reads a robotic parchment apology when the town finds out."
+    },
+    {
+      "id": "leonardo-dicaprio",
+      "name": "Leonardo DiCaprio",
+      "label": "Leonardo DiCaprio — Private-Jet Eco-Hypocrite, Under-25 Yacht Clubber & Headphones-On Narcissist",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actor / Mega-Yacht Environmentalist",
+      "aliases": [
+        "leo",
+        "dicaprio"
+      ],
+      "who_they_are": "Prestige cinema titan who flies private jets to accept environmental trophies before retreating onto billionaire polluters' superyachts surrounded exclusively by models born after Titanic came out.",
+      "pos_reputation": "Preaches urgent climate sacrifice while chartering gas-guzzling mega-yachts owned by oil oligarchs, famously dumps girlfriends with clockwork precision the moment they turn 25, lounges around in baseball caps pulled over his eyes and noise-canceling headphones during intimacy rumors, and partied with Malaysian 1MDB fraudster Jho Low (having to return gifted Oscar memorabilia/Picassos to the feds).",
+      "voice_and_mannerisms": "Low, raspy Hollywood murmur from beneath a Yankees cap pulled down to his nose and a vape cloud ('Yeah, totally, save the reefs, babe — hey, how old did you say you turn next Tuesday?').",
+      "entourage_and_leverage": "'Pussy Posse' lifelong hangers-on, superyacht crews, federal-asset-forfeiture lawyers, and Oscar clout; bolts out a back hatch if a journalist mentions jet fuel or birthdays.",
+      "how_to_run": "Run him as a masked pleasure-barge patron preaching ecological doom while burning whale-oil tanks dry and banishing courtiers on their twenty-fifth birthday."
+    },
+    {
+      "id": "brad-pitt",
+      "name": "Brad Pitt",
+      "label": "Brad Pitt — Private-Jet Meltdown Wine Baron, PR-Rehabbed Golden Boy & 'Make It Right' Slumlord Architect",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actor-Producer",
+      "aliases": [
+        "pitt"
+      ],
+      "who_they_are": "Effortlessly cool movie-star icon protected by the fiercest PR machine in Hollywood despite harrowing FBI private-jet reports, estranged children dropping his surname, and rotting charity houses.",
+      "pos_reputation": "Built defective, mold-rotting post-Katrina New Orleans homes through his 'Make It Right' foundation that sickened residents and collapsed before dragging out years of litigation, waged relentless French-winery lawsuits against his ex-wife after a documented, terrifying drunken private-jet outburst, and watched multiple adult children legally strip 'Pitt' from their names while tabloids wrote puff pieces about his cashmere sweaters.",
+      "voice_and_mannerisms": "Chewing food mid-sentence with a breezy Midwestern squint and charming half-grin ('Hey man, architecture is a journey… tell my lawyers to sue the vineyard again').",
+      "entourage_and_leverage": "Plan B studio muscle, A-list buddies applauding him at awards shows, and Château Miraval litigators; impenetrable golden-boy charm cracks into ugly rage behind locked cabin doors.",
+      "how_to_run": "Use him as a beloved golden knight whose 'rebuilt' charity district is collapsing into toxic rot while his own heirs disown him and town heralds praise his cloak."
+    },
+    {
+      "id": "ben-affleck",
+      "name": "Ben Affleck",
+      "label": "Ben Affleck — Perpetual Dunkin' Misery Gusher, Back-Tattoo Trainwreck & Accountability-Dodging Groper Apologist",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actor-Director",
+      "aliases": [
+        "affleck",
+        "batfleck"
+      ],
+      "who_they_are": "Chain-smoking Boston misery monument who oscillates between prestige Oscar speeches, casino card-counting bans, tabloid self-sabotage, and blaming ex-wives for his drinking.",
+      "pos_reputation": "Forced to apologize after condemning Weinstein when footage resurfaced of him groping Hilarie Burton on TRL (plus makeup-artist allegations), got banned from Hard Rock blackjack tables, blamed feeling 'trapped' in his first marriage for his drinking on Howard Stern, and radiates visible, soul-crushing exasperation at every gala he attends.",
+      "voice_and_mannerisms": "Heavy, exhausted Boston sigh through cigarette smoke while cradling three iced coffees ('Look, kid, it's complicated, alright? Just open the side door before paparazzi see my phoenix tattoo').",
+      "entourage_and_leverage": "Childhood Boston cronies, high-stakes poker hosts, and studio greenlight power; perpetually one inconvenience away from slamming a car door with meme-worthy despair.",
+      "how_to_run": "Run him as a talented, burned-out guild director who groans miserably through every diplomatic banquet, blames everyone else for his vices, and sneaks off to underground dice dens."
+    },
+    {
+      "id": "mark-wahlberg",
+      "name": "Mark Wahlberg",
+      "label": "Mark Wahlberg — 4 A.M. Sanctimonious Prayer Influencer, Hate-Crime Pardon Seeker & 'If I Was on That Plane' Braggart",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Action Star / Restaurant & Fitness Pitchman",
+      "aliases": [
+        "marky mark",
+        "wahlberg"
+      ],
+      "who_they_are": "Fitness-and-prayer app pitchman who lectures everyone on discipline at 3:30 a.m. while hoping audiences forget his vicious youth hate-crime convictions and absurd hero fantasies.",
+      "pos_reputation": "Committed multiple violent, racially motivated assaults in Boston in his youth (later filing to have the felony assault convictions pardoned so his burger chain could secure liquor licenses), notoriously boasted in Men's Journal that if he had been on a hijacked 9/11 plane 'it wouldn't have went down like it did; there would have been a lot of blood in that first-class cabin,' and hawks Paid prayer apps alongside tequila.",
+      "voice_and_mannerisms": "Breathless, whispered Boston tough-guy cadence with raised eyebrows ('Say hi to your mother for me — I've already done two ice baths and four rosaries since 2 a.m., bro, nobody outworks me').",
+      "entourage_and_leverage": "Entourage-style childhood crew, burger-franchise lawyers, and Catholic-app marketers; bristles instantly if someone brings up 1988 court records or doubts he could solo a hijacking.",
+      "how_to_run": "Use him as a sanctimonious garrison captain who wakes everyone at 3 a.m. for mandatory calisthenics, brags he would've single-handedly stopped past realm disasters, and hides a brutal criminal record."
+    },
+    {
+      "id": "dwayne-the-rock-johnson",
+      "name": "Dwayne \"The Rock\" Johnson",
+      "label": "Dwayne \"The Rock\" Johnson — No-Lose-Clause Ego Titan, Piss-Bottle Latecomer & Focus-Grouped Corporate Cyborg",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Blockbuster Star / Tequila & Energy-Drink Mogul",
+      "aliases": [
+        "the rock",
+        "dwayne johnson",
+        "rock"
+      ],
+      "who_they_are": "Human billboard of lab-engineered corporate blandness whose ironclad 'I can never lose a fight onscreen' contracts and chronic lateness blew up studio budgets.",
+      "pos_reputation": "Inserts contractual fight-parity clauses ensuring he never loses cleanly, reportedly arrived seven to eight hours late to Red One sets (ballooning budgets by $50M) while peeing in Voss water bottles for PAs to dispose of, attempted a failed boardroom coup to center the entire DC universe around Black Adam, and stood beside Oprah asking working people for Maui donations.",
+      "voice_and_mannerisms": "Booming eyebrow-cocked infomercial cadence ('Let me tell you something about MANA, HARD WORK, and TEREMANA TEQUILA — hand that water bottle to an intern, I'm six hours behind schedule!').",
+      "entourage_and_leverage": "Seven Bucks production executives, brand-synergy handlers, mobile gym trailers, and contract lawyers counting punches; refuses any plan where his character takes a clean knockdown.",
+      "how_to_run": "Run him as a towering champion mercenary whose contract forbids him from taking visible damage in public, shows up eight hours late to the siege, and pitches his branded mead mid-battle."
+    },
+    {
+      "id": "vin-diesel",
+      "name": "Vin Diesel",
+      "label": "Vin Diesel — 'Family'-Preaching Ego Autocrat, Punch-Counting Contract Rival & Creepy Interview Flirt",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Franchise Action Star-Producer",
+      "aliases": [
+        "mark sinclair",
+        "diesel",
+        "dom toretto"
+      ],
+      "who_they_are": "Sleeveless gravelly-voiced franchise czar who whispers 'Family' like sacred scripture while employing mathematical punch-counters to make sure co-stars never out-hit him.",
+      "pos_reputation": "Reportedly used producers and editors to count punches and kicks so he never took more hits than co-stars, feuded so bitterly with Dwayne Johnson they couldn't film in the same room, conducted a skin-crawlingly awkward Brazil junket interview repeatedly interrupting a female reporter to groan 'God, you're so beautiful, how am I supposed to do this interview?', and faced assistant misconduct lawsuits.",
+      "voice_and_mannerisms": "Subterranean tectonic rumble delivered in a white tank top ('You don't turn your back on family… also, my scribe says you landed twelve blows and I only landed eleven. Cut the scene.').",
+      "entourage_and_leverage": "Franchise script supervisors with tally clickers, muscle-car stunt fleets, and yes-man producers; sulks in his trailer for days if outshone.",
+      "how_to_run": "Cast him as a gravelly syndicate patriarch who preaches 'Family' loyalty endlessly while keeping a literal chalkboard of who landed more hits in the last skirmish."
+    },
+    {
+      "id": "lea-michele",
+      "name": "Lea Michele",
+      "label": "Lea Michele — Backstage Broadway Tyrant, 'Wig-Poop' Threatener & Tearful PR-Rehab Climber",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Musical Theatre & TV Actress",
+      "aliases": [
+        "michele",
+        "rachel berry"
+      ],
+      "who_they_are": "Belting Broadway diva who didn't have to act to play an insufferable, ruthless theatre narcissist because castmates testified she treated background actors like subhumans for years.",
+      "pos_reputation": "Called out publicly by Glee co-stars (led by Samantha Ware) for making life 'a living hell,' threatening to 'shit in your wig,' referring to background extras as 'cockroaches,' terrorizing child actors on Broadway at age twelve, and snubbing fans/legends alike until forced onto a carefully scripted redemption tour.",
+      "voice_and_mannerisms": "Piercing, hyper-enunciated show-tune belt even in casual arguments ('Excuse me, I am NUMBER ONE on the call sheet, cockroach — clear my spotlight!'), theatrical fake-cry on cue.",
+      "entourage_and_leverage": "Broadway producers chasing ticket sales, terrified understudies, and vocal coaches; goes nuclear if an extra speaks to her or if an understudy gets applause.",
+      "how_to_run": "Run her as a tyrannical opera-house prima donna who terrorizes stagehands and understudies with grotesque threats while singing angelic hymns for rich patrons."
+    },
+    {
+      "id": "katherine-heigl",
+      "name": "Katherine Heigl",
+      "label": "Katherine Heigl — Emmy-Withdrawing Bridge Burner, $60,000-a-Day Demands Diva & Stage-Mom Co-Conspirator",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Rom-Com & TV Drama Actress",
+      "aliases": [
+        "heigl"
+      ],
+      "who_they_are": "Peak-2000s rom-com queen who systematically torched relationships with the exact writers and directors who made her famous while her mother-manager terrorized film sets.",
+      "pos_reputation": "Publicly trashed Knocked Up as 'sexist' right after cashing the check, withdrew her own name from Emmy consideration claiming Grey's Anatomy writers 'did not give me material this season to warrant a nomination,' and brought her notorious mother-producer Nancy onto sets where crew reported impossible wardrobe/script/hotel demands.",
+      "voice_and_mannerisms": "Crisp, exasperated eye-roll over a cigarette ('Frankly, the writing in this quest is beneath my range — talk to my mother if you expect me to leave the carriage').",
+      "entourage_and_leverage": "Bulldog mother-manager enforcing rider clauses and nervous studio line-producers; immediately publicly trashes her own employer the day after getting paid.",
+      "how_to_run": "Use her as a high-priced guild envoy traveling with an even meaner mother-chamberlain who publicly slanders the PCs' faction right after cashing their retainer."
+    },
+    {
+      "id": "david-o-russell",
+      "name": "David O. Russell",
+      "label": "David O. Russell — Set-Screaming Abuser, Lily Tomlin Meltdown Auteur & George Clooney Headlock Target",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Nominated Film Director",
+      "aliases": [
+        "russell"
+      ],
+      "who_they_are": "Prestige awards-bait director whose sets are legendary warzones of screaming verbal abuse, thrown props, crying stars, and physical fistfights.",
+      "pos_reputation": "Caught on leaked set video hurling chairs, trashing equipment, and screaming 'f***ing c***!' inches from Lily Tomlin's face, made Amy Adams cry nearly every day on American Hustle until Christian Bale intervened, put Christopher Nolan in a headlock at a party over casting Jude Law, got grabbed by the throat by George Clooney for bullying extras on Three Kings, and faced a disturbing police report involving his niece.",
+      "voice_and_mannerisms": "Pacing, manic, arm-flailing eruption knocking over monitors ('NO! WHAT THE HELL WAS THAT?! DO IT AGAIN OR GET OFF MY SET!'), calming down five seconds later as if nothing happened.",
+      "entourage_and_leverage": "Oscar-hungry studio heads who excuse monster behavior for nominations and shell-shocked assistant directors; folds fast when someone physically stands up to him.",
+      "how_to_run": "Run him as a tyrannical master chronicler or court director screaming abuse at terrified hirelings until a tough PC grabs him by the collar."
+    },
+    {
+      "id": "woody-allen",
+      "name": "Woody Allen",
+      "label": "Woody Allen — Neurotic Intellectual Shield, Stepdaughter-Marrying Pariah & Self-Pitying Manhattan Snob",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Film Director / Writer",
+      "aliases": [
+        "allen",
+        "allan konigsberg"
+      ],
+      "who_they_are": "Bespectacled Manhattan filmmaker who hid decades of deeply unsettling boundary erasure and bitter family scandal behind quirky jazz clarinet solos and neurotic wit.",
+      "pos_reputation": "Married Soon-Yi Previn (the 21-year-old adopted daughter of his long-term partner Mia Farrow after discovering nude Polaroids on his mantel), faced harrowing abuse allegations from adopted daughter Dylan Farrow while deploying relentless PR machines to discredit Farrow for decades, and whines endlessly from European film festivals about American 'puritanism.'",
+      "voice_and_mannerisms": "Stammering, nasal Brooklyn-intellectual mutter adjusting thick tortoiseshell glasses ('uh, well, you see, the heart wants what it wants — frankly, Europe still appreciates cinema').",
+      "entourage_and_leverage": "European festival programmers, old-guard literary apologists, and Manhattan publicists; retreats behind pseudo-philosophical stammering whenever confronted with plain facts.",
+      "how_to_run": "Cast him as a withered salon intellectual sheltered by decadent foreign courts who excuses grotesque personal scandals as 'existential art.'"
+    },
+    {
+      "id": "roman-polanski",
+      "name": "Roman Polanski",
+      "label": "Roman Polanski — Fugitive Prestige Darling, Extradition-Dodging Exile & Hollywood Standing-Ovation Test",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Fugitive Film Director",
+      "aliases": [
+        "polanski"
+      ],
+      "who_they_are": "Acclaimed European director who drugged and assaulted a 13-year-old girl in 1977, fled the United States before sentencing, and spent nearly half a century living lavishly in Paris and Gstaad shielded by elite petitioners.",
+      "pos_reputation": "Fled judicial sentencing onto a plane to France in 1978, received a notorious standing ovation from Hollywood's A-list in absentia at the 2003 Oscars and a multi-hundred-signature petition from famous directors/actors demanding his release when detained in Switzerland in 2009, while dismissing accountability as media hysteria.",
+      "voice_and_mannerisms": "Cool, clipped French-Polish shrug from a luxury Alpine chalet ('That was half a century ago — the festival jury only cares about the mise-en-scène').",
+      "entourage_and_leverage": "Non-extradition treaties, Swiss chalet lawyers, and shameless high-society petitioners; untouchable inside sanctuary borders, terrified of stepping into extradition jurisdictions.",
+      "how_to_run": "In noir or intrigue games, run him as an untouchable fugitive aristocrat living openly in a non-extradition enclave protected by corrupt cultural elites."
+    },
+    {
+      "id": "joss-whedon",
+      "name": "Joss Whedon",
+      "label": "Joss Whedon — Fake-Male-Feminist Tyrant, Pregnant-Actress Punisher & Sarcastic Set Bully",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "TV & Blockbuster Writer-Director",
+      "aliases": [
+        "whedon"
+      ],
+      "who_they_are": "Self-anointed 'woke geek feminist king' of 2000s pop culture exposed as a cruel, vindictive workplace autocrat who abused power over casts and writers.",
+      "pos_reputation": "Punished and wrote off Charisma Carpenter after berating her over her pregnancy ('Are you going to keep it?'), was banned by unwritten cast rule from ever being alone in a room with teenage Michelle Trachtenberg on Buffy, threatened Gal Gadot's career on Justice League reshoots while belittling Ray Fisher, and gave a disastrously arrogant New York Magazine interview blaming everyone else.",
+      "voice_and_mannerisms": "Snarky, rapid-fire nerd-quip condescension ('Oh, sweetie, I write strong women — which is why I know you're ruining my blocking right now. Read the line I wrote or your career dies.').",
+      "entourage_and_leverage": "Geek-culture nostalgia apologists and studio reshoot mandates; completely unmasks his nastiness when an actor questions a single syllable of his quips.",
+      "how_to_run": "Run him as a self-righteous guild scribe who boasts constantly of championing the downtrodden while privately bullying apprentices and threatening careers."
+    },
+    {
+      "id": "bryan-singer",
+      "name": "Bryan Singer",
+      "label": "Bryan Singer — AWOL Film-Set Vanisher, Pool-Party Predator & Protected Box-Office Menace",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Disgraced Blockbuster Director",
+      "aliases": [
+        "singer"
+      ],
+      "who_they_are": "Multi-billion-dollar superhero/biopic director who vanished from sets for days at a time while ominous stories of predatory Hollywood pool parties circulated openly for twenty years before studios stopped hiring him.",
+      "pos_reputation": "Routinely went AWOL mid-shoot on X-Men and Bohemian Rhapsody (where he reportedly hurled equipment at Rami Malek before finally getting fired), trailed by decades of lawsuits and investigative exposés detailing predatory mansion pool parties targeting underage/young aspiring actors.",
+      "voice_and_mannerisms": "Jittery, sunglasses-on set arrival three days late ('Nobody touches my camera setup — I had a health issue in Maui, start rolling!'), vanishing out a side exit before questions start.",
+      "entourage_and_leverage": "Enabler mansion co-hosts, NDA settlement lawyers, and studios addicted to billion-dollar IP checks; disappears without warning mid-operation.",
+      "how_to_run": "Run him as a corrupt, protected court impresario whose decadent villa parties hide dark exploitation while guild elders cover up his sudden disappearances."
+    },
+    {
+      "id": "jonah-hill",
+      "name": "Jonah Hill",
+      "label": "Jonah Hill — Weaponized Therapy-Speak Controller, 'Boundary' Gaslighter & Pretentious Insecure Snob",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Actor-Director",
+      "aliases": [
+        "hill",
+        "jonah"
+      ],
+      "who_they_are": "Comedy sidekick turned self-serious auteur who made an entire documentary worshiping his own therapist right before ex-girlfriend texts exposed him weaponizing therapy jargon to control what she wore and who she talked to.",
+      "pos_reputation": "Demanded his professional-surfer girlfriend delete surfing photos in swimsuits, stop surfing with men, and drop 'unstable' female friends while framing blatantly jealous possessiveness as 'my boundaries for my mental health,' alongside years of prickly, thin-skinned interviews snapping at reporters who treat him like a comedy actor.",
+      "voice_and_mannerisms": "Monotone, hyper-curated therapy buzzwords delivered in designer streetwear ('Plain and simple: you existing in a swimsuit violates my boundaries, and if you push back you're not respecting my safe space').",
+      "entourage_and_leverage": "Celebrity psychiatrists on speed-dial, A24 art-house branding, and crisis PR; melts down into biting insecurity if someone cracks a joke about his old comedy roles.",
+      "how_to_run": "Use him as a manipulative advisor who disguises tyrannical demands ('hand over your weapons and never speak to other guilds') as enlightened 'healthy boundaries.'"
+    },
+    {
+      "id": "julia-roberts",
+      "name": "Julia Roberts",
+      "label": "Julia Roberts — 'A Low Vera' T-Shirt Homewrecker, Set-Freezing Mean Girl & 'America's Sweetheart' Bully",
+      "group": "Hollywood Actors, A-Listers & Directors",
+      "category": "Oscar-Winning Actress",
+      "aliases": [
+        "roberts",
+        "pretty woman"
+      ],
+      "who_they_are": "Megawatt 'America's Sweetheart' smile concealing ruthless tabloid cruelty when pursuing married men and icy backstage hierarchy enforcement.",
+      "pos_reputation": "Famously wore a custom homemade T-shirt reading 'A Low Vera' in public to mock and bully cameraman Danny Moder's then-wife Vera into signing divorce papers, nicknamed 'Tinkerhell' by Hook crew members during her volatile early-'90s diva peak, and reportedly froze out/bullied family members including her late half-sister.",
+      "voice_and_mannerisms": "Ear-to-ear thousand-watt laugh ('BA-HAHAHA!') that snaps shut like a bear trap the instant cameras turn off, staring down rivals in custom passive-aggressive apparel.",
+      "entourage_and_leverage": "Old-guard CAA superstardom armor, bodyguards, and ironclad sweetheart press coverage; viciously petty toward anyone standing between her and what she wants.",
+      "how_to_run": "Run her as the realm's most beloved golden lady whose radiant public laugh masks ruthless personal vendettas and humiliating public taunts aimed at rivals' spouses."
+    },
+    {
+      "id": "ellen-degeneres",
+      "name": "Ellen DeGeneres",
+      "label": "Ellen DeGeneres — 'Be Kind' Workplace Terrorizer, No-Eye-Contact Daytime Despot & Mansion-Crying Exile",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Former Daytime Talk-Show Host / Comedian",
+      "aliases": [
+        "ellen",
+        "degeneres"
+      ],
+      "who_they_are": "Dancing daytime billionaire who ended every broadcast ordering America to 'Be kind to one another' while running one of television's most toxic, fear-drenched sets.",
+      "pos_reputation": "Exposed by dozens of staffers and guests for draconian 'do not look at or speak to Ellen' hallway rules, firing employees after medical leave or bereavement, ambushing guests on live TV (trying to force Mariah Carey to drink alcohol to expose a secret pregnancy before a miscarriage, cornering Dakota Johnson over party invites), and crying from a sprawling Montecito mansion during lockdowns that it felt 'like being in jail.'",
+      "voice_and_mannerisms": "Deadpan, unblinking stare leaning on her sneakered knee ('Wait — why wasn't I invited, Dakota? Hahaha, I'm kidding… you're fired as soon as we go to commercial. Remember, be kind!').",
+      "entourage_and_leverage": "Executive producers playing bad cop, mansion-flipping real-estate millions, and British countryside exile estates; goes arctic if a subordinate makes uninvited eye contact or contradicts her memory ('Actually, Ellen, that's not true').",
+      "how_to_run": "Run her as a cheerful civic host who forces captives to dance in the town square under a 'BE KIND' banner while terrified servants stare at the floor to avoid summary banishment."
+    },
+    {
+      "id": "james-corden",
+      "name": "James Corden",
+      "label": "James Corden — Balthazar Egg-Omelette Monster, Union-Busting Writer Room Crasher & Fake-Jolly Sycophant",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Former Late-Night Host / Musical Actor",
+      "aliases": [
+        "corden"
+      ],
+      "who_they_are": "Bouncy karaoke cheerleader who fawns breathlessly over A-list movie stars while unleashing legendary abuse on restaurant servers, flight crews, and junior staff.",
+      "pos_reputation": "Publicly banned (then un-banned, then re-roasted) by Balthazar restaurateur Keith McNally as 'the most abusive customer to my servers in 25 years' after screaming over a speck of egg white in an omelette yolk and demanding free champagne rounds, spotted once at a WGA meeting advocating lower pay tiers for associate writers, and allegedly ignored a crying baby next to his wife on a flight.",
+      "voice_and_mannerisms": "Loud, theatrical, clapping-seal falsetto laugh for famous people ('OH MATE, YOU ARE BRILLIANT!') flipping instantaneously to venomous red-faced barking at a waiter ('CAN NOBODY IN THIS TAVERN COOK AN OMELETTE?! BRING US FREE CHAMPAGNE!').",
+      "entourage_and_leverage": "Celebrity carpool rolodex, forgiving network executives, and sycophantic producers; kisses upward with Olympic athleticism and kicks downward with zero mercy.",
+      "how_to_run": "Drop him into any tavern or court banquet: he flatters the highest-ranked NPCshamelessly while screaming abuse at servers and demanding free drinks for his table."
+    },
+    {
+      "id": "jimmy-fallon",
+      "name": "Jimmy Fallon",
+      "label": "Jimmy Fallon — Desk-Slapping Fake Laugher, Erratic Dressing-Room Screamer & 'Crying Rooms' Boss",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Late-Night Talk-Show Host",
+      "aliases": [
+        "fallon"
+      ],
+      "who_they_are": "Perpetually giggling human golden-retriever host whose manic desk-slapping masks an erratic, booze-rumored backstage pressure cooker where staffers literally used guest dressing rooms as 'crying rooms.'",
+      "pos_reputation": "Investigated in Rolling Stone exposés detailing 9 different showrunners in 9 years, unpredictable 'good Jimmy days vs. bad Jimmy days' blowups, snapping aggressively at cue-card crew in front of silent guests like Jerry Seinfeld, and hollow, fawning 'hahaha YOU'RE THE BEST!' pandering to controversial figures.",
+      "voice_and_mannerisms": "Doubling over, slamming both palms on the nearest table in hysterical, eyes-shut fake laughter ('BAHAHAHA STOP IT, NO WAY, THAT'S SO GOOD!') before snapping coldly at an assistant over a crooked parchment.",
+      "entourage_and_leverage": "Network institutional protection, house-band goodwill, and burnt-out showrunners; swings wildly between desperate people-pleasing and erratic panic.",
+      "how_to_run": "Use him as a court master-of-ceremonies who laughs uproariously at a tyrant's worst jokes while his exhausted scribes sob in back closets."
+    },
+    {
+      "id": "bill-maher",
+      "name": "Bill Maher",
+      "label": "Bill Maher — Smug Lip-Smacking Contrarian, Audience-Scolding Boomer & Basement 'Club Random' Narcissist",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Late-Night Political Satirist / Podcaster",
+      "aliases": [
+        "maher"
+      ],
+      "who_they_are": "Self-anointed 'last free thinker in comedy' who smacks his lips at his own punchlines, scolds his studio audience whenever a joke bombs, and invites guests into a smoky basement chair to lecture them while intoxicated.",
+      "pos_reputation": "Groans 'Oh, don't groan, you're too sensitive!' every single week when tired jokes thud, dropped a racial slur on live HBO television before bringing guests on to scold him gently for ratings, complains endlessly about solar-permit waitlists for his Beverly Hills shed and 'kids today,' and treats smug contrarianism as heroic bravery.",
+      "voice_and_mannerisms": "Pause-for-applause smirk, loud lip-smack ('Tsk… new rule: why won't young people clap for my 1996 material? Oh, boo yourselves!'), swirling a drink in a velvet armchair.",
+      "entourage_and_leverage": "HBO legacy tenure, clout-hungry pundit guests, and sycophantic writers laughing off-camera; loses his cool instantly when an audience refuses to laugh or a guest mocks his basement setup.",
+      "how_to_run": "Run him as a pompous town-hall orator who fines citizens for groaning at his bad jokes and lectures heroes from a fortified velvet lounge."
+    },
+    {
+      "id": "howard-stern",
+      "name": "Howard Stern",
+      "label": "Howard Stern — Cruel '90s Humiliation Shock-Jock, Rebranded Hamptons Recluse & Hypocritical Moralizer",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Radio Host",
+      "aliases": [
+        "stern",
+        "king of all media"
+      ],
+      "who_they_are": "Radio titan who built a half-billion-dollar fortune humiliating vulnerable guests, throwing bologna at women's bodies, and wearing blackface skits — then locked himself in Hamptons/Palm Beach mansions to lecture everyone else on manners and morality.",
+      "pos_reputation": "Spent decades ruthlessly degrades actresses, addicts ('Wack Pack' exploitation), and rivals on air (pushing Dana Plato to tears the day before her fatal overdose), then memory-holed his own catalog to court A-list Hamptons dinner parties with Jennifer Aniston while firing/ghosting decades-long loyal staffers without an on-air mention.",
+      "voice_and_mannerisms": "Deep, resonant radio-compressed baritone whining miserably from a remote basement microphone ('Robin, nobody works harder than me — why would I ever leave my mansion to talk to commoners?').",
+      "entourage_and_leverage": "SiriusXM nine-figure contract bunker, sealed archive vaults scrubbing 1990s tapes, and celebrity therapy circles; terrified of unedited 1994 broadcasts or stepping outside his compound.",
+      "how_to_run": "Cast him as a reclusive tower broadcaster who grew rich exploiting circus outcasts, scrubbed the town archives clean, and now broadcasts sanctimonious sermons via magic mirror."
+    },
+    {
+      "id": "joe-rogan",
+      "name": "Joe Rogan",
+      "label": "Joe Rogan — Gullible Billion-Stream Bro-Oracle, Stool-Humping 'Truth-Teller' & Elk-Meat Misinformation Sponge",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Podcaster / UFC Commentator & Stand-Up",
+      "aliases": [
+        "rogan"
+      ],
+      "who_they_are": "Nine-figure podcast kingmaker who nods wide-eyed at every charlatan, grifter, and billionaire propagandist on Earth before hiding behind 'hey man, I'm just a dumb cage-fighting comic!' whenever debunked.",
+      "pos_reputation": "Gets fooled live on air by obvious parody videos every other week ('Jamie, pull that up — wait, that's fake?! Well, it COULD be real, that's what's crazy!'), polices 'real comedy craft' as one of only '250 killers on Earth' while humping wooden barstools onstage, and launders oligarchs' talking points from an armed Austin compound.",
+      "voice_and_mannerisms": "Leaning into a boom-arm mic with bulging eyes ('Whoa… that's WILD, man. Have you ever thought about what cold plunges and DMT do to chimpanzees? Jamie, pull up that clip!').",
+      "entourage_and_leverage": "Private Austin comedy-club court of sycophantic opener comics, former Navy SEAL bodyguards, and $250M Spotify checks; endlessly manipulable if you flatter his martial-arts IQ and tell him 'mainstream scholars are hiding this.'",
+      "how_to_run": "Run him as the realm's loudest town-crier oracle: effortlessly duped by fake scrolls, surrounded by yes-men jesters, and broadcasting dangerous rumors to millions."
+    },
+    {
+      "id": "dr-phil-mcgraw",
+      "name": "Dr. Phil McGraw",
+      "label": "Dr. Phil McGraw — Unlicensed Daytime Trauma Vampire, 'Troubled Teen' Ranch Funnel & Fake-Folksy Exploiter",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Daytime TV Host / Former Psychologist",
+      "aliases": [
+        "dr phil",
+        "phil mcgraw"
+      ],
+      "who_they_are": "Mustachioed daytime ringmaster (whose actual psychology license expired in 2006) who spent twenty years parading addicts, mentally ill guests, and teenagers before jeering studio audiences for ad revenue.",
+      "pos_reputation": "Sent dozens of vulnerable teenagers to abusive 'troubled teen' wilderness camps faced with horrific assault/negligence lawsuits, allegedly left vodka and Xanax accessible in green rooms for struggling addicts (per family/former-guest accounts denied by the show) to maximize volatile TV moments, exploited incapacitated stars like Shelley Duvall, and hawks dubious apps from a bizarre baroque Beverly Hills mansion.",
+      "voice_and_mannerisms": "Booming Texas drawl pointing two thick fingers ('How's that workin' out for ya?! You can't change what you don't acknowledge — roll the clip of your lowest moment!').",
+      "entourage_and_leverage": "Harpo-born daytime syndication lawyers, exploitative wilderness-camp sponsors, and studio security; hides behind 'guests are entertainment participants, not patients' disclaimers in court.",
+      "how_to_run": "Run him as a fraudulent 'court healer' with no valid guild license who stages public humiliation trials for distressed citizens and ships youths off to brutal labor camps."
+    },
+    {
+      "id": "dr-mehmet-oz",
+      "name": "Dr. Mehmet Oz",
+      "label": "Dr. Mehmet Oz (Dr. Oz) — 'Miracle' Green-Coffee Snake-Oil Surgeon, Crudité Mansion Aristocrat & Daytime Quack",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "TV Host / Politician & Former Surgeon",
+      "aliases": [
+        "dr oz",
+        "mehmet oz",
+        "oz"
+      ],
+      "who_they_are": "Gifted heart surgeon who traded genuine medical prestige to peddle 'magical weight-loss beans,' astrology health tips, and corporate snake oil on daytime TV before stumbling through ten-mansion political vanity runs.",
+      "pos_reputation": "Grilled on Capitol Hill by senators for calling green coffee extract and raspberry ketones 'miracles' on television ('the scientific community is almost monolithic against you'), filmed a hilariously out-of-touch grocery ad complaining about the price of 'crudité' at a non-existent store mashup ('Wegner's') while owning ten properties, and switches beliefs overnight for ambition.",
+      "voice_and_mannerisms": "Earnest, scrubbed-up surgical-scrubs hand gestures ('Listen to your gut — this ancient miracle berry melts curses in three days! Pass the asparagus crudité!').",
+      "entourage_and_leverage": "Supplement-industry sponsors, ten luxury estates, and billionaire political donors; folds into nervous jargon when confronted with real empirical evidence.",
+      "how_to_run": "Use him as a once-skilled royal physician who sold out to hawk fake 'miracle elixirs' in the marketplace while owning ten villas."
+    },
+    {
+      "id": "wendy-williams",
+      "name": "Wendy Williams",
+      "label": "Wendy Williams — 'How You Doin'?' Ruthless Gossip Executioner, Secret-Outing Bully & Cruel Rumor Queen",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Former Daytime Gossip Host",
+      "aliases": [
+        "wendy"
+      ],
+      "who_they_are": "Bug-eyed purple-chair daytime executioner who spent decades gleefully outing private medical diagnoses, marriages, assaults, and tragedies with zero remorse.",
+      "pos_reputation": "Outed Method Man's wife's private cancer battle to her own family on air, mocked Joaquin Phoenix's cleft lip scar, questioned assault victims and deceased stars moments after death announcements ('Death to all of them'), and turned mean-spirited schadenfreude into daily daytime sport.",
+      "voice_and_mannerisms": "Leaning dramatically sideways in a throne-like chair, eyes wide as saucers, sipping tea loudly ('How YOU doin'?! Mmm, word on the street is… clap if you care!').",
+      "entourage_and_leverage": "Studio rumor researchers, 'Hot Topics' producers, and applause-sign operators; thrives on audience gasps, stumbles if forced into one-on-one empathy.",
+      "how_to_run": "Run her as a ruthless court gossip herald perched on a velvet throne who broadcasts PCs' darkest private secrets to a cheering gallery for coin."
+    },
+    {
+      "id": "whoopi-goldberg",
+      "name": "Whoopi Goldberg",
+      "label": "Whoopi Goldberg — 'It Wasn't Rape-Rape' Apologist, Out-of-Touch 'The View' Scold & Bad-Take Hall-of-Famer",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "EGOT Actress / Daytime Moderator",
+      "aliases": [
+        "whoopi",
+        "caryn johnson"
+      ],
+      "who_they_are": "Beloved '90s comedy legend who spent twenty years at the head of The View table delivering jaw-droppingly terrible defenses of disgraced Hollywood buddies and lecturing younger generations that they just don't want to work.",
+      "pos_reputation": "Infamously defended Roman Polanski by claiming 'I know it wasn't rape-rape,' defended Bill Cosby until the evidence became undeniable, got suspended from ABC for bizarrelyahistorical remarks about the Holocaust, and scolds struggling millennials for not buying houses while cashing eight-figure daytime salaries.",
+      "voice_and_mannerisms": "Slouching deep into her chair over reading glasses, waving both hands dismissively before ringing a desk bell ('Okay, listen — we're going to commercial, stop whining and work four hours a week or whatever!').",
+      "entourage_and_leverage": "Network daytime contracts, EGOT prestige shield, and producers cutting to commercial breaks whenever she steps in it; refuses to admit an error cleanly.",
+      "how_to_run": "Cast her as an untouchable elder council moderator who waves away monstrous crimes committed by her aristocratic friends and rings a bell to silence plaintiffs."
+    },
+    {
+      "id": "joy-behar",
+      "name": "Joy Behar",
+      "label": "Joy Behar — 'I Missed My Vacation in Italy!' Crisis Whiner, Nurse-Stethoscope Mocker & Daytime Snob",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Comedian / Daytime Co-Host",
+      "aliases": [
+        "behar",
+        "joy"
+      ],
+      "who_they_are": "Brassy daytime panelist whose knee-jerk smugness repeatedly alienates entire professions and exposes stunning coastal-bubble entitlement.",
+      "pos_reputation": "Mocked a Miss America contestant nurse onstage ('Why does she have a doctor's stethoscope on?') triggering a massive nurses' advertiser boycott, dressed in darkened skin ('African woman' Halloween photo she brushed off on air), and famously lamented during news coverage of a catastrophic European crisis/war that 'I'm scared of what's going to happen in Western Europe too — you plan a trip to Italy for four years and now you can't go!'",
+      "voice_and_mannerisms": "Raspy Brooklyn squawk throwing up hands ('So WHAT?! Can we talk about how this siege is ruining my villa reservation in Tuscany?!').",
+      "entourage_and_leverage": "Daytime panel tenure and network publicists walking back advertiser boycotts; completely oblivious to how pampered her complaints sound.",
+      "how_to_run": "Run her as a wealthy council panelist whose sole concern during a dragon invasion or war is that her summer holiday carriage to the coast got delayed."
+    },
+    {
+      "id": "chrissy-teigen",
+      "name": "Chrissy Teigen",
+      "label": "Chrissy Teigen — Cyberbullying 'Tell Teenagers to Die' Mean Girl, Relatability Try-Hard & Tears-in-Bathrobe Apologist",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Model / Cookbook Author & Social-Media Personality",
+      "aliases": [
+        "teigen",
+        "chrissy"
+      ],
+      "who_they_are": "Self-appointed 'Queen of Twitter' who built an empire dunking on celebrities before resurfaced posts revealed she spent years telling vulnerable teenage girls to kill themselves.",
+      "pos_reputation": "Relentlessly harassed and DMed 16-year-old Courtney Stodden telling them to take 'a dirt nap' and 'I can't wait for you to die,' viciously mocked teen actresses like Quvenzhané Wallis and Lindsay Lohan's self-harm, threw Tone-deaf 'Squid Game' billionaire theme parties right after a cancellation hiatus, and treats every luxury meltdown as quirky relatability.",
+      "voice_and_mannerisms": "Wine-glass overshare whine ('Ugh you guys, I used to be an insecure troll — anyway look at my $40,000 Squid Game dinner party for rich friends!').",
+      "entourage_and_leverage": "Cookware brand deals that quietly creep back, celebrity-chef circles, and multi-paragraph Notes-app essays; addicted to public attention — physically cannot stay offline for a week.",
+      "how_to_run": "Use her as a sharp-tongued court gossip who bullied vulnerable youths in anonymous broadsheets, weeps performatively when unmasked, then throws a grotesque hunger-games banquet a month later."
+    },
+    {
+      "id": "kim-kardashian",
+      "name": "Kim Kardashian",
+      "label": "Kim Kardashian — 'Get Your F***ing Ass Up and Work' Billionaire, Private-Island Tone-Deaf Mogul & Unpaid-Intern Boss",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Billionaire Reality Mogul / Shapewear CEO",
+      "aliases": [
+        "kim",
+        "kim k",
+        "kardashian"
+      ],
+      "who_they_are": "Architect of the modern clout-extraction industrial complex who turned tabloid scandal, unattainable surgical beauty standards denied as 'a drop of mascara,' and exploitative brand empires into $1.7 billion.",
+      "pos_reputation": "Snapped 'Nobody wants to work these days — get your f***ing ass up and work!' while facing lawsuits from unpaid interns and domestic/garden staff alleging withheld wages and missed breaks, hawked appetite-suppressant laxative lollipops and predatory crypto tokens (paying $1.26M SEC fine), damaged Marilyn Monroe's historic museum gown on a crash diet, and flew forty friends to a private island during lockdowns to 'feel normal.'",
+      "voice_and_mannerisms": "Flat, unblinking Calabasas vocal fry ('Like, Bible, you guys, literally just get up and work — also tell the museum courier I need two more inches let out on the crown relic').",
+      "entourage_and_leverage": "Wall-to-wall reality camera crews editing history in real time, SKIMS private-equity billions, NDA-bound assistants wearing neutral beige, and Momager crisis spin; panics if photographed unfiltered.",
+      "how_to_run": "Run her as a beige-palace merchant oligarch who lectures starving laborers to 'just work harder,' damages priceless realm artifacts for a single gala outfit, and edits town chronicles via paid bards."
+    },
+    {
+      "id": "kris-jenner",
+      "name": "Kris Jenner",
+      "label": "Kris Jenner — 'Tax-Shelter Church' Momager, Family Scandal Monetizer & 10% Commission Machiavelli",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Talent Manager / Reality TV Matriarch",
+      "aliases": [
+        "kris",
+        "momager"
+      ],
+      "who_they_are": "Razor-cut matriarchal kingpin who takes 10% off the top of every tear, divorce, surgery, and scandal in her own children's lives — and literally founded a California 'church' alongside it.",
+      "pos_reputation": "Co-founded the mysterious California Community Church (paying $1,000/month membership fees for tax-exempt tithing optics), orchestrated and monetized every family tabloid implosion for twenty seasons of television, and deploys ruthless tabloid leaks against ex-partners the second they stop generating ratings.",
+      "voice_and_mannerisms": "Clinking martini glass in a sharp tuxedo blazer, dabbing a single tear before checking ratings ('You're doing amazing, sweetie — keep crying for Camera Two, I already sold the exclusive!').",
+      "entourage_and_leverage": "Tabloid editors on speed-dial, tax-exempt 'church' accountants, NDA vaults, and a dynasty of billionaire daughters; treats every catastrophe purely as Season 6 plot material.",
+      "how_to_run": "Supreme Machiavellian syndicate matriarch: runs a tax-exempt 'temple,' takes 10% of every quest reward, and leaks scandals to town criers whenever ratings dip."
+    },
+    {
+      "id": "kylie-jenner",
+      "name": "Kylie Jenner",
+      "label": "Kylie Jenner — Forged 'Self-Made Billionaire', 17-Minute Private-Jet Climate Criminal & Lip-Kit Gaslighter",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Cosmetics Mogul / Reality Star",
+      "aliases": [
+        "kylie"
+      ],
+      "who_they_are": "Youngest scion of the Calabasas empire who gaslit teenagers for years that her surgically transformed face was just 'overlining my lips' to sell $29 lip kits before Forbes accused the family of forging tax documents.",
+      "pos_reputation": "Stripped of her 'self-made billionaire' title by Forbes in a scathing exposé alleging inflated revenue numbers and fabricated tax returns, mocked climate critics by posting 'You wanna take mine or yours?' in front of twin private jets before taking 12-to-17-minute flights across Los Angeles traffic, and launched Tone-deaf GoFundMes asking fans to pay a stylist's medical bills despite bragging about hundreds of millions.",
+      "voice_and_mannerisms": "Dead-eyed, whispery vocal-fry pout into a front-facing mirror ('Mmm, it's literally just lip liner, guys… should we take your dragon or mine across the courtyard?').",
+      "entourage_and_leverage": "Coty corporate buyout hundreds of millions, private twin-jet hangar, and heavily retouched PR feeds; freezes in unscripted live interviews where filters can't save her.",
+      "how_to_run": "Run her as a pampered young merchant-baroness flying twin griffins three blocks to avoid street traffic while asking peasants to crowdfund her servant's healer bill."
+    },
+    {
+      "id": "paris-hilton",
+      "name": "Paris Hilton",
+      "label": "Paris Hilton — Storage-Locker Tape Ugly-Truth Heiress, Rebranded Victim-Mogul & 'Stop Being Poor' Socialite",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Hotel Heiress / DJ & Media Personality",
+      "aliases": [
+        "hilton",
+        "paris"
+      ],
+      "who_they_are": "2000s tabloid heiress who spent recent years meticulously scrubbing a horrific archive of racist, homophobic, and elitist caught-on-tape slurs behind a polished documentary-and-DJ rebrand.",
+      "pos_reputation": "Left an unpaid storage locker full of private videos, diaries, and voicemails exposing repeated ugly racial and homophobic slurs, mocked working people and rivals mercilessly throughout the 2000s, pressed a pre-mixed flash-drive button for million-dollar Ibiza DJ sets, and pivoted into slick corporate 'Metaverse / NFT' cash grabs.",
+      "voice_and_mannerisms": "Switches at will from her fake breathy baby-doll 'That's hot / loves it' voice into her real, surprisingly low, icy old-money baritone when business or lawyers are involved.",
+      "entourage_and_leverage": "Hilton dynasty wealth, reputability-scrubbing PR agencies, miniature-dog handlers, and VIP club promoters; deeply rattled if someone unearths the contents of her old storage vault.",
+      "how_to_run": "Great noir/intrigue hook: a glittering heiress whose carefully laundered reputation hinges on recovering a forgotten storage-vault chest before rivals publish its contents."
+    },
+    {
+      "id": "meghan-markle",
+      "name": "Meghan Markle",
+      "label": "Meghan Markle — 'Worldwide Privacy Tour' Duchess, Staff-Turnover 'Duchess Difficult' & Jam-Jar Lifestyle Opportunist",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Duchess / Lifestyle Podcaster & Former Actress",
+      "aliases": [
+        "markle",
+        "meghan",
+        "duchess of sussex"
+      ],
+      "who_they_are": "Ex-cable actress who fled royal palace scrutiny demanding privacy, then immediately signed nine-figure Netflix, Spotify, and tell-all deals talking exclusively about the royal palace.",
+      "pos_reputation": "Trailed across Kensington Palace and Archewell by relentless 'revolving door' staff departures and Hollywood Reporter accounts branding her a 'dictator in high heels' who reduces grown men to tears with 5 a.m. emails, got publicly called 'f***ing grifters' by a top Spotify executive after producing barely twelve podcast episodes for $20M, exaggerated tabloid 'near-catastrophic two-hour Manhattan car chases' in gridlock traffic, and mails numbered jars of artisanal jam to influencers.",
+      "voice_and_mannerisms": "Breathless, hand-on-chest theatrical earnestness ('Nobody has asked if *I'm* okay… anyway, welcome to our Worldwide Privacy Tour, buy jar #14 of my Montecito raspberry preserve').",
+      "entourage_and_leverage": "Montecito security detail, PR chiefs who quit every six months, Netflix camera crews, and royal titles clutched tight despite hating the institution; outraged if denied royal protocol.",
+      "how_to_run": "Run her as an exiled duchess demanding the town ignore her via giant brass trumpets while working scribes to tears at 5 a.m. and selling numbered jars of royal jam."
+    },
+    {
+      "id": "prince-harry",
+      "name": "Prince Harry",
+      "label": "Prince Harry — Spare-Bedroom Professional Victim, Frostbitten-Todger Oversharer & Hypocritical Royal Scion",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Exiled Royal / Memoirist",
+      "aliases": [
+        "harry",
+        "duke of sussex"
+      ],
+      "who_they_are": "Fifth-in-line royal prince born into literal castles who wrote a 400-page grievance memoir complaining that his older brother got the bigger bedroom half and an extra breakfast sausage.",
+      "pos_reputation": "Wrote excruciatingly bizarre personal passages in Spare (applying his late mother's Elizabeth Arden lip cream to his 'frostbitten todger'), boasted casually of combat kills like chess pieces, wore a Nazi uniform to a costume party in his youth (blaming his brother and sister-in-law for laughing), lectures the public on eco-travel while borrowing billionaire private jets, and sues tabloids nonstop while selling royal family fights for $100M.",
+      "voice_and_mannerisms": "Plummy, aggrieved Etonian whine ('Willy got the bigger half of Balmoral AND shoved me into the dog bowl! Stop looking at us — buy my book!').",
+      "entourage_and_leverage": "Inherited royal millions, private armed bodyguards he sues governments to fund, and ghostwriters turning palace gossip into gold; perpetually bitter about being #2.",
+      "how_to_run": "Cast him as an exiled second prince who demands the party guard his 'privacy' while reading humiliating diary entries aloud in the tavern for gold coins."
+    },
+    {
+      "id": "louis-ck",
+      "name": "Louis C.K.",
+      "label": "Louis C.K. — Fake Self-Deprecating Creep, Hotel-Door-Blocking Exhibitionist & Bitter Anti-Woke Comeback Comic",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Stand-Up Comedian / Writer-Director",
+      "aliases": [
+        "louis ck",
+        "louis székely"
+      ],
+      "who_they_are": "Once-revered 'truth-telling everyman dad' comic who used massive industry power to corner younger female comedians/colleagues in offices and hotel rooms, dismissed the rumors as lies for years, then pivoted to bitter anti-cancel-culture sets.",
+      "pos_reputation": "Confirmed five women's accounts of non-consensual exhibitionism after his powerful manager Dave Becky helped pressure witnesses to stay quiet for years, wrote an infamous non-apology ('These stories are true… I admired me' energy without typing 'I'm sorry'), then came back less than a year later mocking survivors and marginal groups for cheap shock laughs.",
+      "voice_and_mannerisms": "Schlubby, exasperated shoulder-shrug sigh ('Ugh, look, I'm a disgusting pig, right? Wait, before you leave my office, let me lock the door and ask you something horrible').",
+      "entourage_and_leverage": "Powerful comedy-management gatekeepers, club bookers eager to sell controversial tickets, and diehard comedy-bro defenders; drops the humble-sad-sack mask into mean resentment when not praised as a genius.",
+      "how_to_run": "Run him as a powerful guild playwright who poses as a humble, self-loathing everyman while using his manager's blacklist power to trap and silence apprentices."
+    },
+    {
+      "id": "bill-cosby",
+      "name": "Bill Cosby",
+      "label": "Bill Cosby — Sanctimonious 'Pull Up Your Pants' Moralizer, Decades-Long Drugging Monster & Pudding-Pop Hypocrite",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Disgraced Comedian / Actor",
+      "aliases": [
+        "cosby",
+        "cliff huxtable"
+      ],
+      "who_they_are": "The ultimate wolf in cardigan sweaters: spent thirty years lecturing Black youth and fellow comedians about profanity, morals, and sagging pants while secretly drugging and assaulting dozens of women across half a century.",
+      "pos_reputation": "Accused by more than sixty women of slipping Quaaludes and sedatives into drinks under the guise of career mentorship, sealed damning civil-deposition admissions until a comedian (Hannibal Buress) blew the open secret wide open, and had publicists compare his prosecution to historic civil-rights martyrs.",
+      "voice_and_mannerisms": "Grandfatherly, head-tilting 'Pound Cake' scold ('Now you listen here, young person, clean up your language — here, drink this cappuccino I made specially for you…').",
+      "entourage_and_leverage": "Decades of institutional NDAs, complicit agency fixers, and technicality-hunting appellate lawyers; his entire power rests on the town refusing to believe 'America's Dad' could be a monster.",
+      "how_to_run": "In dark crime/noir investigations, run him as a revered civic moralizer whose spotless charity foundations and stern public lectures hide decades of drugged goblets and silenced victims."
+    },
+    {
+      "id": "andy-dick",
+      "name": "Andy Dick",
+      "label": "Andy Dick — Walking Restraining Order, Groping Party Parasite & Jon-Lovitz-Punched Menace",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Disgraced Comedian / Perpetual Arrest Record",
+      "aliases": [
+        "dick"
+      ],
+      "who_they_are": "Human biohazard of Hollywood nightlife whose thirty-year trail of groping strangers, getting banned from every venue in Los Angeles, crashing livestreams, and mocking tragic deaths made him the most universally punched man in showbiz.",
+      "pos_reputation": "Repeatedly arrested across decades for groping uber drivers, stagehands, patrons, and comedy-club guests, notoriously bragged to Jon Lovitz 'I put the Phil Hartman hex on you, you're the next one to die' at the Laugh Factory (resulting in Lovitz smashing his head into the bar), and leeches off grotesque 'IP2' chaos-streamers.",
+      "voice_and_mannerisms": "Wheezing, invasive, glasses-askew cackle stumbling three inches from strangers' faces ('Hehehe come on, it's a bit! Don't call security, do you know who I was on NewsRadio?!').",
+      "entourage_and_leverage": "Zero leverage — only sleazy chaos-livestreamers filming his arrests for donations; ejected through tavern windows within four minutes of entering any room.",
+      "how_to_run": "Drop him in as a repulsive, boundary-violating tavern nuisance who ruins stealth infiltrations, grabs the wrong noble's cloak, and gets slammed face-first into the bar by beloved NPCs."
+    },
+    {
+      "id": "simon-cowell",
+      "name": "Simon Cowell",
+      "label": "Simon Cowell — Cruel Reality-TV Meat-Grinder Mogul, Boy-Band Sweatshop Boss & Best-Friend's-Wife Poacher",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Music & Reality-TV Mogul",
+      "aliases": [
+        "cowell",
+        "simon"
+      ],
+      "who_they_are": "Deep-V-neck talent-show emperor who made hundreds of millions humiliating deluded auditioners on global television and locking teenage pop stars into grueling, soul-crushing Syco tour-and-album treadmills.",
+      "pos_reputation": "Built an empire mocking vulnerable contestants' appearance and dreams for commercial-break cliffhangers, worked young pop acts on exhausting annual album/stadium cycles with lopsided early contracts, and notoriously impregnated his close friend Andrew Silverman's wife while vacationing on yachts with the couple.",
+      "voice_and_mannerisms": "Leaning back with arms crossed in a tight t-shirt, raising one palm mid-song ('Stop. Stop the music. That was, quite honestly, the worst thing I have ever heard in a dungeon — utterly dreadful').",
+      "entourage_and_leverage": "Syco 360-contract lawyers, reality-TV editing bays that manipulate crowd boos, and yacht security; utterly ruthless about monetizing humiliation.",
+      "how_to_run": "Run him as a cold-blooded arena/bardic impresario who traps young talent in indentured contracts, publicly humiliates hopefuls for sport, and poaches his own allies' spouses."
+    },
+    {
+      "id": "logan-paul",
+      "name": "Logan Paul",
+      "label": "Logan Paul — Forest-Exploiting Clout Vulture, 'CryptoZoo' Rug-Pull Scammer & Caffeine-Drink Huckster",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "YouTuber / Pro Wrestler & Beverage Co-Founder",
+      "aliases": [
+        "logan",
+        "maverick paul"
+      ],
+      "who_they_are": "Sociopathic clout-algorithm prodigy who filmed a tragedy in Japan's Aokigahara forest in a toy-story alien hat for views, scammed fans out of millions on an unbuilt NFT game, and sues journalists who expose him.",
+      "pos_reputation": "Uploaded footage laughing near a suicide victim in Japan before staging a monetized apology tour, extracted millions from fans via 'CryptoZoo' (an NFT 'really fun game that makes you money' that never functioned) before threatening to sue Coffeezilla and dragging out partial buybacks with no-sue strings attached, and hawks ultra-caffeinated Prime drinks to grade-schoolers.",
+      "voice_and_mannerisms": "Bug-eyed, hyper-caffeinated influencer shout ('YO BRO, NO WAY, CLIP THAT — buy Prime Hydration and sign this waiver promising you won't sue over the cursed eggs!').",
+      "entourage_and_leverage": "20-person camera/security entourage, WWE corporate cross-promotion, beverage distribution billions, and defamation lawyers; treats genuine human tragedy solely as a thumbnail opportunity.",
+      "how_to_run": "Run him as a shameless spectacle merchant who films casualties in a cursed forest for clout scrolls, sells children jitter-potions, and rug-pulls townsfolk on fake monster-egg investments."
+    },
+    {
+      "id": "piers-morgan",
+      "name": "Piers Morgan",
+      "label": "Piers Morgan — Phone-Hacking Tabloid Editor, Obsessive Meghan-Stalker & Storm-Off-His-Own-Set Hypocrite",
+      "group": "Talk Show Hosts, Comedians & Media Personalities",
+      "category": "Tabloid Editor / Outrage TV Host",
+      "aliases": [
+        "piers",
+        "morgan"
+      ],
+      "who_they_are": "Pompous Fleet Street tabloid dinosaur who rails daily against 'snowflakes' while literally storming off his own morning show live on air the second a weatherman mildly criticizes him.",
+      "pos_reputation": "Edited the Daily Mirror during the height of the British phone-hacking scandal (and printed fake Iraqi prisoner photos that got him sacked), nursed a creepy, multi-year on-air obsession with Meghan Markle because she went for one drink with him and never texted back, and walked off Good Morning Britain rather than take thirty seconds of pushback.",
+      "voice_and_mannerisms": "Puffed-up, red-faced Fleet Street bluster jabbing a pen at the camera ('Oh, pur-LEASE! Don't lecture ME about free speech — right, I'm done with this, I'm walking off my own stage!').",
+      "entourage_and_leverage": "Murdoch media megaphones, gossip-columnist dirt files, and outrage-click producers; storms out of the room in a crimson sulk the instant someone mentions she ghosted him after one pint.",
+      "how_to_run": "Run him as a blustering royal-court broadsheet editor who intercepts private messenger pigeons, rants about 'thin-skinned youths,' and storms out of his own hall when mocked."
+    }
+  ]
+}

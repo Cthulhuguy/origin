@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block bg_page %}Home{% endblock %}
+{% block content %}
+<div style="max-width: 420px; margin: 40px auto; background: rgba(18,18,18,0.92); border: 1px solid #00f3ff; padding: 24px; border-radius: 8px;">
+    <h2>Sign in</h2>
+    <p style="color: #aaa;">Blade Alien is the Alien + Blade Runner ledger. Each person keeps one account on <em>this</em> server. Characters and stories stay on that account. A table is only the game you are playing together tonight.</p>
+    <p style="color: #888; font-size: 13px; line-height: 1.45;"><strong>Admin library</strong> (on Characters) is a host feature after you sign in — it is not a built-in login name. You can still register the username <code>Admin</code> if you want. Fly.io and your PC keep <strong>separate</strong> databases, so an account from your computer is not copied here automatically.</p>
+    <p style="color: #888; font-size: 13px; line-height: 1.45; margin-top: 0;">New here? Use <a href="{{ url_for('register') }}">Create an account</a>, or open the <a href="{{ url_for('tutorial') }}">Tutorial</a> first — it does not block this form.</p>
+    {% if signed_in %}
+    <p style="color: #9bd49b;">You are already signed in as <strong>{{ signed_in['username'] }}</strong>.
+        <a href="{{ url_for('home') }}">Continue</a>
+        · <a href="{{ url_for('logout') }}">Sign out</a> to switch accounts.</p>
+    {% endif %}
+    {% if error %}<p style="color: #ff8a8a;">{{ error }}</p>{% endif %}
+    {% if notice %}<p style="color: #9bd49b;">{{ notice }}</p>{% endif %}
+    <form method="POST" action="{{ url_for('login') }}">
+{% include "_csrf_field.html" %}
+        <input type="hidden" name="next" value="{{ next or '' }}">
+        <label>Username<br>
+            <input name="username" autocomplete="username" required style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+        </label>
+        <label>Password<br>
+            <input name="password" type="password" autocomplete="current-password" required style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: #ccc; font-size: 14px;">
+            <input type="checkbox" name="remember" value="1" checked>
+            Stay signed in on this browser (about 6 months)
+        </label>
+        <button type="submit" style="padding: 8px 16px; font-weight: bold;">Sign in</button>
+    </form>
+    {% if local_reset %}
+    <details style="margin-top: 24px; color: #aaa;">
+        <summary style="cursor: pointer; color: #4da6ff; font-weight: bold;">Forgot password</summary>
+        <p style="font-size: 13px; margin: 10px 0;">Sets a new password for an account that already exists on this machine. Friends joining over the network do not see this. On a remote host, sign in and use Table → Change password.</p>
+        <form method="POST" action="{{ url_for('login_reset') }}">
+{% include "_csrf_field.html" %}
+            <input type="hidden" name="next" value="{{ next or '' }}">
+            <label>Username<br>
+                <input name="username" autocomplete="username" required style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+            </label>
+            <label>New password (8+ characters)<br>
+                <input name="password" type="password" autocomplete="new-password" required style="width: 100%; margin: 6px 0 12px; padding: 8px;">
+            </label>
+            <label>Confirm new password<br>
+                <input name="confirm" type="password" autocomplete="new-password" required style="width: 100%; margin: 6px 0 16px; padding: 8px;">
+            </label>
+            <button type="submit" style="padding: 8px 16px; font-weight: bold;">Reset password and sign in</button>
+        </form>
+    </details>
+    {% endif %}
+    <p style="margin-top: 16px;"><a href="{{ url_for('register') }}">Create an account</a>
+        · <a href="{{ url_for('tutorial') }}">Tutorial</a></p>
+</div>
+{% endblock %}

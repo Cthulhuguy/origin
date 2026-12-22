@@ -1,0 +1,29 @@
+{# Official generator lists as sheet dropdowns. Pick writes into an editable field. #}
+{% macro pick_add(id, options, target, accent='#888', label='Official list', btn='Add', mode='') -%}
+<div class="sheet-pick-row" style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+    <select id="{{ id }}" style="flex:1;min-width:140px;padding:5px;background:#111;color:#fff;border:1px solid {{ accent }};">
+        <option value="">— {{ label }} —</option>
+        {% for o in options or [] %}
+            {% if o is mapping %}
+            <option value="{{ o.get('text') or o.get('label') or o.get('desc') or o.get('name') or '' }}"{% if o.get('tier') %} data-tier="{{ o.tier }}"{% endif %}>{{ o.get('label') or o.get('name') or o.get('desc') or o.get('text') }}</option>
+            {% else %}
+            <option value="{{ o }}">{{ o }}</option>
+            {% endif %}
+        {% endfor %}
+    </select>
+    <button type="button" class="sheet-add-pick" data-pick="{{ id }}" data-target="{{ target }}"{% if mode %} data-mode="{{ mode }}"{% endif %} style="background:#333;color:#fff;border:1px solid {{ accent }};padding:4px 8px;cursor:pointer;font-size:11px;text-transform:uppercase;">{{ btn }}</button>
+</div>
+{%- endmacro %}
+
+{% macro pick_set(id, options, target, accent='#888', label='Official list') -%}
+<select id="{{ id }}" class="sheet-set-pick" data-target="{{ target }}" style="width:100%;margin-bottom:6px;padding:5px;background:#111;color:#fff;border:1px solid {{ accent }};">
+    <option value="">— {{ label }} —</option>
+    {% for o in options or [] %}
+        {% if o is mapping %}
+        <option value="{{ o.get('text') or o.get('label') or o.get('desc') or o.get('name') or '' }}"{% if o.get('tier') %} data-tier="{{ o.tier }}"{% endif %}>{{ o.get('label') or o.get('name') or o.get('desc') or o.get('text') }}</option>
+        {% else %}
+        <option value="{{ o }}">{{ o }}</option>
+        {% endif %}
+    {% endfor %}
+</select>
+{%- endmacro %}

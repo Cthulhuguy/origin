@@ -1,0 +1,109 @@
+{# Shared Party NPC — TEAM COMPANIONS dropdowns (×3) for every Story Generator.
+   Must import with context so story_npc_catalog from the context processor is visible:
+   Usage: {% from "_npc_fields.html" import npc_fields with context %}
+          {{ npc_fields('mb', game='mork_borg', border='#ffe500', text='#bbb', bg='#000', fg='#ffe500',
+                        saved_chars=mork_borg_table_characters) }}
+   game= must match a key in story_npc_catalog.games (mork_borg, alien, …).
+   saved_chars= roster rows (id/name/char_type/career/portrait) add a Made Characters optgroup
+   with values char:<id>. Each slot shows a profile-picture preview when the pick has one.
+#}
+{% macro npc_fields(uid, game='', border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5', saved_chars=None) -%}
+{% set cat = story_npc_catalog if story_npc_catalog is defined else {} %}
+{% set g = (cat.get('games') or {}).get(game) or {} %}
+{% set options = g.get('options') or [] %}
+{% set option_groups = g.get('option_groups') or [] %}
+{% set kind = g.get('label') or 'Class' %}
+{% set roster = saved_chars if saved_chars is not none else [] %}
+{% set has_pregen = (option_groups|length > 0) or (options|length > 0) %}
+{% set has_made = roster is iterable and roster|length > 0 %}
+{% if has_pregen or saved_chars is not none %}
+<div class="npc-fields" data-npc-root data-npc-game="{{ game }}" data-slot-section
+     style="margin: 0 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <div style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }}; margin-bottom: 6px;">
+        Party NPCs — TEAM COMPANIONS
+    </div>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        Optional companions who travel with your group (not hostile monsters).
+        Leave <strong style="color: {{ fg }};">None</strong> to omit a slot.
+        Use <strong style="color: {{ fg }};">Random all</strong> to set every slot in this section to Random at once.
+        <strong style="color: {{ fg }};">Pre-Generated</strong> rolls or loads a full companion sheet into the GM prompt.
+        <strong style="color: {{ fg }};">Made Characters</strong> pulls a sheet you already created on the Characters page.
+        Every NPC can carry a <strong style="color: {{ fg }};">profile picture</strong> — add or change it on that character’s sheet (Characters → open name → Profile picture). Packaged companions show their portrait here when selected.
+        The GM runs them as part of your party.
+    </p>
+    <input type="hidden" name="npc_game" value="{{ game }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: inherit;">NPC {{ i }} — team companion<br>
+            <select name="npc_class_{{ i }}" id="{{ uid }}-npc-class-{{ i }}"
+                data-npc-portrait-select
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+                <option value="__NONE__" selected>— None —</option>
+                {% if has_pregen %}
+                <option value="__RANDOM__">🎲 Random (pre-generated)</option>
+                {% endif %}
+                {% if option_groups %}
+                    {% for grp in option_groups %}
+                    <optgroup label="{{ grp.label }}">
+                    {% for o in grp.options %}
+                    {% if o is mapping %}
+                    <option value="{{ o.value }}" {% if o.portrait %}data-portrait="{{ url_for('static', filename=o.portrait) }}"{% endif %}>{{ o.label or o.value }}</option>
+                    {% else %}
+                    <option value="{{ o }}">{{ o }}</option>
+                    {% endif %}
+                    {% endfor %}
+                    </optgroup>
+                    {% endfor %}
+                {% elif options %}
+                    <optgroup label="Pre-Generated Characters (by {{ kind }})">
+                    {% for o in options %}
+                    <option value="{{ o }}">{{ o }}</option>
+                    {% endfor %}
+                    </optgroup>
+                {% endif %}
+                {% if saved_chars is not none %}
+                    <optgroup label="Made Characters">
+                    {% if has_made %}
+                        {% for tc in roster %}
+                        {% set pu = portrait_url(tc.portrait) if tc.portrait is defined else '' %}
+                        {% set owner_label = tc.owner_display or tc.owner_username or '' %}
+                        <option value="char:{{ tc.id }}" {% if pu %}data-portrait="{{ pu }}"{% endif %}>★ {{ tc.name }} ({{ tc.char_type or 'PC' }}{% if tc.career %} — {{ tc.career }}{% endif %}{% if owner_label and tc.owner_id != current_user_id %} · {{ owner_label }}{% endif %})</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="" disabled>No saved characters for this game yet</option>
+                    {% endif %}
+                    </optgroup>
+                {% endif %}
+            </select>
+            <div data-npc-portrait-wrap style="display:none; margin-top: 6px;">
+                <img data-npc-portrait-img src="" alt="" style="width: 72px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid {{ border }};">
+            </div>
+        </label>
+        {% endfor %}
+    </div>
+</div>
+<script>
+(function () {
+    function syncNpcPortrait(sel) {
+        if (!sel) return;
+        var wrap = sel.parentElement && sel.parentElement.querySelector('[data-npc-portrait-wrap]');
+        var img = wrap && wrap.querySelector('[data-npc-portrait-img]');
+        if (!wrap || !img) return;
+        var opt = sel.options[sel.selectedIndex];
+        var src = opt && opt.getAttribute('data-portrait');
+        if (src) {
+            img.src = src;
+            wrap.style.display = '';
+        } else {
+            img.removeAttribute('src');
+            wrap.style.display = 'none';
+        }
+    }
+    document.querySelectorAll('#{{ uid }}-npc-class-1, #{{ uid }}-npc-class-2, #{{ uid }}-npc-class-3').forEach(function (sel) {
+        sel.addEventListener('change', function () { syncNpcPortrait(sel); });
+        syncNpcPortrait(sel);
+    });
+})();
+</script>
+{% endif %}
+{%- endmacro %}

@@ -1,0 +1,68 @@
+{# Shared Real Life NPCs & Famous POS NPCs dropdown panels (×3 each) for ALL Story Generator forms.
+   Usage: {% from "_real_and_pos_npcs_fields.html" import real_and_pos_npcs_fields with context %}
+          {{ real_and_pos_npcs_fields(uid, border=border, text=text, bg=bg, fg=fg) }}
+#}
+{% macro real_and_pos_npcs_fields(uid, border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5') -%}
+{% set rl = real_life_npcs_lists if real_life_npcs_lists is defined else {} %}
+{% set rl_opts = rl.get('options') or [] %}
+{% set pos = famous_pos_npcs_lists if famous_pos_npcs_lists is defined else {} %}
+{% set pos_groups = pos.get('groups') or [] %}
+
+{% if rl_opts %}
+<div class="real-life-npcs-fields" data-real-npc-root data-slot-section
+     style="margin: 0 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <div style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }}; margin-bottom: 6px;">
+        Real Life NPCs — Recurring Cross-Game Cast ({{ rl_opts|length }})
+    </div>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        Drop recurring Real Life NPCs (Dewey, Anton, Martin, Ana Trujillo, Michael Florez, Jose Hernandez) into this story with their full <strong style="color: {{ fg }};">FIXED IDENTITY &amp; GM PLAYBOOK</strong> dossier intact.
+        Leave <strong style="color: {{ fg }};">None</strong> to omit a slot or pick <strong style="color: {{ fg }};">Random</strong>.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: inherit;">Real Life NPC {{ i }}<br>
+            <select name="real_npc_{{ i }}" id="{{ uid }}-real-npc-{{ i }}"
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+                <option value="__NONE__" selected>— None —</option>
+                <option value="__RANDOM__">🎲 Random</option>
+                {% for o in rl_opts %}
+                <option value="{{ o.value }}">{{ o.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if pos_groups %}
+<div class="famous-pos-npcs-fields" data-pos-npc-root data-slot-section
+     style="margin: 0 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <div style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }}; margin-bottom: 6px;">
+        Famous POS NPCs — {{ pos.get('count', 100) }} Celebrities, Actors, Hosts &amp; Musicians
+    </div>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        Inject any of 100 Famous POS Celebrities &amp; Musicians (Tom Hanks, Jerry Seinfeld, Oprah, Jennifer Lopez, Jay-Z, Beyoncé, and 94 more) into this session with an unflinching <strong style="color: {{ fg }};">GM Satire &amp; Portrayal Dossier</strong> (public PR brand vs. documented behind-the-scenes entitlement, cadence, entourage, and ego triggers).
+        Leave <strong style="color: {{ fg }};">None</strong> to omit a slot or pick <strong style="color: {{ fg }};">Random</strong>.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: inherit;">Famous POS NPC {{ i }}<br>
+            <select name="pos_npc_{{ i }}" id="{{ uid }}-pos-npc-{{ i }}"
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+                <option value="__NONE__" selected>— None —</option>
+                <option value="__RANDOM__">🎲 Random</option>
+                {% for grp in pos_groups %}
+                <optgroup label="{{ grp.label }}">
+                    {% for o in grp.options %}
+                    <option value="{{ o.value }}">{{ o.label }}</option>
+                    {% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+        </label>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{%- endmacro %}

@@ -1,0 +1,70 @@
+{# Shared Equipment.pdf shop kit for Stories (all games except Dragonbane /
+   Twilight Sword / Blade Runner / Alien).
+   Usage: {% from "_equipment_shop_field.html" import equipment_shop_field with context %}
+#}
+{% macro equipment_shop_field(uid='eq', border='#e02020', text='#e08080', bg='#0a0404', fg='#f0d0d0') -%}
+{% set shop = equipment_shop_lists if equipment_shop_lists is defined else {} %}
+{% set groups = shop.get('equipment_groups', []) %}
+<div data-slot-section data-equipment-shop="{{ uid }}" style="background: rgba(0,0,0,0.25); border: 1px solid {{ border }}; border-radius: 6px; padding: 14px; margin-bottom: 16px;">
+    <h4 style="margin: 0 0 8px; color: {{ border }}; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Equipment.pdf — Shop Kit</h4>
+    <p style="margin: 0 0 12px; font-size: 12px; color: {{ text }}; line-height: 1.45;">
+        Bags, office supplies, cantina, lodging &amp; services from the Equipment price list.
+        Leave <strong>None</strong> to skip; <strong>+ Add another</strong> stacks more purchases onto the briefing.
+    </p>
+    <div id="{{ uid }}-equipment-slots" style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+        <label class="eq-slot" style="display: block; font-size: 13px; color: {{ fg }};">
+            <span class="eq-slot-label">Item 1</span><br>
+            <select name="equipment_shop" style="width: 100%; margin-top: 5px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px; border-radius: 4px; font-size: 12px;">
+                <option value="__NONE__" selected>— None —</option>
+                <option value="__RANDOM__">🎲 Random</option>
+                {% for grp in groups %}
+                <optgroup label="{{ grp.label }}">
+                    {% for opt in grp.options %}
+                    <option value="{{ opt.value }}">{{ opt.label }}{% if opt.note %} — {{ opt.note }}{% endif %}</option>
+                    {% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <button type="button" id="{{ uid }}-add-equipment" style="margin-top: 10px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 6px 12px; cursor: pointer; text-transform: uppercase; font-size: 11px; font-weight: bold;">
+        + Add another Equipment item
+    </button>
+    <template id="{{ uid }}-equipment-template">
+        <label class="eq-slot" style="display: block; font-size: 13px; color: {{ fg }};">
+            <span class="eq-slot-label">Item</span><br>
+            <select name="equipment_shop" style="width: 100%; margin-top: 5px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px; border-radius: 4px; font-size: 12px;">
+                <option value="__NONE__" selected>— None —</option>
+                <option value="__RANDOM__">🎲 Random</option>
+                {% for grp in groups %}
+                <optgroup label="{{ grp.label }}">
+                    {% for opt in grp.options %}
+                    <option value="{{ opt.value }}">{{ opt.label }}{% if opt.note %} — {{ opt.note }}{% endif %}</option>
+                    {% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+        </label>
+    </template>
+</div>
+<script>
+(function () {
+    const uid = {{ uid | tojson }};
+    const slots = document.getElementById(uid + '-equipment-slots');
+    const btn = document.getElementById(uid + '-add-equipment');
+    const tpl = document.getElementById(uid + '-equipment-template');
+    if (!slots || !btn || !tpl) return;
+    function renumber() {
+        Array.prototype.forEach.call(slots.querySelectorAll('.eq-slot'), function (el, idx) {
+            const lab = el.querySelector('.eq-slot-label');
+            if (lab) lab.textContent = 'Item ' + (idx + 1);
+        });
+    }
+    btn.addEventListener('click', function () {
+        const node = tpl.content.cloneNode(true);
+        slots.appendChild(node);
+        renumber();
+    });
+})();
+</script>
+{%- endmacro %}

@@ -1,0 +1,30 @@
+{# Shared expandable "How to roll" panel for Character Generators.
+   Usage: {% from "_how_to_roll.html" import how_to_roll with context %}
+          {{ how_to_roll('alien', accent='#2e7d32', fg='#b8e0b8', bg='rgba(0,40,0,0.45)') }}
+#}
+{% macro how_to_roll(game_key, accent='#888', fg='#ccc', bg='rgba(0,0,0,0.35)', border=None) -%}
+{%- set info = (chargen_roll_instructions or {}).get(game_key) -%}
+{%- if info -%}
+{%- set edge = border or accent -%}
+<details class="chargen-how-to-roll" open style="margin: 12px 0 14px; max-width: 920px; border: 1px solid {{ edge }}; background: {{ bg }}; border-radius: 4px; padding: 8px 12px;">
+    <summary style="cursor: pointer; color: {{ accent }}; font-weight: bold; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; list-style: none;">
+        ▸ {{ info.title or 'How to roll' }}
+        <span style="font-weight: normal; text-transform: none; letter-spacing: 0; opacity: 0.85; margin-left: 6px;">(manual / table dice — Auto generate still available)</span>
+    </summary>
+    <div style="margin-top: 8px; color: {{ fg }}; font-size: 13px; line-height: 1.45;">
+        <ul style="margin: 0; padding-left: 1.2em;">
+            {% for line in info.lines %}
+            <li style="margin-bottom: 6px;">{{ line }}</li>
+            {% endfor %}
+        </ul>
+        {% if info.source %}
+        <p style="margin: 8px 0 0; font-size: 11px; opacity: 0.7;">Source: {{ info.source }}</p>
+        {% endif %}
+    </div>
+</details>
+<style>
+details.chargen-how-to-roll > summary::-webkit-details-marker { display: none; }
+details.chargen-how-to-roll[open] > summary { margin-bottom: 2px; }
+</style>
+{%- endif -%}
+{%- endmacro %}

@@ -1,0 +1,37 @@
+{# Shared Country of Origin + Mother/Father Ancestry dropdowns.
+   Usage: {% from "_country_ancestry_fields.html" import country_ancestry_fields with context %}
+          {{ country_ancestry_fields(bg='#2a2218', fg='#f5ecd8', border='#8b6914') }}
+#}
+{% macro country_ancestry_fields(bg='#1a1a1a', fg='#fff', border='#555', margin_top='12px') -%}
+{% set wc = world_countries_lists if world_countries_lists is defined else {} %}
+{% set countries = wc.get('countries', []) %}
+<div data-slot-section style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: {{ margin_top }}; border-top: 1px dashed {{ border }}; padding-top: 12px;">
+    <label>Country of Origin<br>
+        <select name="country_of_origin" style="min-width: 200px; max-width: 280px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 4px;">
+            <option value="__RANDOM__" selected>🎲 Random</option>
+            <option value="__NONE__">— None —</option>
+            {% for c in countries %}
+            <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Mother Ancestry<br>
+        <select name="mother_ancestry" style="min-width: 200px; max-width: 280px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 4px;">
+            <option value="__NONE__" selected>— None —</option>
+            <option value="__RANDOM__">🎲 Random</option>
+            {% for c in countries %}
+            <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Father Ancestry<br>
+        <select name="father_ancestry" style="min-width: 200px; max-width: 280px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 4px;">
+            <option value="__NONE__" selected>— None —</option>
+            <option value="__RANDOM__">🎲 Random</option>
+            {% for c in countries %}
+            <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</div>
+{%- endmacro %}

@@ -1,0 +1,53 @@
+{# Shared Romance section for every Story Generator.
+   Must import with context so romance_catalog from the context processor is visible:
+   Usage: {% from "_romance_fields.html" import romance_field with context %}
+          {{ romance_field('va', border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5') }}
+#}
+{% macro romance_field(uid, border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5') -%}
+{% set cat = romance_catalog if romance_catalog is defined else {} %}
+{% set fields = cat.get('fields', []) %}
+{% if fields %}
+<div class="romance-field" data-romance-root data-slot-section style="margin: 0 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <div style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }}; margin-bottom: 6px;">Romance</div>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        Shared Love Interest / Romance / Relationship Event seeds (Heinrich Ch. 23) for every Story Generator.
+        Leave None to omit; Random resolves on generate. Use <strong style="color: {{ fg }};">Random all</strong> to set every romance dropdown in this section at once. Selections feed a labeled ROMANCE block in the GM prompt.
+    </p>
+    {% for f in fields if not f.get('detail') %}
+    <label style="display: block; margin: 0 0 10px; color: inherit; font-size: 13px;">{{ f.label }}<br>
+        <select name="{{ f.key }}" id="{{ uid }}-{{ f.key }}"
+            style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+            <option value="__NONE__">— None —</option>
+            <option value="__RANDOM__">🎲 Random</option>
+            {% for o in f.options %}
+            <option value="{{ o.id }}">{% if o.range %}{{ o.range }} — {% endif %}{{ o.name }}</option>
+            {% endfor %}
+        </select>
+        {% if f.hint %}
+        <span style="display: block; font-size: 11px; color: {{ text }}; margin-top: 3px; opacity: 0.85;">{{ f.hint }}</span>
+        {% endif %}
+    </label>
+    {% endfor %}
+    <details style="margin-top: 4px;">
+        <summary style="cursor: pointer; color: {{ text }}; font-size: 12px; user-select: none;">Romance details (optional sub-rolls)</summary>
+        <div style="margin-top: 10px;">
+            {% for f in fields if f.get('detail') %}
+            <label style="display: block; margin: 0 0 10px; color: inherit; font-size: 12px;">{{ f.label }}<br>
+                <select name="{{ f.key }}" id="{{ uid }}-{{ f.key }}"
+                    style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 7px; font-size: 12px;">
+                    <option value="__NONE__">— None —</option>
+                    <option value="__RANDOM__">🎲 Random</option>
+                    {% for o in f.options %}
+                    <option value="{{ o.id }}">{{ o.name }}</option>
+                    {% endfor %}
+                </select>
+                {% if f.hint %}
+                <span style="display: block; font-size: 11px; color: {{ text }}; margin-top: 3px; opacity: 0.85;">{{ f.hint }}</span>
+                {% endif %}
+            </label>
+            {% endfor %}
+        </div>
+    </details>
+</div>
+{% endif %}
+{%- endmacro %}

@@ -1,0 +1,30 @@
+{# Shared Mental Condition dropdown for CoC / Delta Green / Miami 86.
+   Usage (create form):
+     {% from "_mental_condition_field.html" import mental_condition_field with context %}
+     {{ mental_condition_field(bg='#1a1a1a', fg='#d4c4a1', border='#5a6650') }}
+   Usage (character sheet — pass selected= current value):
+     {{ mental_condition_field(bg=..., fg=..., border=..., selected=safe_attrs.get('Mental_Condition', ''), include_random=false) }}
+#}
+{% macro mental_condition_field(bg='#1a1a1a', fg='#fff', border='#555', selected='', include_random=true, label='Mental Condition', name='mental_condition', margin_top='0', full_width=false) -%}
+{% set mc = mental_conditions_lists if mental_conditions_lists is defined else {} %}
+{% set cats = mc.get('categories', []) %}
+{% set sel = (selected or '')|trim %}
+<label style="{% if margin_top and margin_top != '0' %}margin-top: {{ margin_top }}; display: inline-block;{% endif %}{% if full_width %}width: 100%;{% endif %}">{{ label }}<br>
+    <select name="{{ name }}" style="min-width: 220px; max-width: {% if full_width %}100%{% else %}320px{% endif %}; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 4px;{% if full_width %} width: 100%;{% endif %}">
+        <option value="__NONE__" {% if not sel or sel == 'None' or sel == '__NONE__' %}selected{% endif %}>None</option>
+        {% if include_random %}
+        <option value="__RANDOM__">Random</option>
+        {% endif %}
+        {% for cat in cats %}
+        <optgroup label="{{ cat.name }}">
+            {% for cond in cat.conditions %}
+            <option value="{{ cond.name }}" {% if sel == cond.name %}selected{% endif %}>{{ cond.name }}</option>
+            {% endfor %}
+        </optgroup>
+        {% endfor %}
+        {% if sel and sel not in (mc.get('names') or []) and sel not in ('None', '__NONE__', '__RANDOM__') %}
+        <option value="{{ sel }}" selected>{{ sel }} (custom)</option>
+        {% endif %}
+    </select>
+</label>
+{%- endmacro %}

@@ -1,0 +1,113 @@
+{# Shared Stories Rivals — antagonist competitor dropdowns (×3).
+   Mirrors Party NPCs / TEAM COMPANIONS (pre-generated + Made Characters), but stamps
+   rivals as opponents (not party). Place directly under {{ npc_fields(...) }}.
+   Usage: {% from "_rival_fields.html" import rival_fields with context %}
+          {{ rival_fields('pb', game='pirate_borg', border='#b30000', text='#ff8a80',
+                          bg='#111', fg='#ffd7d0', saved_chars=pirate_borg_table_characters) }}
+   Each slot shows a profile-picture preview when the pick has a data-portrait (pregen or made).
+#}
+{% from "_real_and_pos_npcs_fields.html" import real_and_pos_npcs_fields with context %}
+{% macro rival_fields(uid, game='', border='#5a4a30', text='#c4a574', bg='#0a0806', fg='#e8d5b5', saved_chars=None) -%}
+{% set cat = story_npc_catalog if story_npc_catalog is defined else {} %}
+{% set g = (cat.get('games') or {}).get(game) or {} %}
+{% set options = g.get('options') or [] %}
+{% set option_groups = g.get('option_groups') or [] %}
+{% set kind = g.get('label') or 'Class' %}
+{% set roster = saved_chars if saved_chars is not none else [] %}
+{% set has_pregen = (option_groups|length > 0) or (options|length > 0) %}
+{% set has_made = roster is iterable and roster|length > 0 %}
+{% if has_pregen or saved_chars is not none %}
+<div class="rival-fields" data-rival-root data-rival-game="{{ game }}" data-slot-section
+     style="margin: 0 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <div style="font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: {{ fg }}; margin-bottom: 6px;">
+        Rivals — antagonist competitors
+    </div>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.4; opacity: 0.95;">
+        Optional rivals who race or oppose the party (not Party NPC companions).
+        Leave <strong style="color: {{ fg }};">None</strong> to omit a slot.
+        Use <strong style="color: {{ fg }};">Random all</strong> to set every rival slot in this section to Random at once.
+        <strong style="color: {{ fg }};">Pre-Generated</strong> rolls or loads a full antagonist sheet into the GM prompt.
+        <strong style="color: {{ fg }};">Made Characters</strong> pulls a sheet you already created on the Characters page
+        (NPC or PC) and stamps it as a rival.
+        Packaged rivals show their <strong style="color: {{ fg }};">portrait</strong> here when selected.
+        Do not treat them as allies unless play clearly flips them.
+    </p>
+    <input type="hidden" name="rival_game" value="{{ game }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        {% for i in [1, 2, 3] %}
+        <label style="display: block; font-size: 13px; color: inherit;">Rival {{ i }} — antagonist<br>
+            <select name="rival_{{ i }}" id="{{ uid }}-rival-{{ i }}"
+                data-rival-portrait-select
+                style="width: 100%; margin-top: 4px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px;">
+                <option value="__NONE__" selected>— None —</option>
+                {% if has_pregen %}
+                <option value="__RANDOM__">🎲 Random (pre-generated)</option>
+                {% elif has_made %}
+                <option value="__RANDOM__">🎲 Random (made character)</option>
+                {% endif %}
+                {% if option_groups %}
+                    {% for grp in option_groups %}
+                    <optgroup label="{{ grp.label }}">
+                    {% for o in grp.options %}
+                    {% if o is mapping %}
+                    <option value="{{ o.value }}" {% if o.portrait %}data-portrait="{{ url_for('static', filename=o.portrait) }}"{% endif %}>{{ o.label or o.value }}</option>
+                    {% else %}
+                    <option value="{{ o }}">{{ o }}</option>
+                    {% endif %}
+                    {% endfor %}
+                    </optgroup>
+                    {% endfor %}
+                {% elif options %}
+                    <optgroup label="Pre-Generated Characters (by {{ kind }})">
+                    {% for o in options %}
+                    <option value="{{ o }}">{{ o }}</option>
+                    {% endfor %}
+                    </optgroup>
+                {% endif %}
+                {% if saved_chars is not none %}
+                    <optgroup label="Made Characters">
+                    {% if has_made %}
+                        {% for tc in roster %}
+                        {% set pu = portrait_url(tc.portrait) if tc.portrait is defined else '' %}
+                        {% set owner_label = tc.owner_display or tc.owner_username or '' %}
+                        <option value="char:{{ tc.id }}" {% if pu %}data-portrait="{{ pu }}"{% endif %}>★ {{ tc.name }} ({{ tc.char_type or 'PC' }}{% if tc.career %} — {{ tc.career }}{% endif %}{% if owner_label and tc.owner_id != current_user_id %} · {{ owner_label }}{% endif %})</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="" disabled>No saved characters for this game yet</option>
+                    {% endif %}
+                    </optgroup>
+                {% endif %}
+            </select>
+            <div data-rival-portrait-wrap style="display:none; margin-top: 6px;">
+                <img data-rival-portrait-img src="" alt="" style="width: 72px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid {{ border }};">
+            </div>
+        </label>
+        {% endfor %}
+    </div>
+</div>
+<script>
+(function () {
+    function syncRivalPortrait(sel) {
+        if (!sel) return;
+        var wrap = sel.parentElement && sel.parentElement.querySelector('[data-rival-portrait-wrap]');
+        var img = wrap && wrap.querySelector('[data-rival-portrait-img]');
+        if (!wrap || !img) return;
+        var opt = sel.options[sel.selectedIndex];
+        var src = opt && opt.getAttribute('data-portrait');
+        if (src) {
+            img.src = src;
+            wrap.style.display = '';
+        } else {
+            img.removeAttribute('src');
+            wrap.style.display = 'none';
+        }
+    }
+    document.querySelectorAll('#{{ uid }}-rival-1, #{{ uid }}-rival-2, #{{ uid }}-rival-3').forEach(function (sel) {
+        sel.addEventListener('change', function () { syncRivalPortrait(sel); });
+        syncRivalPortrait(sel);
+    });
+})();
+</script>
+{% endif %}
+{{ real_and_pos_npcs_fields(uid, border=border, text=text, bg=bg, fg=fg) }}
+{%- endmacro %}

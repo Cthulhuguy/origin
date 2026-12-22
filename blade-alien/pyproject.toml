@@ -1,0 +1,15 @@
+[project]
+name = "blade-alien"
+version = "0.1.0"
+description = "Alien and Blade Runner table ledger with Golden Dawn, Thoth, and Traditional tarot"
+requires-python = ">=3.12"
+dependencies = [
+  "flask>=3.0.0",
+  "werkzeug>=3.0.0",
+  "gunicorn>=22.0.0",
+  "PyJWT>=2.8.0",
+  "cryptography>=42.0.0",
+]
+
+[tool.vercel]
+entrypoint = "app:app"

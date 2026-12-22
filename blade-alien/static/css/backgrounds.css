@@ -1,0 +1,213 @@
+#dynamic-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #121212;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.4s ease;
+}
+
+nav {
+    position: relative;
+    z-index: 100;
+}
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+#dynamic-bg.bg-all {
+    background-image: none;
+    background-color: #121212;
+}
+
+#dynamic-bg.bg-alien {
+    background-color: #031208;
+    background-image: radial-gradient(ellipse at 20% 10%, rgba(0, 255, 102, 0.18), transparent 50%),
+        linear-gradient(180deg, #04140a 0%, #010503 100%);
+}
+
+#dynamic-bg.bg-bladerunner {
+    background-color: #050510;
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(0, 243, 255, 0.22), transparent 45%),
+        radial-gradient(ellipse at 10% 90%, rgba(255, 40, 80, 0.18), transparent 40%),
+        linear-gradient(160deg, #070712, #120818);
+}
+
+#dynamic-bg.bg-cyborg {
+    background-color: #050505;
+    background-image: linear-gradient(135deg, rgba(0, 255, 204, 0.12) 0%, transparent 40%),
+        linear-gradient(315deg, rgba(255, 0, 255, 0.14) 0%, #050505 55%);
+}
+
+#dynamic-bg.bg-dragonbane {
+    background-color: #1a2a14;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(180, 40, 40, 0.35), transparent 55%),
+        linear-gradient(180deg, #2e592f 0%, #1a331a 100%);
+}
+
+#dynamic-bg.bg-morkborg {
+    background-color: #0a0a0a;
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(217, 56, 30, 0.28), transparent 50%),
+        linear-gradient(#0a0a0a, #1a0808);
+}
+
+#dynamic-bg.bg-cthulhu {
+    background-color: #050a07;
+    background-image: radial-gradient(ellipse at 70% 80%, rgba(58, 90, 64, 0.35), transparent 50%),
+        linear-gradient(180deg, #07140c, #050a07);
+}
+
+#dynamic-bg.bg-kult {
+    background-color: #0a0505;
+    background-image: radial-gradient(ellipse at 50% 30%, rgba(122, 21, 21, 0.4), transparent 55%),
+        linear-gradient(#140808, #0a0505);
+}
+
+#dynamic-bg.bg-deltagreen {
+    background-color: #061208;
+    background-image: repeating-linear-gradient(
+            0deg,
+            rgba(61, 140, 74, 0.08) 0 2px,
+            transparent 2px 6px
+        ),
+        radial-gradient(ellipse at 50% 0%, rgba(61, 140, 74, 0.22), transparent 60%),
+        linear-gradient(180deg, #0a1a10, #040804);
+}
+
+#dynamic-bg.bg-marvel {
+    background-color: #1a0a0a;
+    background-image: linear-gradient(120deg, rgba(226, 54, 54, 0.35), rgba(20, 20, 40, 0.9));
+}
+
+#dynamic-bg.bg-pirateborg {
+    background-color: #120c08;
+    background-image: radial-gradient(ellipse at 20% 80%, rgba(180, 120, 40, 0.25), transparent 50%),
+        linear-gradient(#1a120c, #0c0806);
+}
+
+#dynamic-bg.bg-livingdead {
+    background-color: #101008;
+    background-image: linear-gradient(180deg, #2a2a10, #101008);
+}
+
+#dynamic-bg.bg-mothership {
+    background-color: #000;
+    background-image: radial-gradient(circle at 50% 50%, #222 0%, #000 70%);
+}
+
+#dynamic-bg.bg-gotham {
+    background-color: #050508;
+    background-image: linear-gradient(180deg, #0a1020 0%, #050508 100%);
+}
+
+#dynamic-bg.bg-hellspawn {
+    background-color: #080303;
+    background-image: radial-gradient(ellipse at 50% 40%, rgba(160, 16, 12, 0.28), transparent 55%),
+        linear-gradient(#120606, #080303);
+}
+
+#dynamic-bg.bg-kokotona {
+    background-color: #050505;
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(220, 220, 220, 0.08), transparent 45%),
+        linear-gradient(#0a0a0a, #050505);
+}
+
+#dynamic-bg.bg-torqueborg {
+    background-color: #1a0800;
+    background-image: radial-gradient(ellipse at 70% 20%, rgba(255, 90, 20, 0.25), transparent 50%),
+        linear-gradient(#2a1004, #120400);
+}
+
+#dynamic-bg.bg-twilightsword {
+    background-color: #0c1418;
+    background-image: linear-gradient(180deg, #142028, #0c1418);
+}
+
+#dynamic-bg.bg-ronin {
+    background-color: #050308;
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(180, 20, 60, 0.22), transparent 50%),
+        linear-gradient(#0a0610, #050308);
+}
+
+#dynamic-bg.bg-morkdod {
+    background-color: #0a0404;
+    background-image: radial-gradient(ellipse at 40% 30%, rgba(140, 20, 16, 0.3), transparent 50%),
+        linear-gradient(#140808, #0a0404);
+}
+
+#dynamic-bg.bg-frontierscum {
+    background-color: #161208;
+    background-image: linear-gradient(180deg, #2a2410, #161208);
+}
+
+#dynamic-bg.bg-psychokilla {
+    background-color: #100808;
+    background-image: linear-gradient(180deg, #2a1010, #100808);
+}
+
+#dynamic-bg.bg-voidbirth {
+    background-color: #040410;
+    background-image: radial-gradient(circle at 50% 40%, #12122a 0%, #040410 70%);
+}
+
+#dynamic-bg.bg-weirdhope {
+    background-color: #0c1c20;
+    background-image: radial-gradient(ellipse at 20% 80%, rgba(42, 138, 138, 0.28), transparent 50%),
+        linear-gradient(180deg, #0c1c20, #061014);
+}
+
+#dynamic-bg.bg-ecomofos {
+    background-color: #0a1810;
+    background-image: radial-gradient(ellipse at 70% 20%, rgba(80, 180, 90, 0.22), transparent 45%),
+        linear-gradient(180deg, #102818, #0a1810);
+}
+
+#dynamic-bg.bg-yokai {
+    background-color: #140a12;
+    background-image: radial-gradient(ellipse at 50% 30%, rgba(180, 60, 100, 0.22), transparent 50%),
+        linear-gradient(180deg, #1a1018, #0c080c);
+}
+
+#dynamic-bg.bg-miami86 {
+    background-color: #06141c;
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(255, 45, 149, 0.25), transparent 45%),
+        radial-gradient(ellipse at 10% 90%, rgba(0, 220, 200, 0.18), transparent 40%),
+        linear-gradient(160deg, #06141c, #0a0820);
+}
+
+#dynamic-bg.bg-vaesen {
+    background-color: #1a1410;
+    background-image: radial-gradient(ellipse at 40% 10%, rgba(139, 105, 20, 0.28), transparent 50%),
+        linear-gradient(180deg, #241c14, #12100c);
+}
+
+#dynamic-bg.bg-walkingdead {
+    background-color: #12100c;
+    background-image: linear-gradient(180deg, #2a2418, #12100c);
+}
+
+#dynamic-bg.bg-inkribbon {
+    background-color: #101018;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(120, 120, 160, 0.2), transparent 55%),
+        linear-gradient(180deg, #181822, #101018);
+}
+
+#dynamic-bg.bg-cthulhudreamt {
+    background-color: #0a1220;
+    background-image: radial-gradient(ellipse at 60% 40%, rgba(58, 106, 154, 0.3), transparent 50%),
+        linear-gradient(180deg, #0a1220, #060a14);
+}
+
+#dynamic-bg.bg-corpborg {
+    background-color: #0a0a0a;
+    background-image: linear-gradient(135deg, rgba(0, 255, 0, 0.1) 0%, transparent 40%),
+        linear-gradient(180deg, #101010, #050505);
+}
+
+#dynamic-bg.bg-default {
+    background-color: #121212;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(77, 166, 255, 0.08), transparent 55%);
+}

@@ -1,0 +1,40 @@
+{# Named tarot reading picker for Stories GM influence.
+   Usage: {% from "_tarot_reading_field.html" import tarot_reading_field with context %}
+          {{ tarot_reading_field('br', border='#ff5533', text='#ffaa77', bg='#080c14', fg='#e0e8f8') }}
+#}
+{% macro tarot_reading_field(uid='tr', border='#666', text='#aaa', bg='#111', fg='#eee') -%}
+{% set groups = kult_tarot_reading_groups if kult_tarot_reading_groups is defined else [] %}
+<div class="tarot-reading-field" data-tarot-reading-root
+     style="margin: 12px 0 14px; padding: 12px 14px; border: 1px solid {{ border }}; background: {{ bg }};">
+    <h4 style="margin: 0 0 8px; color: {{ fg }}; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em;">
+        Tarot GM influence
+    </h4>
+    <p style="margin: 0 0 10px; font-size: 11px; color: {{ text }}; line-height: 1.45;">
+        Optional. Attach a named reading from the Tarot tab
+        (Golden Dawn, Thoth, or Traditional). The spread stamps into this
+        game’s GM prompt with TABLE VOICE: no puppeting, no unearned clues,
+        players roll, one beat at a time.
+        Draw and name readings on
+        <a href="{{ url_for('tarot_page') }}" style="color: {{ fg }};">Tarot</a>.
+    </p>
+    <label style="display: block; font-size: 13px; color: inherit;">
+        Named reading
+        <select name="tarot_reading_id" id="{{ uid }}-tarot-reading-id"
+            style="width: 100%; max-width: 520px; margin-top: 6px; background: {{ bg }}; color: {{ fg }}; border: 1px solid {{ border }}; padding: 8px; font-weight: bold;">
+            <option value="__NONE__" selected>— None —</option>
+            {% for g in groups %}
+            {% if g.readings %}
+            <optgroup label="{{ g.name }}">
+                {% for r in g.readings %}
+                <option value="{{ r.id }}">★ {{ r.name }}{% if r.question %} — {{ r.question[:48] }}{% if r.question|length > 48 %}…{% endif %}{% endif %}</option>
+                {% endfor %}
+            </optgroup>
+            {% endif %}
+            {% endfor %}
+        </select>
+    </label>
+    <p style="margin: 8px 0 0; font-size: 11px; color: {{ text }}; line-height: 1.4;">
+        Readings group by deck and spread. Leave None to skip tarot fuel.
+    </p>
+</div>
+{%- endmacro %}

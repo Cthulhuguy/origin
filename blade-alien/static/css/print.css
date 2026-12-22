@@ -1,0 +1,141 @@
+@page {
+    size: letter;
+    margin: 0.55in;
+}
+
+@media print {
+    html, body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 11pt;
+        height: auto !important;
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    nav,
+    #dynamic-bg,
+    #tl-expand-overlay,
+    #img-modal,
+    .no-print,
+    .gm-prompt-box,
+    .sheet-pick-row,
+    select.sheet-set-pick,
+    button,
+    input[type="file"],
+    input[type="submit"],
+    input[type="button"] {
+        display: none !important;
+    }
+
+    .container,
+    .container > div,
+    form,
+    fieldset,
+    legend,
+    label,
+    div {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    .container {
+        padding: 0 !important;
+        height: auto !important;
+    }
+
+    .container > div,
+    fieldset,
+    legend {
+        background: #fff !important;
+        color: #111 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+
+    fieldset {
+        border: 1px solid #333 !important;
+        /* Allow tall sections (expanded textareas) to span pages instead of clipping */
+        break-inside: auto;
+        page-break-inside: auto;
+        margin-bottom: 10pt !important;
+        padding: 8pt !important;
+        height: auto !important;
+    }
+
+    legend {
+        color: #111 !important;
+        background: #fff !important;
+        padding: 0 6pt !important;
+        font-weight: bold;
+    }
+
+    h1, h2, h3, h4, h5, p, label, li, span, td, th, strong, div {
+        color: #111 !important;
+    }
+
+    a {
+        color: #111 !important;
+        text-decoration: none !important;
+    }
+
+    input, select, textarea {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #444 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Browsers often ignore height:auto on textareas when printing.
+       JS sets an explicit scrollHeight before print; these rules keep
+       that expansion and kill scroll clipping. */
+    textarea {
+        overflow: hidden !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        resize: none !important;
+        box-sizing: border-box !important;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    img {
+        max-width: 140px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        display: inline-block !important;
+        appearance: auto;
+        width: auto;
+        height: auto;
+    }
+
+    .print-only-banner {
+        display: block !important;
+        font-weight: bold;
+        margin: 0 0 12pt 0;
+        font-size: 12pt;
+        border-bottom: 2px solid #111;
+        padding-bottom: 6pt;
+    }
+
+    .fullscreen-mode {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        z-index: auto !important;
+        overflow: visible !important;
+        max-height: none !important;
+        height: auto !important;
+        background: #fff !important;
+    }
+}

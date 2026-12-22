@@ -1,0 +1,2 @@
+{# Hidden CSRF field for POST forms. Prefer this over relying on after_request/JS inject. #}
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
