@@ -3,7 +3,7 @@
 Dewey (Dewy), Anton, Martin, Jose Hernandez, Michael Florez, and Ana Trujillo
 appear in their own dedicated "Real Life NPCs" dropdown across all games (as well
 as under every game's Party NPC / Rival optgroups and the Characters page).
-Each carries a FIXED IDENTITY & GM PLAYBOOK mandate that Gemini must run
+Each carries a FIXED IDENTITY & GM PLAYBOOK mandate that Claude must run
 accurately and never soften.
 """
 

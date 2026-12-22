@@ -1,7 +1,7 @@
 """Blade Runner RPG — Solo Mode Asset Pack tables (Free League).
 
 Source: Blade Runner Asset Pack Solo Mode (Case File tables + Solo procedures).
-Used by Stories so Gemini can ask the player to roll, then interpret results.
+Used by Stories so Claude can ask the player to roll, then interpret results.
 """
 
 from __future__ import annotations
@@ -227,7 +227,7 @@ DOWNTIME_STREET = [
 
 
 def format_oracle_reference() -> str:
-    """Full lookup block stamped into the Gemini prompt."""
+    """Full lookup block stamped into the Claude prompt."""
     lines = [
         "=== SOLO MODE / CASE GENERATOR ORACLE TABLES (LOCKED LOOKUP) ===",
         "Sources: Blade Runner Asset Pack — Solo Mode + Case File / Case Generator briefing tables.",
@@ -296,7 +296,7 @@ def format_oracle_reference() -> str:
 
 def format_dice_ask_mandate() -> str:
     return """=== CRITICAL — PLAYER ROLLS THE DICE (SOLO MODE / CASE GENERATOR) ===
-Gemini is the Esper / Game Runner. The PLAYER rolls the dice. You NEVER roll for them.
+Claude is the Esper / Game Runner. The PLAYER rolls the dice. You NEVER roll for them.
 
 ALWAYS, as the case progresses — before revealing who appears, where the trail leads, or how the plot advances — STOP and ask the player to roll. Then WAIT for their reported result. Only after they answer do you narrate using the Solo Mode / Case Generator oracle tables in this prompt.
 

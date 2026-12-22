@@ -156,6 +156,7 @@
             label.indexOf("case") !== -1 ||
             label.indexOf("tale") !== -1 ||
             label.indexOf("gemini") !== -1 ||
+            label.indexOf("claude") !== -1 ||
             label.indexOf("character") !== -1));
       if (!looksGenerate) return;
       var form = t.form || (t.closest && t.closest("form"));

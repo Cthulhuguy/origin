@@ -37,7 +37,7 @@
         <p style="color: #bbb; max-width: 900px; font-size: 14px; line-height: 1.5; margin-bottom: 16px;">
             LAPD mode builds a <strong>Case File</strong>. Replicant Rebellion mode builds an Underground <strong>Operation</strong>
             (Rebellion Prompts, Home Turfs &amp; Hot Zones, Rebellion Assets) — not an RDU desk briefing.
-            Solo Mode dice-ask stays active either way. Defaults are <strong>None</strong> (Gemini asks you to roll in play).
+            Solo Mode dice-ask stays active either way. Defaults are <strong>None</strong> (Claude asks you to roll in play).
             <strong>Random</strong> immediately picks a concrete option in that dropdown. The GM prompt always stops for <strong>who you meet</strong>,
             <strong>where you go</strong>, and <strong>how the story progresses</strong>.
         </p>
@@ -468,7 +468,7 @@
             <div style="background: #161e2b; border: 1px solid #334460; border-radius: 6px; padding: 14px; margin-bottom: 16px;">
                 <h4 style="margin: 0 0 6px; color: #ff7755; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">4. Solo Mode seeds (optional — default None)</h4>
                 <p style="font-size: 12px; color: #8ba9c9; margin: 0 0 10px; line-height: 1.4;">
-                    Leave <strong>None</strong> so Gemini asks you to roll these as the case progresses (who / where / progress).
+                    Leave <strong>None</strong> so Claude asks you to roll these as the case progresses (who / where / progress).
                     Pick or Random only if you want that beat locked before paste.
                 </p>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
@@ -911,7 +911,7 @@
                                 document.getElementById(prefix + 'copy');
                             if (copyBtn) copyBtn.style.display = 'inline-block';
                             if (status && form.id === 'miami86-story-form') {
-                                status.textContent = 'Prompt ready — copy and paste into Gemini.';
+                                status.textContent = 'Prompt ready — copy and paste into Claude.';
                             }
                         };
                         if (window.TableLedgerGM && TableLedgerGM.fillStoryResult) {
@@ -990,7 +990,7 @@
                     if (!text) return;
                     function ok() {
                         if (statusEl) {
-                            statusEl.textContent = 'Copied. Paste into Gemini.';
+                            statusEl.textContent = 'Copied. Paste into Claude.';
                             setTimeout(function () { if (statusEl) statusEl.textContent = ''; }, 3500);
                         }
                     }
@@ -1074,7 +1074,7 @@
             if (!text) return;
             function ok() {
                 if (statusEl) {
-                    statusEl.textContent = okMsg || 'Copied. Paste into Gemini.';
+                    statusEl.textContent = okMsg || 'Copied. Paste into Claude.';
                     setTimeout(function () { if (statusEl) statusEl.textContent = ''; }, 3500);
                 }
             }
@@ -1121,7 +1121,7 @@
                         mvWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                     }
                     if (mvCopyBtn) mvCopyBtn.style.display = 'inline-block';
-                    if (mvStatus) mvStatus.textContent = 'Prompt ready — one paste for Gemini.';
+                    if (mvStatus) mvStatus.textContent = 'Prompt ready — one paste for Claude.';
                     if (mvResult) mvResult.scrollTop = 0;
                 }).catch(function () {
                     if (mvStatus) mvStatus.textContent = 'Could not generate.';
@@ -1130,7 +1130,7 @@
         }
         if (mvCopyBtn && mvResult) {
             mvCopyBtn.addEventListener('click', function () {
-                copyTextToClipboard(mvResult.value || '', mvStatus, 'Copied. Paste into Gemini.');
+                copyTextToClipboard(mvResult.value || '', mvStatus, 'Copied. Paste into Claude.');
             });
         }
         document.querySelectorAll('.story-copy-body').forEach(function (btn) {
@@ -1449,7 +1449,7 @@
             document.getElementById('dg-eaters-copy'),
             document.getElementById('dg-eaters-status'),
             "{{ url_for('stories_delta_green_eaters_prompt') }}",
-            'Copied. Paste into Gemini as Handler.'
+            'Copied. Paste into Claude as Handler.'
         );
 
         // Delta Green Story & Operations Generator logic
@@ -2608,7 +2608,7 @@
                     }
                     if (rotldCopyBtn) rotldCopyBtn.style.display = 'inline-block';
                     if (rotldStatus) {
-                        rotldStatus.textContent = 'Prompt ready — paste into Gemini.';
+                        rotldStatus.textContent = 'Prompt ready — paste into Claude.';
                         setTimeout(function () { if (rotldStatus) rotldStatus.textContent = ''; }, 4000);
                     }
                     if (rotldRes) rotldRes.scrollTop = 0;
@@ -2624,7 +2624,7 @@
                 if (!text) return;
                 function ok() {
                     if (rotldStatus) {
-                        rotldStatus.textContent = 'Copied. Paste into Gemini.';
+                        rotldStatus.textContent = 'Copied. Paste into Claude.';
                         setTimeout(function () { if (rotldStatus) rotldStatus.textContent = ''; }, 3500);
                     }
                 }
@@ -3999,7 +3999,7 @@
                     }
                     if (rnCopyBtn) rnCopyBtn.style.display = 'inline-block';
                     if (rnStatus) {
-                        rnStatus.textContent = 'Prompt ready — paste into Gemini.';
+                        rnStatus.textContent = 'Prompt ready — paste into Claude.';
                         setTimeout(function () { if (rnStatus) rnStatus.textContent = ''; }, 4000);
                     }
                     if (rnRes) rnRes.scrollTop = 0;

@@ -2,7 +2,7 @@
 
 Generators already expand many dropdowns into full dossiers, but some games
 omit locked form choices (custom notes, geography, lore, niche catalogs).
-``finalize_story`` calls ``apply_story_selections_to_story`` so the Gemini /
+``finalize_story`` calls ``apply_story_selections_to_story`` so the Claude /
 Copy paths always carry an explicit STORY SELECTIONS block from the posted form.
 """
 
@@ -175,7 +175,7 @@ def selections_from_form(
     """Return ordered (label, value) pairs for locked Stories choices.
 
     ``__RANDOM__`` fields are replaced with the generator's resolved ``rolls``
-    value when present, so the Gemini prompt shows the concrete pick.
+    value when present, so the Claude prompt shows the concrete pick.
     Raw codes (numeric row ids, ``char:<id>``) are upgraded to roll / roster labels.
     """
     if form_get is None:

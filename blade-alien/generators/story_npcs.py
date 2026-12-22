@@ -1250,7 +1250,7 @@ def apply_story_npcs_to_story(
         romance = "ROMANCE (optional seed"
         society = "SOCIETY / GROUP (optional seed"
         voice = "=== TABLE VOICE (EVERY GAME) ==="
-        notebook = "GEMINI NOTEBOOK RESOURCES"
+        notebook = "CLAUDE NOTEBOOK RESOURCES"
         pregen_story = "PRE-GENERATED STORY — THE TWILIGHT TRIALS"
         # Keep Party NPCs with the cast (before long Twilight Trials / Notebook text).
         if notebook in val:
@@ -1494,7 +1494,7 @@ def apply_story_rivals_to_story(
         romance = "ROMANCE (optional seed"
         society = "SOCIETY / GROUP (optional seed"
         voice = "=== TABLE VOICE (EVERY GAME) ==="
-        notebook = "GEMINI NOTEBOOK RESOURCES"
+        notebook = "CLAUDE NOTEBOOK RESOURCES"
         pregen_story = "PRE-GENERATED STORY — THE TWILIGHT TRIALS"
         # Place rivals with the cast (after Party NPCs, before long Trials text).
         if npc_marker in val:

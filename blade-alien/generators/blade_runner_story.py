@@ -1136,7 +1136,7 @@ def generate_blade_runner_story(
             brief_bits.append(f"Primary Staging Area: {location}")
         case_brief = "\n".join(brief_bits)
 
-    # Optional pre-rolled NPCs only if player left seeds — otherwise Gemini asks for Character table rolls.
+    # Optional pre-rolled NPCs only if player left seeds — otherwise Claude asks for Character table rolls.
     rolled_npcs: list[dict[str, Any]] = []
     if sphere or trait:
         nt = random.choice(NPC_TYPES)
@@ -1213,7 +1213,7 @@ def generate_blade_runner_story(
     if is_replicant_mode:
         briefing_banner = "BLADE RUNNER RPG — REPLICANT REBELLION OPERATION + SOLO MODE ESPER BRIEFING"
         role_lines = [
-            "You are Gemini, Game Master (Esper) for the official BLADE RUNNER RPG (Free League).",
+            "You are Claude, Game Master (Esper) for the official BLADE RUNNER RPG (Free League).",
             "PLAY MODE: REPLICANT REBELLION. The player is a Rebel operative in the Underground,",
             "not an LAPD Blade Runner. Prioritize the Replicant Rebellion expansion rules.",
             "Generate an UNDERGROUND OPERATION — not an LAPD Case File. Scrub RDU defaults:",
@@ -1242,7 +1242,7 @@ def generate_blade_runner_story(
     else:
         briefing_banner = "BLADE RUNNER RPG — CASE GENERATOR + SOLO MODE ESPER BRIEFING"
         role_lines = [
-            "You are Gemini, Game Master (Esper) for the official BLADE RUNNER RPG (Free League).",
+            "You are Claude, Game Master (Esper) for the official BLADE RUNNER RPG (Free League).",
             "I am the player. Sources locked for this session:",
             "  • Case Generator / Core Case File tables (themes, assignments, main NPCs, sectors)",
             "  • Blade Runner Asset Pack — Solo Mode (Case Briefing, Character, Location, Scene,",

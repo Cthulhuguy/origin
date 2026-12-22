@@ -2,7 +2,7 @@
 
 Form fields: character_id_1 .. character_id_5 (legacy character_id = slot 1).
 Also accepts CoC investigator_id / DG agent_id as slot-1 fallbacks.
-Sheets are stamped as separately addressed PLAYER CHARACTER blocks so Gemini
+Sheets are stamped as separately addressed PLAYER CHARACTER blocks so Claude
 speaks to each player by name.
 """
 
@@ -188,7 +188,7 @@ def inject_pcs_block(built: dict[str, Any], block: str) -> dict[str, Any]:
         party = "PARTY NPCS (team companions"
         rivals = "RIVALS (antagonist competitors"
         # Prefer replacing THE CHAMPION stub, then sit before long Notebook / Trials text.
-        notebook = "GEMINI NOTEBOOK RESOURCES"
+        notebook = "CLAUDE NOTEBOOK RESOURCES"
         pregen_story = "PRE-GENERATED STORY — THE TWILIGHT TRIALS"
         champion_hdr = "THE CHAMPION (from the Characters page):"
         if champion_hdr in cleaned:
@@ -201,7 +201,7 @@ def inject_pcs_block(built: dict[str, Any], block: str) -> dict[str, Any]:
                 "\n--------------------------------------------------------------------------------\nINCITING",
                 "\n--------------------------------------------------------------------------------\nPLAYER-ADDED",
                 "\n**Patron",
-                "\nGEMINI NOTEBOOK",
+                "\nCLAUDE NOTEBOOK",
                 "\nPRE-GENERATED STORY",
                 "\n=== TABLE VOICE",
                 "\nPARTY NPCS",

@@ -1149,7 +1149,7 @@ def finalize_story(
             )
         except Exception:
             pass
-        # Explicit dump of every locked Stories dropdown / note so Gemini Copy
+        # Explicit dump of every locked Stories dropdown / note so Claude Copy
         # never loses a selection a generator forgot to expand into the briefing.
         try:
             from generators.story_selections import apply_story_selections_to_story
@@ -6478,7 +6478,7 @@ def generate_marvel_story_prompt():
         table_id=tid,
     )
     finalize_story(built)
-    # One complete Gemini paste: Stories choices + cast + rules (no second Generate on cards).
+    # One complete Claude paste: Stories choices + cast + rules (no second Generate on cards).
     from generators.marvel_generic_rules import inject_into_story as inject_marvel_rules
 
     inject_marvel_rules(built)
@@ -7622,7 +7622,7 @@ def generate_twilight_sword_story_prompt():
         saved_loader=lambda cid: character_access_row(conn, cid),
     )
     # Re-stamp Kin/creature appearance after Party NPCs + Rivals + Monster Cards land,
-    # so Gemini sees Strix/Pengu/etc. canon and card-only creature looks on every prompt.
+    # so Claude sees Strix/Pengu/etc. canon and card-only creature looks on every prompt.
     from generators.twilight_sword_kin_lore import stamp_kin_appearance_into_story
 
     _kokkoro = (request.form.get("include_kokkoro") or "").strip().lower()
@@ -7633,7 +7633,7 @@ def generate_twilight_sword_story_prompt():
             "Kokkoro" if _kokkoro not in ("", "no", "none", "__none__", "0", "false") else None,
         ],
     )
-    # Keep persisted body and Gemini paste field in lockstep after the late stamp.
+    # Keep persisted body and Claude paste field in lockstep after the late stamp.
     if isinstance(built.get("text"), str):
         built["gm_prompt"] = built["text"]
     if request.form.get("as_json") == "1":

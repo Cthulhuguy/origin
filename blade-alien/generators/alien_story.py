@@ -869,7 +869,7 @@ def generate_alien_story(
         "Free League / Year Zero Engine | GM eyes only (spoilers)",
         "================================================================================",
         "",
-        "You are Gemini, Game Mother for ALIEN The Roleplaying Game. I am the player.",
+        "You are Claude, Game Mother for ALIEN The Roleplaying Game. I am the player.",
         "Tone: corporate dread, blue-collar horror, slow burn then sudden lethality.",
         "Stress and Panic matter. Do not turn this into space opera heroics.",
         "Prefer published maps and creature stats when a pregen or species is locked.",

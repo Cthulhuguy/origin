@@ -132,8 +132,8 @@
         "Language / Idioma — sheet & Print to PDF": "Idioma — hoja e Imprimir a PDF",
         "Choose Español before Print to PDF so labels print in Spanish. Same control as the top-bar Language / Idioma.":
             "Elige Español antes de Imprimir a PDF para que las etiquetas salgan en español. Es el mismo control que Language / Idioma de la barra superior.",
-        "One complete paste for Gemini as Game Master — rules (when needed), this record, and standing table voice.":
-            "Un pegado completo para Gemini como Máster — reglas (si hacen falta), este registro y la voz de mesa.",
+        "One complete paste for Claude as Game Master — rules (when needed), this record, and standing table voice.":
+            "Un pegado completo para Claude como Máster — reglas (si hacen falta), este registro y la voz de mesa.",
 
         "Kin:": "Linaje:",
         "Profession:": "Profesión:",
@@ -206,12 +206,12 @@
         Madness: "Locura",
 
         // Stories / GM
-        "GM prompt for Gemini": "Prompt de MJ para Gemini",
+        "GM prompt for Claude": "Prompt de MJ para Claude",
         "Generate GM prompt": "Generar prompt de MJ",
         "Generate GM Prompt": "Generar prompt de MJ",
-        "Copied. Paste into Gemini.": "Copiado. Pégalo en Gemini.",
+        "Copied. Paste into Claude.": "Copiado. Pégalo en Claude.",
         "Prompt ready.": "Prompt listo.",
-        "Gemini prompt language / Idioma": "Idioma del prompt de Gemini",
+        "Claude prompt language / Idioma": "Idioma del prompt de Claude",
         "English only": "Solo inglés",
         "Spanish only / Solo español": "Solo español",
         "Both — match my language (not dual narration)": "Ambos — según mi idioma (sin narración doble)",
@@ -344,7 +344,7 @@
         if (el.tagName === "SELECT") return;
 
         if (el.tagName === "OPTION") {
-            // Keep Gemini prompt-language labels in English so "English only"
+            // Keep Claude prompt-language labels in English so "English only"
             // never becomes "Solo inglés" inside the generated GM prompt.
             if (el.closest("[data-prompt-language-root]") || (el.parentElement && el.parentElement.name === "prompt_language")) {
                 return;

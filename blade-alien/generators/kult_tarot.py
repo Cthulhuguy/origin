@@ -290,7 +290,7 @@ def public_payload() -> dict[str, Any]:
                     "text": (
                         "The five-card spread is the default GM tool. Core / Left / Top / Right / Bottom "
                         "seed pressure, cause, faction, approach, and stakes. Stamp the reading into the "
-                        "Alien or Blade Runner GM prompt. Gemini must not invent different cards, must not "
+                        "Alien or Blade Runner GM prompt. Claude must not invent different cards, must not "
                         "puppet the player, and must ASK what you do next."
                     ),
                 },

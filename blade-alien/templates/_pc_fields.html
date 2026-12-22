@@ -4,7 +4,7 @@
                        border='#b30000', text='#ff8a80', bg='#111', fg='#ffd7d0',
                        label='Player characters (from Characters)',
                        empty_hint='No characters yet. Generate one on Characters, then return here.',
-                       filled_hint='Sheets go into the GM prompt. Gemini speaks to each selected PC separately.') }}
+                       filled_hint='Sheets go into the GM prompt. Claude speaks to each selected PC separately.') }}
    Selects post as character_id_1 .. character_id_5 (character_id_1 also mirrors legacy character_id).
 #}
 {% macro pc_fields(
@@ -16,7 +16,7 @@
     fg='#e8d5b5',
     label='Player characters (from Characters)',
     empty_hint='No saved characters for this game yet. Generate one on Characters, then return here.',
-    filled_hint='Pick up to five player characters. Each selected sheet is stamped into the GM prompt; Gemini must speak to each of you separately.',
+    filled_hint='Pick up to five player characters. Each selected sheet is stamped into the GM prompt; Claude must speak to each of you separately.',
     optgroup_label='Saved characters',
     slots=5
 ) -%}
